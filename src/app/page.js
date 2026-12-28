@@ -344,7 +344,7 @@ export default async function HomePage() {
 
             <div className="flex flex-wrap justify-center gap-3 pt-1">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/sweetcreamcl/?hl=es-la"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
