@@ -48,7 +48,7 @@ export default function CarritoPedido({
     ].join('\n');
 
     const dominio = 'https://' + 'wa.me/';
-    const telefono = '56922094862';
+    const telefono = '56941338408';
     return dominio + telefono + '?text=' + encodeURIComponent(mensaje);
   };
 
