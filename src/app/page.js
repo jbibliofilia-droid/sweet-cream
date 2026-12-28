@@ -357,15 +357,19 @@ export default async function HomePage() {
               </a>
 
              <a
-                href={`https://wa.me{encodeURIComponent(
-                  'Hola Sweet Cream! Quisiera hacer una consulta.'
-                )}`}
+                href={
+                  'https://' +
+                  'wa.me/' +
+                  '56941338408' +
+                  '?text=' +
+                  encodeURIComponent('Hola Sweet Cream! Quisiera hacer una consulta.')
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md transition"
               >
                 💬 WhatsApp Directo
-             </a>
+              </a>
 
             </div>
 
