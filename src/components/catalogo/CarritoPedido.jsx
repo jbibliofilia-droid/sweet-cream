@@ -31,7 +31,7 @@ export default function CarritoPedido({
 }) {
   const [cancelando, setCancelando] = useState(false);
 
-   const construirUrlWhatsapp = () => {
+    const construirUrlWhatsapp = () => {
     if (!ordenConfirmada) return '#';
     const detalleLista = itemsBoleta
       .map((i) => `• ${i.cantidad}x ${i.nombre} ($${(i.precio * i.cantidad).toLocaleString('es-CL')})`)
@@ -47,7 +47,9 @@ export default function CarritoPedido({
       `*Pago:* ${limpiarBarra(ordenConfirmada.metodoPago)}`,
     ].join('\n');
 
-    return `https://wa.me{encodeURIComponent(mensaje)}`;
+    const dominio = 'https://' + 'wa.me/';
+    const telefono = '56922094862';
+    return dominio + telefono + '?text=' + encodeURIComponent(mensaje);
   };
 
   const manejarCancelacion = async () => {
