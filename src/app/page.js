@@ -1,69 +1,388 @@
-import Image from "next/image";
+/**
+ * @fileoverview Página principal de Sweet Cream Concepción con precarga total en servidor (SSR).
+ * @module app/page
+ */
 
-export default function Home() {
+import TiendaInteractiva from '@/components/catalogo/TiendaInteractiva';
+import MuroResenas from '@/components/resenas/MuroResenas';
+import BannerPromos from '@/components/promos/BannerPromos';
+import CarruselClientes from '@/components/galeria/CarruselClientes';
+import BotonArmarDesdeCero from '@/components/catalogo/BotonArmarDesdeCero';
+import DecoracionLateral from '@/components/decoracion/DecoracionLateral';
+import { supabaseAdmin } from '@/lib/supabase';
+import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin'; 
+import BovedaCierreAdmin from '@/components/decoracion/BovedaCierreAdmin';
+
+export const dynamic = 'force-dynamic';
+
+const PALETAS_SERVIDOR = {
+  frambuesa: {
+    '--color-primario': '#FF4D79',
+    '--color-primario-suave': 'rgba(255, 77, 121, 0.14)',
+    '--color-secundario': '#FF758F',
+    '--color-acento': '#2EC4B6',
+    '--color-fondo': '#FFF9F2',
+  },
+  pistacho: {
+    '--color-primario': '#1A8A7E',
+    '--color-primario-suave': 'rgba(26, 138, 126, 0.14)',
+    '--color-secundario': '#2EC4B6',
+    '--color-acento': '#FFB800',
+    '--color-fondo': '#F4FBF9',
+  },
+  mango: {
+    '--color-primario': '#F77F00',
+    '--color-primario-suave': 'rgba(247, 127, 0, 0.14)',
+    '--color-secundario': '#FCBF49',
+    '--color-acento': '#2EC4B6',
+    '--color-fondo': '#FFFDF5',
+  },
+  chocolate: {
+    '--color-primario': '#5C3A21',
+    '--color-primario-suave': 'rgba(92, 58, 33, 0.14)',
+    '--color-secundario': '#8D5B4C',
+    '--color-acento': '#D49A42',
+    '--color-fondo': '#FAF5F0',
+  },
+  arandano: {
+    '--color-primario': '#5A189A',
+    '--color-primario-suave': 'rgba(90, 24, 154, 0.14)',
+    '--color-secundario': '#9D4EDD',
+    '--color-acento': '#FF4D79',
+    '--color-fondo': '#F9F5FF',
+  },
+  egipcio: {
+    '--color-primario': '#1034A6',
+    '--color-primario-suave': 'rgba(16, 52, 166, 0.14)',
+    '--color-secundario': '#274C77',
+    '--color-acento': '#FFB800',
+    '--color-fondo': '#F4F7FC',
+  },
+};
+
+const PREGUNTAS_FRECUENTES = [
+  {
+    pregunta: '¿Dónde está ubicada la heladería Sweet Cream en Concepción?',
+    respuesta:
+      'Estamos ubicados en Orompello 563, pleno centro de Concepción, a pasos de universidades y locomoción.',
+  },
+  {
+    pregunta: '¿Aceptan tarjeta JUNAEB para comprar helados?',
+    respuesta:
+      'Sí, aceptamos pago con tarjeta JUNAEB (Becas BAES) directamente en nuestro local para conos, canastillos y frappuccinos.',
+  },
+  {
+    pregunta: '¿Tienen opciones de helados sin azúcar o veganos?',
+    respuesta:
+      'Sí, contamos con sabores elaborados 100% con fruta natural del sur, libres de azúcar añadida y aptos para todo público.',
+  },
+  {
+    pregunta: '¿Cada cuánto tiempo cambian los sabores de helado soft?',
+    respuesta:
+      'Renovamos nuestra cartelera de sabores artesanales cada dos días para ofrecer siempre preparaciones frescas y novedosas.',
+  },
+];
+
+export default async function HomePage() {
+  let paletaActual = 'frambuesa';
+  let temaInicial = 'normal';
+  let saboresIniciales = [];
+  let productosIniciales = [];
+  let fotosIniciales = [];
+  let promosIniciales = [];
+
+  try {
+    const [
+      { data: configDb },
+      { data: saboresDb },
+      { data: prodsDb },
+      { data: fotosDb },
+      { data: promosDb },
+    ] = await Promise.all([
+      supabaseAdmin.from('configuracion_sitio').select('clave, valor'),
+      supabaseAdmin
+        .from('sabores_dia')
+        .select('id, nombre, tipo, sin_azucar, color_badge')
+        .eq('activo', true),
+      supabaseAdmin
+        .from('productos_carta')
+        .select('id, nombre, descripcion, precio, acepta_junaeb, en_promocion, imagen_url')
+        .order('creado_en', { ascending: true }),
+      supabaseAdmin
+        .from('galeria_clientes')
+        .select('id, titulo, descripcion, imagen_url')
+        .order('creado_en', { ascending: false }),
+      supabaseAdmin
+        .from('promociones')
+        .select('id, etiqueta, titulo, detalle, color_fondo, producto_id')
+        .eq('activa', true)
+        .order('creado_en', { ascending: false }),
+    ]);
+
+    (configDb || []).forEach((row) => {
+      if (row.clave === 'paleta_colores') paletaActual = row.valor;
+      if (row.clave === 'decoracion_lateral') temaInicial = row.valor;
+    });
+
+    saboresIniciales = (saboresDb || []).map((s) => ({
+      id: s.id,
+      nombre: s.nombre,
+      tipo: s.tipo,
+      sinAzucar: s.sin_azucar,
+      colorBadge: s.color_badge,
+    }));
+
+    productosIniciales = (prodsDb || []).map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      descripcion: p.descripcion,
+      precio: p.precio,
+      aceptaJunaeb: p.acepta_junaeb,
+      enPromocion: Boolean(p.en_promocion),
+      imagen: p.imagen_url,
+      alt: `${p.nombre} en Sweet Cream Concepción`,
+    }));
+
+    fotosIniciales = (fotosDb || []).map((f) => ({
+      id: f.id,
+      url: f.imagen_url,
+      alt: `${f.titulo} - Sweet Cream Concepción`,
+      titulo: f.titulo,
+      descripcion: f.descripcion,
+    }));
+
+    promosIniciales = (promosDb || []).map((p) => ({
+      id: p.id,
+      etiqueta: p.etiqueta,
+      titulo: p.titulo,
+      detalle: p.detalle,
+      colorFondo: p.color_fondo,
+      productoId: p.producto_id || '',
+    }));
+  } catch {}
+
+  const estilosIniciales = PALETAS_SERVIDOR[paletaActual] || PALETAS_SERVIDOR.frambuesa;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <div
+      id="contenedor-raiz"
+      style={{ ...estilosIniciales, backgroundColor: 'var(--color-fondo)' }}
+      className="min-h-screen flex flex-col transition-colors duration-300"
+    >
+      {/* Encabezado Superior estilo Crema de Helado */}
+      <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
+        <header
+          style={{
+            backgroundImage:
+              'linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%)',
+          }}
+          className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-2xl shadow-lg"
+        >
+          <div className="w-full px-6 md:px-12 py-5 grid grid-cols-3 items-center">
+            <div className="flex items-center justify-start">
+              <a href="#" className="flex items-center gap-2">
+                <img
+                  src="/images/logo.png"
+                  alt="Logo Sweet Cream Concepción"
+                  className="w-14 h-14 md:w-18 md:h-18 rounded-full object-cover shadow-md border-2 border-white"
+                />
+              </a>
+            </div>
+
+            <div className="text-center">
+              <span className="block font-extrabold text-2xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none">
+                Sweet Cream
+              </span>
+            </div>
+
+            <nav className="flex items-center justify-end gap-3 md:gap-5 text-xs md:text-sm font-extrabold text-white">
+              <a href="#carta" className="hover:text-[#FFB800] transition drop-shadow-xs">
+                Sabores y Carta
+              </a>
+              <a href="#resenas" className="hover:text-[#FFB800] transition hidden sm:inline drop-shadow-xs">
+                Reseñas
+              </a>
+              <a href="#faq" className="hover:text-[#FFB800] transition drop-shadow-xs">
+                Ubicación
+              </a>
+            </nav>
+          </div>
+
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 42"
+            preserveAspectRatio="none"
+            style={{ color: 'var(--color-secundario)' }}
+            className="absolute -bottom-5 left-0 w-full h-6 fill-current pointer-events-none"
+          >
+            <path d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z" />
+          </svg>
+        </header>
+      </div>
+
+              <main className="flex-1 w-full">
+        <BannerPromos promosIniciales={promosIniciales} />
+
+        <section className="py-12 md:py-16 px-4 text-center max-w-4xl mx-auto">
+          <div className="inline-flex flex-wrap justify-center gap-2 mb-4">
+            <span
+              data-clave-admin="3"
+              style={{
+                backgroundColor: 'var(--color-primario-suave)',
+                color: 'var(--color-primario)',
+              }}
+              className="font-bold px-4 py-1.5 rounded-full text-xs md:text-sm select-none"
+            >
+              📍 Orompello 563, Concepción
+            </span>
+            <span className="bg-[#00509D]/12 text-[#00509D] border border-[#00509D]/25 font-extrabold px-4 py-1.5 rounded-full text-xs md:text-sm">
+              💳 Aceptamos Tarjeta JUNAEB
+            </span>
+            <span className="bg-[#FFB800]/20 text-[#9A6B00] font-bold px-4 py-1.5 rounded-full text-xs md:text-sm">
+              🕒 Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
+            </span>
+          </div>
+
+          <h1 className="text-4xl md:text-6xl font-extrabold text-[#2D232E] leading-tight">
+            Helados artesanales hechos con cariño en{' '}
+            <span style={{ color: 'var(--color-primario)' }}>Concepción</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-4 text-lg text-gray-700 max-w-2xl mx-auto">
+            Disfruta en familia nuestros canastillos gigantes, conos crocantes, frappuccinos y
+            opciones 100% fruta sin azúcar en el corazón de Concepción.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="mt-7 flex flex-wrap justify-center gap-4">
+            <a
+              href="#carta"
+              style={{ backgroundColor: 'var(--color-primario)' }}
+              className="hover:opacity-90 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md transition"
+            >
+              Armar mi Helado Online
+            </a>
+            <BotonArmarDesdeCero />
+          </div>
+        </section>
+
+        <TiendaInteractiva
+          saboresIniciales={saboresIniciales}
+          productosIniciales={productosIniciales}
+        />
+        <CarruselClientes fotosIniciales={fotosIniciales} />
+        <MuroResenas />
+
+        <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
+          <h2 className="text-2xl md:text-3xl font-bold text-center text-[#2D232E] mb-8">
+            Preguntas Frecuentes sobre Sweet Cream
+          </h2>
+          <div className="space-y-4">
+            {PREGUNTAS_FRECUENTES.map((faq, index) => (
+              <details
+                key={index}
+                style={{ borderColor: 'var(--color-primario-suave)' }}
+                className="bg-white p-5 rounded-2xl shadow-sm border-2 group"
+              >
+                <summary className="font-bold text-[#2D232E] cursor-pointer list-none flex justify-between items-center">
+                  <span>{faq.pregunta}</span>
+                  <span style={{ color: 'var(--color-primario)' }} className="font-extrabold">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm text-gray-600 leading-relaxed">{faq.respuesta}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
+
+      <div className="mt-20 px-2 sm:px-6 pb-6 w-full">
+        <footer
+          style={{
+            backgroundColor: '#E8B878',
+            backgroundImage: `
+              linear-gradient(45deg, rgba(193, 134, 60, 0.28) 25%, transparent 25%),
+              linear-gradient(-45deg, rgba(193, 134, 60, 0.28) 25%, transparent 25%),
+              linear-gradient(45deg, transparent 75%, rgba(193, 134, 60, 0.28) 75%),
+              linear-gradient(-45deg, transparent 75%, rgba(193, 134, 60, 0.28) 75%)
+            `,
+            backgroundSize: '28px 28px',
+            clipPath: 'polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%)',
+          }}
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-6 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute -top-5 left-0 right-0 flex justify-around overflow-hidden pointer-events-none select-none"
+          >
+            {[...Array(14)].map((_, i) => (
+              <span
+                key={i}
+                style={{ backgroundColor: 'var(--color-fondo)' }}
+                className="w-12 h-8 rounded-b-full shadow-xs border-b-2 border-[#FFB800]/40"
+              />
+            ))}
+          </div>
+
+          <div className="max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
+            <div>
+              <p
+                style={{ color: 'var(--color-primario)' }}
+                className="font-extrabold text-xl md:text-2xl"
+              >
+                Sweet Cream Concepción
+              </p>
+              <p className="font-bold text-sm text-[#2D232E] mt-1">
+                Orompello 563, Concepción • Región del Biobío
+              </p>
+              <p className="text-gray-700 text-xs font-bold mt-1">
+                Horario: Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
+              </p>
+              <p className="text-gray-600 text-xs mt-1">
+                Heladería artesanal familiar • Pagos con Débito, Crédito, Efectivo y JUNAEB
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
+                }}
+                className="inline-flex items-center gap-2 text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md hover:opacity-90 transition"
+              >
+                📸 Instagram (@sweetcreamcl)
+              </a>
+
+              <a
+                href="https://whatsapp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md transition"
+              >
+                💬 WhatsApp Directo
+              </a>
+            </div>
+
+            <div className="pt-4 border-t border-gray-200 flex flex-col items-center gap-2">
+              <p className="text-[11px] text-gray-500">
+                © {new Date().getFullYear()} Sweet Cream Concepción. Hecho con cariño en Concepción.
+              </p>
+              <span className="inline-flex items-center gap-1.5 bg-[#EBF0FA] border border-[#1034A6]/25 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest uppercase text-[#1B263B] shadow-2xs">
+                Desarrollado por <strong className="text-[#1034A6]">TECHNIUM</strong>
+              </span>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <DecoracionLateral temaInicial={temaInicial} />
+      <AccesoSecretoAdmin />
     </div>
   );
 }
+
+
+

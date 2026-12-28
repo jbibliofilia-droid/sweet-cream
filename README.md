@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🍦 Sweet Cream Concepción — Plataforma Web & Tienda Online
 
-## Getting Started
+Aplicación web modular desarrollada en **Next.js (App Router)** y **Tailwind CSS** para la heladería artesanal **Sweet Cream** (Orompello 563, Concepción).
 
-First, run the development server:
+## ✨ Características Principales
+- **SEO Local y Estructurado:** Metadatos optimizados para Concepción, `sitemap.xml`, `robots.txt` y datos estructurados **JSON-LD** (`IceCreamShop` y `FAQPage`).
+- **Catálogo Rotativo y Carrito Seguro:** Selección de sabores disponibles cada 48 horas, cálculo de precios auditado en el servidor (`/api/pedidos`) e integración directa con WhatsApp.
+- **Muro de Reseñas Moderado:** Formulario con sanitización contra ataques XSS y protección anti-spam (*Rate Limiting* en `/api/resenas`).
+- **Vitrinas Visuales:** Banner dinámico de promociones especiales y carrusel automático de clientes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 📁 Arquitectura Modular (`src/`)
+- `src/app/`: Páginas, layout global, API Routes seguras y generación SEO.
+- `src/components/`: Componentes reutilizables (`catalogo`, `promos`, `galeria`, `resenas`).
+- `src/data/catalogo.js`: Fuente única de verdad para productos, precios y rutas de imágenes.
+- `src/lib/`: Módulos de seguridad (`seguridad.js`) y formateo de órdenes (`whatsapp.js`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Instalación y Ejecución Local
+1. Instalar dependencias: `npm install`
+2. Iniciar servidor de desarrollo: `npm run dev`
+3. Abrir `http://localhost:3000`
