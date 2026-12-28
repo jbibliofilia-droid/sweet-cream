@@ -356,14 +356,17 @@ export default async function HomePage() {
                 📸 Instagram (@sweetcreamcl)
               </a>
 
-              <a
-                href="https://whatsapp.com"
+             <a
+                href={`https://wa.me{encodeURIComponent(
+                  'Hola Sweet Cream! Quisiera hacer una consulta.'
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md transition"
               >
                 💬 WhatsApp Directo
-              </a>
+             </a>
+
             </div>
 
             <div className="pt-4 border-t border-gray-200 flex flex-col items-center gap-2">
