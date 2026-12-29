@@ -153,8 +153,8 @@ export default function PanelAdminCliente({
     <main
       className={`bg-[#F4F7FC] px-4 max-w-4xl mx-auto text-[#1B263B] ${
         !autorizado
-          ? 'h-screen overflow-hidden py-5 flex flex-col'
-          : 'min-h-screen py-8'
+          ? 'h-dvh overflow-hidden py-5 md:py-8 flex flex-col'
+          : 'min-h-screen py-5 md:py-8'
       }`}
     >
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-5 shrink-0 text-center md:text-left">

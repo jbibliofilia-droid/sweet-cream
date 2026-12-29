@@ -88,9 +88,14 @@ export default async function RootLayout({ children }) {
 
   const estilosRaiz = PALETAS_RAIZ[paletaActiva];
 
-  return (
+    return (
     <html lang="es-CL" style={estilosRaiz} className="scroll-smooth">
       <body className="antialiased selection:bg-[#FFB800]/30">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; } window.scrollTo(0, 0);`,
+          }}
+        />
         {children}
         <SelloAutorTechnium />
       </body>

@@ -111,19 +111,25 @@ export default function AdminGaleria({ clave }) {
             />
           </div>
 
-          <div>
+                    <div>
             <label className="block text-xs font-bold mb-1">Fotografía (JPG/PNG)</label>
-            <input
-              type="file"
-              required
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(e) => setArchivo(e.target.files?.[0] || null)}
-              className="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-[#EBF0FA] file:text-[#1034A6] cursor-pointer"
-            />
+            <div className="flex items-center gap-3">
+              <label className="bg-[#EBF0FA] hover:bg-[#DCE5F7] text-[#1034A6] text-xs font-bold py-2 px-4 rounded-xl transition cursor-pointer shrink-0">
+                📁 Seleccionar archivo
+                <input
+                  type="file"
+                  required
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => setArchivo(e.target.files?.[0] || null)}
+                  className="hidden"
+                />
+              </label>
+              <span className="text-xs text-gray-500 truncate">
+                {archivo ? archivo.name : 'Ningún archivo seleccionado'}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div>
           <label className="block text-xs font-bold mb-1">Frase descriptiva</label>
           <input
             type="text"

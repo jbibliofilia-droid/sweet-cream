@@ -249,7 +249,7 @@ return (
                     borderColor: destacado ? 'var(--color-primario)' : 'var(--color-primario-suave)',
                     boxShadow: destacado ? '0 0 0 4px var(--color-primario-suave)' : undefined,
                   }}
-                  className={`bg-white rounded-3xl overflow-hidden shadow-md border-2 transition flex flex-col scroll-mt-48 ${
+                  className={`bg-white rounded-3xl overflow-hidden shadow-md border-2 transition flex flex-col scroll-mt-56 md:scroll-mt-52 ${
                     destacado ? 'scale-[1.01]' : ''
                   }`}
                 >
@@ -274,17 +274,19 @@ return (
                   </div>
 
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="flex justify-center md:justify-between items-baseline gap-2.5 text-center md:text-left">
-                        <h3 className="font-extrabold text-lg text-[#2D232E]">{prod.nombre}</h3>
+                                        <div>
+                      <div className="flex justify-center md:grid md:grid-cols-2 items-baseline gap-2.5 md:gap-2">
+                        <h3 className="font-extrabold text-lg text-[#2D232E] text-center">
+                          {prod.nombre}
+                        </h3>
                         <span
                           style={{ color: 'var(--color-primario)' }}
-                          className="font-extrabold text-lg shrink-0"
+                          className="font-extrabold text-lg text-center shrink-0"
                         >
                           ${prod.precio.toLocaleString('es-CL')}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-600 mt-1.5 leading-relaxed text-center md:text-left">
+                      <p className="text-xs text-gray-600 mt-1.5 leading-relaxed text-center">
                         {prod.descripcion}
                       </p>
                     </div>

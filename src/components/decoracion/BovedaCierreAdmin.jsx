@@ -158,9 +158,11 @@ export default function BovedaCierreAdmin({ fase, alDesbloquear, alBloquear }) {
 
       <svg
         viewBox="0 0 400 565"
-        className="relative z-10 w-72 h-full -mt-1 overflow-visible drop-shadow-xl"
+        preserveAspectRatio="xMidYMin meet"
+        className="relative z-10 w-56 sm:w-72 h-full max-h-full -mt-1 overflow-visible drop-shadow-xl"
         aria-label="Cremallera de seguridad"
       >
+
         <defs>
           <filter id="brilloNeonEgipcio" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="5" result="blur" />
