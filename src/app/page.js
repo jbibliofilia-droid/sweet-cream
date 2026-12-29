@@ -266,9 +266,9 @@ export default async function HomePage() {
               linear-gradient(-45deg, transparent 75%, rgba(193, 134, 60, 0.28) 75%)
             `,
             backgroundSize: '28px 28px',
-            clipPath: 'polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%)',
+            clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-6 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl translate-y-24 md:translate-y-0"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-4 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl translate-y-24 md:translate-y-0"
         >
 
           <div
