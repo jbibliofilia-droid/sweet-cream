@@ -46,12 +46,8 @@ export default function EncabezadoHelado() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  return (
-    <div
-      className={`${
-        enElFondo && menuAbierto ? 'relative md:sticky' : 'sticky'
-      } top-0 z-20 px-2 sm:px-4 pt-2 w-full`}
-    >
+   return (
+    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
       <header
         style={{
           backgroundImage:
