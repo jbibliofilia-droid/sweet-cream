@@ -62,16 +62,16 @@ export default function EncabezadoHelado() {
 
   return (
     <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
-      <header
+            <header
         style={{
           backgroundImage:
             'linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%)',
         }}
-        className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-2xl shadow-lg"
+        className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-none shadow-lg"
       >
         <div
           aria-hidden="true"
-          className={`absolute inset-0 overflow-hidden rounded-t-[2.5rem] rounded-b-2xl pointer-events-none transition-opacity duration-500 ${
+          className={`absolute inset-0 overflow-hidden rounded-t-[2.5rem] rounded-b-none pointer-events-none transition-opacity duration-500 ${
             enElFondo ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -189,9 +189,9 @@ export default function EncabezadoHelado() {
           viewBox="0 0 1200 42"
           preserveAspectRatio="none"
           style={{ color: 'var(--color-secundario)' }}
-          className="absolute -bottom-5 left-0 w-full h-6 fill-current pointer-events-none"
+          className="absolute -bottom-[23px] left-0 w-full h-6 fill-current pointer-events-none"
         >
-        <path id="jean-rocha-technium-cream-drip" d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z" />
+          <path id="jean-rocha-technium-cream-drip" d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z" />
         </svg>
       </header>
 
@@ -199,7 +199,7 @@ export default function EncabezadoHelado() {
         <nav
           aria-label="Menú móvil"
           style={{ backgroundColor: 'var(--color-fondo)' }}
-          className="md:hidden pt-7 pb-3 px-4 flex flex-col items-center gap-2 rounded-b-3xl shadow-md border-b border-black/5"
+          className="md:hidden max-w-7xl mx-auto pt-8 pb-4 px-4 flex flex-col items-center gap-2 rounded-b-3xl shadow-md border-b border-black/5"
         >
           <a
             href="#carta"
