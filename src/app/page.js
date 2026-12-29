@@ -212,7 +212,7 @@ export default async function HomePage() {
           </p>
 
           {/* Par de botones principales con exactamente el mismo ancho */}
-          <div className="mt-8 md:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <div className="mt-14 md:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
             <a
               href="#carta"
               style={{ backgroundColor: 'var(--color-primario)' }}

@@ -15,11 +15,12 @@ export default function SelloAutorTechnium() {
   const [mostrarCertificado, setMostrarCertificado] = useState(false);
 
   // 1. Firma Max C. C. Black en la consola del navegador (F12)
-    useEffect(() => {
+      useEffect(() => {
     const arteAsintota = `
    █████╗ ███████╗██╗███╗   ██╗████████╗ ██████╗ ████████╗ █████╗ 
   ██╔══██╗██╔════╝██║████╗  ██║╚══██╔══╝██╔═══██╗╚══██╔══╝██╔══██╗
   ███████║███████╗██║██╔██╗ ██║   ██║   ██║   ██║   ██║   ███████║
+  ═══════════════╡  M A X   C .   C .   B L A C K  ╞═══════════════
   ██╔══██║╚════██║██║██║╚██╗██║   ██║   ██║   ██║   ██║   ██╔══██║
   ██║  ██║███████║██║██║ ╚████║   ██║   ╚██████╔╝   ██║   ██║  ██║
   ╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝    ╚═╝   ╚═╝  ╚═╝
