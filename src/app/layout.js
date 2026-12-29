@@ -9,6 +9,7 @@
 
 import './globals.css';
 import { supabaseAdmin } from '@/lib/supabase';
+import SelloAutorTechnium from '@/components/decoracion/SelloAutorTechnium';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,13 @@ export const metadata = {
   title: 'Sweet Cream Concepción | Heladería Artesanal & Postres',
   description:
     'Helados artesanales en Orompello 563, Concepción. Canastillos gigantes, conos crocantes, opciones sin azúcar y pago con tarjeta JUNAEB.',
+  authors: [{ name: 'Jean Rocha', url: 'https://vercel.app' }],
+  creator: 'Jean Rocha — TECHNIUM',
+  publisher: 'TECHNIUM',
+  other: {
+    'crafted-by': 'Jean Rocha - TECHNIUM',
+    'dna-signature': 'SC-2026-JR-TECHNIUM-CONCEPCION',
+  },
 };
 
 const PALETAS_RAIZ = {
@@ -82,7 +90,10 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="es-CL" style={estilosRaiz} className="scroll-smooth">
-      <body className="antialiased selection:bg-[#FFB800]/30">{children}</body>
+      <body className="antialiased selection:bg-[#FFB800]/30">
+        {children}
+        <SelloAutorTechnium />
+      </body>
     </html>
   );
 }
