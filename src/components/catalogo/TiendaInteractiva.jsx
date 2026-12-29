@@ -32,6 +32,7 @@ export default function TiendaInteractiva({
   const [productoDestacadoId, setProductoDestacadoId] = useState('');
   const [metodosPagoActivos, setMetodosPagoActivos] = useState(PAGOS_RESPALDO);
   const [carrito, setCarrito] = useState([]);
+  const [datosPersonalizador, setDatosPersonalizador] = useState({ bases: [], incluidos: [], extras: [] });
   const [personalizando, setPersonalizando] = useState(null);
   const [nombreCliente, setNombreCliente] = useState('');
   const [telefonoCliente, setTelefonoCliente] = useState('');
@@ -41,7 +42,7 @@ export default function TiendaInteractiva({
   const [errorPedido, setErrorPedido] = useState('');
   const [procesando, setProcesando] = useState(false);
 
-  useEffect(() => {
+    useEffect(() => {
     const cargarDatosTienda = async () => {
       try {
         const [resSabores, resProductos, resPagos] = await Promise.all([
@@ -71,6 +72,17 @@ export default function TiendaInteractiva({
     };
 
     cargarDatosTienda();
+
+    fetch('/api/ingredientes')
+      .then((r) => r.json())
+      .then((d) =>
+        setDatosPersonalizador({
+          bases: d.bases || [],
+          incluidos: d.incluidos || [],
+          extras: d.extras || [],
+        })
+      )
+      .catch(() => {});
 
     const abrirDesdeCero = () => setPersonalizando({ desdeCero: true });
     const destacarProducto = (e) => {
@@ -237,7 +249,7 @@ return (
                     borderColor: destacado ? 'var(--color-primario)' : 'var(--color-primario-suave)',
                     boxShadow: destacado ? '0 0 0 4px var(--color-primario-suave)' : undefined,
                   }}
-                  className={`bg-white rounded-3xl overflow-hidden shadow-md border-2 transition flex flex-col scroll-mt-40 ${
+                  className={`bg-white rounded-3xl overflow-hidden shadow-md border-2 transition flex flex-col scroll-mt-48 ${
                     destacado ? 'scale-[1.01]' : ''
                   }`}
                 >
@@ -326,13 +338,14 @@ return (
         />
       </div>
 
-      {personalizando && (
+       {personalizando && (
         <PersonalizadorHelado
-          productoBase={personalizando.desdeCero ? null : personalizando}
-          alCerrar={() => setPersonalizando(null)}
-          alConfirmar={agregarPersonalizado}
+        productoBase={personalizando.desdeCero ? null : personalizando}
+        datosIniciales={datosPersonalizador}
+        alCerrar={() => setPersonalizando(null)}
+        alConfirmar={agregarPersonalizado}
         />
-      )}
+    )}
     </section>
   );
 }

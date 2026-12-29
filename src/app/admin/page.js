@@ -276,14 +276,15 @@ export default function AdminPage() {
         </div>
       )}
 
-            {autorizado && (
+        {autorizado && (
         <>
-          <div className="bg-white p-4 rounded-2xl shadow-2xs border border-[#1034A6]/25 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#1034A6]">
+          <div className="bg-white p-4 rounded-2xl shadow-2xs border border-[#1034A6]/25 mb-6 flex flex-col md:flex-row items-center justify-center md:justify-between text-center md:text-left gap-1.5 text-xs font-bold text-[#1034A6]">
             <span>🛡️ Bóveda abierta • Sesión administrativa activa</span>
             <span className="text-gray-500 font-normal">
               Permanece abierta al recargar • Pulsa &ldquo;Cerrar Panel&rdquo; arriba para salir
             </span>
           </div>
+
 
           <nav aria-label="Secciones del panel" className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-8">
             {PESTANAS.map((tab) => {
@@ -314,7 +315,10 @@ export default function AdminPage() {
               onSubmit={agregarSabor}
               className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4"
             >
-              <h2 className="text-xl font-bold text-center md:text-left">Publicar Nuevo Sabor (Cada 48 hrs)</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-center md:text-left">
+                Publicar Nuevo Sabor <span className="text-xs sm:text-sm font-semibold text-gray-500">(Cada 48 hrs)</span>
+              </h2>
+
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold mb-1">Nombre del sabor</label>

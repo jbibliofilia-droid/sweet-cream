@@ -50,8 +50,7 @@ export default function AdminPagos({ clave }) {
 
   return (
     <section className="space-y-6">
-      <div className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4">
-        <div>
+        <div className="text-center md:text-left">
           <h2 className="text-xl font-bold text-[#1B263B]">Métodos de Pago Habilitados</h2>
           <p className="text-xs text-gray-500">
             Activa o desactiva los medios de pago que verán los clientes en la tienda.

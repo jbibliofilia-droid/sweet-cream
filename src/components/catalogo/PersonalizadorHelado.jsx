@@ -1,5 +1,5 @@
 /**
- * @fileoverview Modal estable para personalizar helados o armarlos desde cero sin saltos de tamaño.
+ * @fileoverview Modal instantáneo para personalizar helados o armarlos desde cero sin saltos ni parpadeo.
  * @module components/catalogo/PersonalizadorHelado
  */
 
@@ -13,17 +13,29 @@ const BASES_RESPALDO = [
   { id: 'base-canastillo', nombre: 'Armar desde cero: Canastillo Crocante', precio: 4200 },
 ];
 
-export default function PersonalizadorHelado({ productoBase, alCerrar, alConfirmar }) {
+export default function PersonalizadorHelado({
+  productoBase,
+  datosIniciales,
+  alCerrar,
+  alConfirmar,
+}) {
   const esDesdeCero = !productoBase;
-  const [bases, setBases] = useState(BASES_RESPALDO);
-  const [incluidos, setIncluidos] = useState([]);
-  const [extras, setExtras] = useState([]);
+  const basesIniciales =
+    datosIniciales?.bases && datosIniciales.bases.length > 0
+      ? datosIniciales.bases
+      : BASES_RESPALDO;
 
-  const [baseElegida, setBaseElegida] = useState(BASES_RESPALDO[0]);
+  const [bases, setBases] = useState(basesIniciales);
+  const [incluidos, setIncluidos] = useState(datosIniciales?.incluidos || []);
+  const [extras, setExtras] = useState(datosIniciales?.extras || []);
+
+  const [baseElegida, setBaseElegida] = useState(basesIniciales[0]);
   const [quitados, setQuitados] = useState([]);
   const [extrasElegidos, setExtrasElegidos] = useState([]);
 
   useEffect(() => {
+    if (datosIniciales?.extras?.length > 0 || datosIniciales?.incluidos?.length > 0) return;
+
     fetch('/api/ingredientes')
       .then((res) => res.json())
       .then((data) => {
@@ -35,7 +47,7 @@ export default function PersonalizadorHelado({ productoBase, alCerrar, alConfirm
         if (data.extras) setExtras(data.extras);
       })
       .catch(() => {});
-  }, []);
+  }, [datosIniciales]);
 
   const alternarQuitado = (nombre) => {
     setQuitados((prev) =>
@@ -87,7 +99,6 @@ export default function PersonalizadorHelado({ productoBase, alCerrar, alConfirm
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
     >
       <div className="bg-white rounded-3xl max-w-lg w-full h-[560px] max-h-[88vh] flex flex-col shadow-2xl border-2 border-gray-100 overflow-hidden">
-        {/* Cabecera fija del modal */}
         <div className="p-6 pb-4 border-b border-gray-100 flex justify-between items-start gap-4 shrink-0">
           <div>
             <span
@@ -109,7 +120,6 @@ export default function PersonalizadorHelado({ productoBase, alCerrar, alConfirm
           </button>
         </div>
 
-        {/* Cuerpo con scroll interno estable */}
         <div className="p-6 overflow-y-auto flex-1 space-y-5">
           {esDesdeCero && (
             <div>
@@ -195,7 +205,6 @@ export default function PersonalizadorHelado({ productoBase, alCerrar, alConfirm
           </div>
         </div>
 
-        {/* Pie fijo con total y botón de confirmar */}
         <div className="p-5 border-t border-gray-100 bg-gray-50/70 flex items-center justify-between gap-4 shrink-0">
           <div>
             <span className="block text-[11px] font-bold text-gray-500 uppercase">Total ítem</span>

@@ -79,6 +79,8 @@ export default function BannerPromos({ promosIniciales = [] }) {
           <a
             href={promoActual.productoId ? `#producto-${promoActual.productoId}` : '#carta'}
             onClick={() => {
+              document.documentElement.classList.remove('menu-movil-abierto');
+              window.dispatchEvent(new Event('cerrar-menu-movil'));
               if (promoActual.productoId) {
                 window.dispatchEvent(
                   new CustomEvent('destacar-producto', { detail: promoActual.productoId })
@@ -89,6 +91,7 @@ export default function BannerPromos({ promosIniciales = [] }) {
           >
             Aprovechar Promo
           </a>
+
           {promos.length > 1 && (
             <button
               type="button"

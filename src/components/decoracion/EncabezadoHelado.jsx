@@ -50,6 +50,11 @@ export default function EncabezadoHelado() {
     return () => document.body.classList.remove('menu-movil-abierto');
   }, [menuAbierto]);
 
+    useEffect(() => {
+    window.addEventListener('cerrar-menu-movil', cerrarMenu);
+    return () => window.removeEventListener('cerrar-menu-movil', cerrarMenu);
+  }, []);
+
   const subirSuavemente = () => {
     cerrarMenu();
     window.scrollTo({ top: 0, behavior: 'smooth' });

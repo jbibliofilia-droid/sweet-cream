@@ -152,7 +152,7 @@ export default function AdminIngredientes({ clave }) {
 
       <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#D0DCEF] space-y-5">
         <div>
-          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-center md:text-left">
+          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-left">
             Toppings y Salsas Extra
           </h3>
 
@@ -175,7 +175,7 @@ export default function AdminIngredientes({ clave }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-center md:text-left">
+          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-left">
             Ingredientes Incluidos Base
           </h3>
           <ul className="divide-y divide-gray-100">
@@ -195,7 +195,7 @@ export default function AdminIngredientes({ clave }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-center md:text-left">
+          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-left">
             Formatos Armar desde Cero
           </h3>
 

@@ -174,12 +174,12 @@ export default async function HomePage() {
 
       <main className="flex-1 w-full">
 
-                <BannerPromos promosIniciales={promosIniciales} />
+        <BannerPromos promosIniciales={promosIniciales} />
 
-        <section className="py-12 md:py-16 px-4 text-center max-w-4xl mx-auto">
-          <div className="flex flex-col items-center gap-2.5 mb-4">
+        <section className="pt-4 pb-12 md:py-14 px-4 text-center max-w-4xl mx-auto">
+          <div className="flex flex-col items-center gap-2 mb-4 md:mb-5">
             {/* Fila 1: Ubicación y JUNAEB con exactamente el mismo ancho */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-xl">
               <span
                 data-clave-admin="3"
                 style={{
@@ -201,18 +201,18 @@ export default async function HomePage() {
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold text-[#2D232E] leading-tight">
+          <h1 className="text-[2.15rem] sm:text-5xl md:text-6xl font-extrabold text-[#2D232E] leading-[1.12]">
             Helados artesanales hechos con cariño en{' '}
             <span style={{ color: 'var(--color-primario)' }}>Concepción</span>
           </h1>
 
-          <p className="mt-4 text-lg text-gray-700 max-w-2xl mx-auto">
+          <p className="mt-3.5 md:mt-4 text-base md:text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
             Disfruta a tu manera de nuestros canastillos gigantes, conos crocantes, frappuccinos y
             opciones 100% fruta sin azúcar en el corazón de la ciudad.
           </p>
 
           {/* Par de botones principales con exactamente el mismo ancho */}
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <div className="mt-8 md:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
             <a
               href="#carta"
               style={{ backgroundColor: 'var(--color-primario)' }}
