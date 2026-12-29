@@ -220,24 +220,30 @@ export default async function HomePage() {
         </header>
       </div>
 
-        <main className="flex-1 w-full">
-        <BannerPromos promosIniciales={promosIniciales} />
+      <main className="flex-1 w-full">
+
+                <BannerPromos promosIniciales={promosIniciales} />
 
         <section className="py-12 md:py-16 px-4 text-center max-w-4xl mx-auto">
-          <div className="inline-flex flex-wrap justify-center gap-2 mb-4">
-            <span
-              data-clave-admin="3"
-              style={{
-                backgroundColor: 'var(--color-primario-suave)',
-                color: 'var(--color-primario)',
-              }}
-              className="font-bold px-4 py-1.5 rounded-full text-xs md:text-sm select-none"
-            >
-              📍 Orompello 563, Concepción
-            </span>
-            <span className="bg-[#00509D]/12 text-[#00509D] border border-[#00509D]/25 font-extrabold px-4 py-1.5 rounded-full text-xs md:text-sm">
-              💳 Aceptamos Tarjeta JUNAEB
-            </span>
+          <div className="flex flex-col items-center gap-2.5 mb-4">
+            {/* Fila 1: Ubicación y JUNAEB con exactamente el mismo ancho */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
+              <span
+                data-clave-admin="3"
+                style={{
+                  backgroundColor: 'var(--color-primario-suave)',
+                  color: 'var(--color-primario)',
+                }}
+                className="w-full py-1.5 px-4 flex items-center justify-center rounded-full font-bold text-xs md:text-sm select-none border border-transparent"
+              >
+                📍 Orompello 563, Concepción
+              </span>
+              <span className="w-full py-1.5 px-4 flex items-center justify-center rounded-full bg-[#00509D]/12 text-[#00509D] border border-[#00509D]/25 font-extrabold text-xs md:text-sm">
+                💳 Aceptamos Tarjeta JUNAEB
+              </span>
+            </div>
+
+            {/* Fila 2: Horario centrado debajo */}
             <span className="bg-[#FFB800]/20 text-[#9A6B00] font-bold px-4 py-1.5 rounded-full text-xs md:text-sm">
               🕒 Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
             </span>
@@ -252,11 +258,13 @@ export default async function HomePage() {
             Disfruta a tu manera de nuestros canastillos gigantes, conos crocantes, frappuccinos y
             opciones 100% fruta sin azúcar en el corazón de la ciudad.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-4">
+
+          {/* Par de botones principales con exactamente el mismo ancho */}
+          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
             <a
               href="#carta"
               style={{ backgroundColor: 'var(--color-primario)' }}
-              className="hover:opacity-90 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md transition"
+              className="w-full py-3.5 px-7 flex items-center justify-center border-2 border-transparent hover:opacity-90 text-white font-bold rounded-2xl shadow-md transition"
             >
               Armar mi Helado Online
             </a>
@@ -271,7 +279,7 @@ export default async function HomePage() {
         <CarruselClientes fotosIniciales={fotosIniciales} />
         <MuroResenas />
 
-        <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
+                <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
           <h2 className="text-2xl md:text-3xl font-bold text-center text-[#2D232E] mb-8">
             Preguntas Frecuentes sobre Sweet Cream
           </h2>
@@ -344,7 +352,11 @@ export default async function HomePage() {
 
             <div className="flex flex-wrap justify-center gap-3 pt-1">
               <a
-                href="https://instagram.com/sweetcreamcl/?hl=es-la"
+                href={
+                  'https://' +
+                  'https://instagram.com' +
+                  'sweetcreamcl/?hl=es-la'
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -356,7 +368,7 @@ export default async function HomePage() {
                 📸 Instagram (@sweetcreamcl)
               </a>
 
-             <a
+              <a
                 href={
                   'https://' +
                   'wa.me/' +
@@ -370,7 +382,6 @@ export default async function HomePage() {
               >
                 💬 WhatsApp Directo
               </a>
-
             </div>
 
             <div className="pt-4 border-t border-gray-200 flex flex-col items-center gap-2">
@@ -390,6 +401,5 @@ export default async function HomePage() {
     </div>
   );
 }
-
 
 

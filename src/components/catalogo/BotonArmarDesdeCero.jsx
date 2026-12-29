@@ -22,7 +22,7 @@ export default function BotonArmarDesdeCero() {
         borderColor: 'var(--color-primario)',
         color: 'var(--color-primario)',
       }}
-      className="bg-white hover:bg-gray-50 border-2 font-bold px-7 py-3.5 rounded-2xl shadow-sm transition cursor-pointer"
+      className="w-full flex items-center justify-center bg-white hover:bg-gray-50 border-2 font-bold px-7 py-3.5 rounded-2xl shadow-sm transition cursor-pointer"
     >
       ✨ Armar mi Helado desde Cero
     </button>
