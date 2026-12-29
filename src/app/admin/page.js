@@ -50,19 +50,13 @@ export default function AdminPage() {
     } catch {}
   };
 
-    useEffect(() => {
-    const verificarSesion = async () => {
-      try {
-        const res = await fetch('/api/admin-auth');
-        if (res.ok) {
-          setClaveActiva('cookie-activa');
-          setAutorizado(true);
-        }
-      } catch {} finally {
-        setCargandoSesion(false);
-      }
-    };
-    verificarSesion();
+  useEffect(() => {
+    const sesionGuardada = sessionStorage.getItem('sc_admin_clave');
+    if (sesionGuardada) {
+      setClaveActiva(sesionGuardada);
+      setAutorizado(true);
+    }
+    setCargandoSesion(false);
     cargarSabores();
   }, []);
 
@@ -98,17 +92,17 @@ export default function AdminPage() {
     }
   };
 
-   const manejarDesbloqueo = useCallback(() => {
-    setClaveActiva('cookie-activa');
+  const manejarDesbloqueo = useCallback(() => {
+    sessionStorage.setItem('sc_admin_clave', claveActiva);
     setAutorizado(true);
-  }, []);
+  }, [claveActiva]);
 
   const manejarBloqueoSilencioso = useCallback(() => {
     setClaveActiva('');
     setFaseBoveda('bloqueado');
   }, []);
 
-    const cerrarSesionSegura = async () => {
+  const cerrarSesionSegura = async () => {
     try {
       await fetch('/api/admin-auth', { method: 'DELETE' });
     } catch {}
@@ -162,7 +156,7 @@ export default function AdminPage() {
 
   if (cargandoSesion) return null;
 
-  return (
+    return (
     <main
       className={`bg-[#F4F7FC] px-4 max-w-4xl mx-auto text-[#1B263B] ${
         !autorizado
@@ -187,7 +181,6 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {/* Formulario siempre visible en sigilo hasta desbloquear */}
       {!autorizado && (
         <form
           onSubmit={verificarCredenciales}
@@ -242,7 +235,6 @@ export default function AdminPage() {
         </form>
       )}
 
-            {/* Contenedor Superpuesto fluido sin saltos de altura */}
       {!autorizado && (
         <div className="relative flex-1 flex flex-col min-h-0 overflow-hidden rounded-3xl">
           <div className="relative z-20 flex-1 flex flex-col min-h-0">
@@ -253,7 +245,6 @@ export default function AdminPage() {
             />
           </div>
 
-          {/* Vista previa neutra detrás del cierre (con los 6 botones del mismo tamaño) */}
           <div
             aria-hidden="true"
             className="absolute inset-0 z-10 p-4 space-y-4 pointer-events-none select-none"
@@ -273,14 +264,13 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* Precarga silenciosa de montos mientras el usuario escribe la palabra clave */}
       {!autorizado && faseBoveda === 'reto' && claveActiva && (
         <div className="hidden" aria-hidden="true">
           <AdminPedidos clave={claveActiva} />
         </div>
       )}
 
-      {autorizado && (
+            {autorizado && (
         <>
           <div className="bg-white p-4 rounded-2xl shadow-2xs border border-[#1034A6]/25 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#1034A6]">
             <span>🛡️ Bóveda abierta • Sesión administrativa activa</span>
@@ -289,7 +279,6 @@ export default function AdminPage() {
             </span>
           </div>
 
-          {/* 6 botones exactamente del mismo ancho (2 columnas en celular, 3 en PC) */}
           <nav aria-label="Secciones del panel" className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-8">
             {PESTANAS.map((tab) => {
               const activa = pestana === tab.id;
@@ -424,4 +413,5 @@ export default function AdminPage() {
     </main>
   );
 }
+
 
