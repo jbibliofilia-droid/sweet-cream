@@ -28,7 +28,7 @@ export default function EncabezadoHelado() {
     const verificarScroll = () => {
       const scrollActual = window.scrollY + window.innerHeight;
       const alturaTotal = document.documentElement.scrollHeight;
-      setEnElFondo(alturaTotal - scrollActual <= 220);
+      setEnElFondo(alturaTotal - scrollActual <= 60);
     };
 
     verificarScroll();
@@ -41,22 +41,17 @@ export default function EncabezadoHelado() {
     };
   }, []);
 
-  useEffect(() => {
-    if (menuAbierto) {
-      document.body.classList.add('menu-movil-abierto');
-    } else {
-      document.body.classList.remove('menu-movil-abierto');
-    }
-    return () => document.body.classList.remove('menu-movil-abierto');
-  }, [menuAbierto]);
-
   const subirSuavemente = () => {
     cerrarMenu();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
+    <div
+      className={`${
+        enElFondo && menuAbierto ? 'relative md:sticky' : 'sticky'
+      } top-0 z-20 px-2 sm:px-4 pt-2 w-full`}
+    >
       <header
         style={{
           backgroundImage:
