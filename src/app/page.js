@@ -269,32 +269,76 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-4 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-24 md:[.menu-movil-abierto_&]:translate-y-0"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-24 md:[.menu-movil-abierto_&]:translate-y-0"
         >
+          {/* Borde tubular enrollado clásico del barquillo en la parte superior */}
+          <div
+            aria-hidden="true"
+            style={{
+              backgroundImage:
+                'linear-gradient(180deg, #F3CA8E 0%, #D99B4E 65%, #B8792E 100%)',
+            }}
+            className="pointer-events-none select-none absolute top-0 left-0 right-0 h-6 sm:h-7 rounded-full border-y-2 border-[#7A4B18]/60 shadow-md z-0"
+          />
 
-          {/* Chorreo de helado artesanal derritiéndose sobre el barquillo y costados */}
+          {/* Chorreo acentuado con el color de la crema/temática cayendo hasta la mitad por los costados */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-0 overflow-hidden"
           >
             <svg
-              viewBox="0 0 1200 185"
+              viewBox="0 0 1200 320"
               preserveAspectRatio="none"
-              className="w-full h-36 sm:h-44 drop-shadow-sm"
+              className="w-full h-64 sm:h-72 drop-shadow-md"
             >
               <path
-                d="M0,0 L1200,0 L1200,68 C1175,68 1170,155 1152,155 C1134,155 1130,52 1105,52 C1080,52 1074,118 1056,118 C1038,118 1032,42 1005,42 C978,42 972,88 955,88 C938,88 932,34 900,34 C865,34 855,62 835,62 C815,62 805,28 765,28 C725,28 715,52 695,52 C675,52 665,26 600,26 C535,26 525,52 505,52 C485,52 475,28 435,28 C395,28 385,62 365,62 C345,62 335,34 300,34 C268,34 262,88 245,88 C228,88 222,42 195,42 C168,42 162,118 144,118 C126,118 120,52 95,52 C70,52 66,155 48,155 C30,155 25,68 0,68 Z"
-                fill="var(--color-fondo)"
+                d="M0,0 L1200,0 L1200,95 C1178,95 1172,265 1150,265 C1128,265 1124,78 1096,78 C1068,78 1062,195 1040,195 C1018,195 1012,56 982,56 C952,56 946,125 926,125 C906,125 898,42 860,42 C820,42 808,68 784,68 C760,68 748,34 695,34 C645,34 635,54 600,54 C565,54 555,34 505,34 C452,34 440,68 416,68 C392,68 380,42 340,42 C302,42 294,125 274,125 C254,125 248,56 218,56 C188,56 182,195 160,195 C138,195 132,78 104,78 C76,78 72,265 50,265 C28,265 22,95 0,95 Z"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="5"
+                strokeLinejoin="round"
               />
-              {/* Gotas sueltas cayendo por los costados lejos de las letras */}
-              <ellipse cx="48" cy="172" rx="9" ry="12" fill="var(--color-fondo)" />
-              <ellipse cx="144" cy="138" rx="7" ry="10" fill="var(--color-fondo)" />
-              <ellipse cx="1056" cy="138" rx="7" ry="10" fill="var(--color-fondo)" />
-              <ellipse cx="1152" cy="172" rx="9" ry="12" fill="var(--color-fondo)" />
+              {/* Gotas cremosas sueltas cayendo por los costados lejos de las letras */}
+              <ellipse
+                cx="50"
+                cy="292"
+                rx="11"
+                ry="15"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4"
+              />
+              <ellipse
+                cx="160"
+                cy="222"
+                rx="9"
+                ry="12"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4"
+              />
+              <ellipse
+                cx="1040"
+                cy="222"
+                rx="9"
+                ry="12"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4"
+              />
+              <ellipse
+                cx="1150"
+                cy="292"
+                rx="11"
+                ry="15"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4"
+              />
             </svg>
           </div>
 
-          <div className="max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
+          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
             <div>
               <p
                 style={{ color: 'var(--color-primario)' }}
@@ -317,7 +361,7 @@ export default async function HomePage() {
               <a
                 href={
                   'https://' +
-                  'https://instagram.com/sweetcreamcl/?hl=es-la'
+                  'https://instagram.com'
                 }
                 target="_blank"
                 rel="noopener noreferrer"
