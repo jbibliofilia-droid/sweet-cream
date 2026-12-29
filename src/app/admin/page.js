@@ -50,11 +50,12 @@ export default function AdminPage() {
     } catch {}
   };
 
-   useEffect(() => {
+    useEffect(() => {
     const verificarSesion = async () => {
       try {
         const res = await fetch('/api/admin-auth');
         if (res.ok) {
+          setClaveActiva('cookie-activa');
           setAutorizado(true);
         }
       } catch {} finally {
@@ -97,11 +98,10 @@ export default function AdminPage() {
     }
   };
 
-  const manejarDesbloqueo = useCallback(() => {
-    setClaveActiva('');
+   const manejarDesbloqueo = useCallback(() => {
+    setClaveActiva('cookie-activa');
     setAutorizado(true);
   }, []);
-
 
   const manejarBloqueoSilencioso = useCallback(() => {
     setClaveActiva('');
