@@ -5,6 +5,7 @@
 
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 const TEMAS_VALIDOS = [
   'normal',
@@ -46,8 +47,8 @@ export async function PATCH(request) {
   try {
     const body = await request.json();
 
-    if ((body.clave || '').trim() !== (process.env.ADMIN_PASSWORD || '').trim()) {
-      return NextResponse.json({ error: 'Contraseña de administrador incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     if (body.tema) {

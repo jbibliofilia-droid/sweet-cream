@@ -6,7 +6,7 @@
 import { NextResponse } from 'next/server';
 import { sanitizarTexto } from '@/lib/seguridad';
 import { supabaseAdmin } from '@/lib/supabase';
-import { SABORES_DEL_DIA } from '@/data/catalogo';
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 export async function GET() {
   try {
@@ -17,9 +17,8 @@ export async function GET() {
       .order('actualizado_en', { ascending: false });
 
     if (error || !data || data.length === 0) {
-        return NextResponse.json({ sabores: [] }, { status: 200 });
-}
-
+      return NextResponse.json({ sabores: [] }, { status: 200 });
+    }
 
     const formateados = data.map((s) => ({
       id: s.id,
@@ -39,8 +38,8 @@ export async function POST(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
-      return NextResponse.json({ error: 'Contraseña de administrador incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     const nombre = sanitizarTexto(body.nombre, 50);
@@ -70,7 +69,7 @@ export async function DELETE(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
+    if (!autorizarPeticionAdmin(request, body.clave)) {
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 

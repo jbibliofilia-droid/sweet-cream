@@ -6,6 +6,7 @@
 import { NextResponse } from 'next/server';
 import { sanitizarTexto } from '@/lib/seguridad';
 import { supabaseAdmin } from '@/lib/supabase';
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 export async function GET() {
   try {
@@ -25,8 +26,8 @@ export async function PATCH(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
-      return NextResponse.json({ error: 'Contraseña incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     const actualizaciones = { activo: Boolean(body.activo) };

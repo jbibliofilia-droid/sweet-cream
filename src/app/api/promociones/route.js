@@ -6,6 +6,7 @@
 import { NextResponse } from 'next/server';
 import { sanitizarTexto } from '@/lib/seguridad';
 import { supabaseAdmin } from '@/lib/supabase';
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 const PROMO_RESPALDO = [
   {
@@ -49,8 +50,8 @@ export async function POST(request) {
   try {
     const body = await request.json();
 
-    if ((body.clave || '').trim() !== (process.env.ADMIN_PASSWORD || '').trim()) {
-      return NextResponse.json({ error: 'Contraseña incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     const etiqueta = sanitizarTexto(body.etiqueta, 30);
@@ -104,7 +105,7 @@ export async function DELETE(request) {
   try {
     const body = await request.json();
 
-    if ((body.clave || '').trim() !== (process.env.ADMIN_PASSWORD || '').trim()) {
+    if (!autorizarPeticionAdmin(request, body.clave)) {
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 

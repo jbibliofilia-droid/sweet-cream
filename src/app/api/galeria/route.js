@@ -6,16 +6,7 @@
 import { NextResponse } from 'next/server';
 import { sanitizarTexto } from '@/lib/seguridad';
 import { supabaseAdmin } from '@/lib/supabase';
-
-const FOTOS_RESPALDO = [
-  {
-    id: 'foto-1',
-    url: '/images/cliente1.jpg',
-    alt: 'Familia disfrutando conos artesanales en Sweet Cream Concepción',
-    titulo: 'Tardes dulces en familia',
-    descripcion: 'Nuestros canastillos gigantes hechos en el momento en Orompello 563.',
-  },
-];
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 export async function GET() {
   try {
@@ -25,9 +16,8 @@ export async function GET() {
       .order('creado_en', { ascending: false });
 
     if (error || !data || data.length === 0) {
-        return NextResponse.json({ fotos: [] }, { status: 200 });
-}
-
+      return NextResponse.json({ fotos: [] }, { status: 200 });
+    }
 
     const formateadas = data.map((f) => ({
       id: f.id,
@@ -47,16 +37,17 @@ export async function POST(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
-      return NextResponse.json({ error: 'Contraseña incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     const titulo = sanitizarTexto(body.titulo, 60);
     const descripcion = sanitizarTexto(body.descripcion, 140);
     const imagenUrl = typeof body.imagenUrl === 'string' ? body.imagenUrl.trim() : '';
+    const urlValida = imagenUrl.startsWith('https://') || imagenUrl.startsWith('/');
 
-    if (!titulo || !descripcion || !imagenUrl) {
-      return NextResponse.json({ error: 'Completa el título, descripción y sube una foto.' }, { status: 400 });
+    if (!titulo || !descripcion || !urlValida) {
+      return NextResponse.json({ error: 'Completa el título, descripción y sube una foto válida.' }, { status: 400 });
     }
 
     const { data, error } = await supabaseAdmin
@@ -77,7 +68,7 @@ export async function DELETE(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
+    if (!autorizarPeticionAdmin(request, body.clave)) {
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 

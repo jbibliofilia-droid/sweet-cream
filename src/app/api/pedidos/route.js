@@ -6,12 +6,13 @@
 import { NextResponse } from 'next/server';
 import { sanitizarTexto, verificarIntegridadPedido } from '@/lib/seguridad';
 import { supabaseAdmin } from '@/lib/supabase';
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
-  const clave = (searchParams.get('clave') || '').trim();
+  const clave = searchParams.get('clave') || '';
 
-  if (clave !== (process.env.ADMIN_PASSWORD || '').trim()) {
+  if (!autorizarPeticionAdmin(request, clave)) {
     return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
   }
 
@@ -90,8 +91,8 @@ export async function PATCH(request) {
   try {
     const body = await request.json();
 
-    if ((body.clave || '').trim() !== (process.env.ADMIN_PASSWORD || '').trim()) {
-      return NextResponse.json({ error: 'Contraseña incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     const nuevoEstado = body.estadoPago === 'Pagado' ? 'Pagado' : 'Por Pagar';
@@ -114,8 +115,8 @@ export async function DELETE(request) {
     const body = await request.json();
 
     if (body.cerrarCaja) {
-      if ((body.clave || '').trim() !== (process.env.ADMIN_PASSWORD || '').trim()) {
-        return NextResponse.json({ error: 'Contraseña incorrecta.' }, { status: 401 });
+      if (!autorizarPeticionAdmin(request, body.clave)) {
+        return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
       }
       const { error } = await supabaseAdmin
         .from('pedidos')
@@ -139,4 +140,3 @@ export async function DELETE(request) {
     return NextResponse.json({ error: 'Error al procesar eliminación.' }, { status: 500 });
   }
 }
-

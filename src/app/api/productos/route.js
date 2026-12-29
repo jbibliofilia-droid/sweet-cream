@@ -7,6 +7,7 @@ import { NextResponse } from 'next/server';
 import { sanitizarTexto } from '@/lib/seguridad';
 import { supabaseAdmin } from '@/lib/supabase';
 import { CATALOGO_PRODUCTOS } from '@/data/catalogo';
+import { autorizarPeticionAdmin } from '@/lib/seguridadAdmin';
 
 export async function GET() {
   try {
@@ -18,7 +19,6 @@ export async function GET() {
     if (error || !data || data.length === 0) {
       return NextResponse.json({ productos: [] }, { status: 200 });
     }
-
 
     const formateados = data.map((p) => ({
       id: p.id,
@@ -41,8 +41,8 @@ export async function POST(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
-      return NextResponse.json({ error: 'Contraseña incorrecta.' }, { status: 401 });
+    if (!autorizarPeticionAdmin(request, body.clave)) {
+      return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
     const nombre = sanitizarTexto(body.nombre, 60);
@@ -51,9 +51,10 @@ export async function POST(request) {
     const aceptaJunaeb = Boolean(body.aceptaJunaeb);
     const enPromocion = Boolean(body.enPromocion);
     const imagenUrl = typeof body.imagenUrl === 'string' ? body.imagenUrl.trim() : '';
+    const urlValida = imagenUrl.startsWith('https://') || imagenUrl.startsWith('/');
 
-    if (!nombre || !descripcion || !Number.isInteger(precio) || precio <= 0 || !imagenUrl) {
-      return NextResponse.json({ error: 'Completa todos los campos y sube una foto.' }, { status: 400 });
+    if (!nombre || !descripcion || !Number.isInteger(precio) || precio <= 0 || !urlValida) {
+      return NextResponse.json({ error: 'Completa todos los campos y sube una foto válida.' }, { status: 400 });
     }
 
     const { data, error } = await supabaseAdmin
@@ -83,7 +84,7 @@ export async function DELETE(request) {
   try {
     const body = await request.json();
 
-    if (body.clave !== process.env.ADMIN_PASSWORD) {
+    if (!autorizarPeticionAdmin(request, body.clave)) {
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
