@@ -1,5 +1,5 @@
 /**
- * @fileoverview Encabezado con menú hamburguesa desplegable estilo copos de helado en móvil.
+ * @fileoverview Encabezado con menú hamburguesa desplegable debajo de la crema estilo píldora.
  * @module components/decoracion/EncabezadoHelado
  */
 
@@ -14,6 +14,7 @@ export default function EncabezadoHelado() {
 
   return (
     <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
+      {/* Encabezado Principal (Siempre compacto con su borde de crema abajo) */}
       <header
         style={{
           backgroundImage:
@@ -75,36 +76,6 @@ export default function EncabezadoHelado() {
           </div>
         </div>
 
-        {/* Acordeón estilo Copos de Helado (Empuja el banner hacia abajo al abrirse) */}
-        {menuAbierto && (
-          <nav className="md:hidden px-4 pb-5 pt-2 flex flex-col gap-2.5">
-            <a
-              href="#carta"
-              onClick={cerrarMenu}
-              style={{ color: 'var(--color-primario)' }}
-              className="w-full py-3.5 px-5 bg-white hover:bg-white/95 font-extrabold text-sm text-center rounded-t-[1.75rem] rounded-b-xl shadow-md border-b-4 border-black/10 transition"
-            >
-              🍦 Sabores y Carta
-            </a>
-            <a
-              href="#resenas"
-              onClick={cerrarMenu}
-              style={{ color: 'var(--color-primario)' }}
-              className="w-full py-3.5 px-5 bg-white hover:bg-white/95 font-extrabold text-sm text-center rounded-t-[1.75rem] rounded-b-xl shadow-md border-b-4 border-black/10 transition"
-            >
-              ⭐ Reseñas
-            </a>
-            <a
-              href="#faq"
-              onClick={cerrarMenu}
-              style={{ color: 'var(--color-primario)' }}
-              className="w-full py-3.5 px-5 bg-white hover:bg-white/95 font-extrabold text-sm text-center rounded-t-[1.75rem] rounded-b-xl shadow-md border-b-4 border-black/10 transition"
-            >
-              📍 Ubicación
-            </a>
-          </nav>
-        )}
-
         {/* Borde crema derretida inferior */}
         <svg
           aria-hidden="true"
@@ -116,6 +87,52 @@ export default function EncabezadoHelado() {
           <path d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z" />
         </svg>
       </header>
+
+      {/* Acordeón debajo del encabezado (mismo tamaño y forma de las etiquetas Orompello / JUNAEB / Horarios) */}
+      {menuAbierto && (
+        <nav
+          aria-label="Menú móvil"
+          style={{ backgroundColor: 'var(--color-fondo)' }}
+          className="md:hidden pt-7 pb-3 px-4 flex flex-col items-center gap-2 rounded-b-3xl shadow-md border-b border-black/5"
+        >
+          <a
+            href="#carta"
+            onClick={cerrarMenu}
+            style={{
+              backgroundColor: 'var(--color-primario-suave)',
+              color: 'var(--color-primario)',
+              borderColor: 'var(--color-primario)',
+            }}
+            className="w-full max-w-xl py-1.5 px-4 flex items-center justify-center rounded-full border font-extrabold text-xs shadow-2xs transition hover:opacity-90"
+          >
+            🍦 Sabores y Carta
+          </a>
+          <a
+            href="#resenas"
+            onClick={cerrarMenu}
+            style={{
+              backgroundColor: 'var(--color-primario-suave)',
+              color: 'var(--color-primario)',
+              borderColor: 'var(--color-primario)',
+            }}
+            className="w-full max-w-xl py-1.5 px-4 flex items-center justify-center rounded-full border font-extrabold text-xs shadow-2xs transition hover:opacity-90"
+          >
+            ⭐ Reseñas
+          </a>
+          <a
+            href="#faq"
+            onClick={cerrarMenu}
+            style={{
+              backgroundColor: 'var(--color-primario-suave)',
+              color: 'var(--color-primario)',
+              borderColor: 'var(--color-primario)',
+            }}
+            className="w-full max-w-xl py-1.5 px-4 flex items-center justify-center rounded-full border font-extrabold text-xs shadow-2xs transition hover:opacity-90"
+          >
+            📍 Ubicación
+          </a>
+        </nav>
+      )}
     </div>
   );
 }
