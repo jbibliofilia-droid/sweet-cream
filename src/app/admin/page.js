@@ -50,13 +50,19 @@ export default function AdminPage() {
     } catch {}
   };
 
-  useEffect(() => {
-    const sesionGuardada = sessionStorage.getItem('sc_admin_clave');
-    if (sesionGuardada) {
-      setClaveActiva(sesionGuardada);
-      setAutorizado(true);
-    }
-    setCargandoSesion(false);
+    useEffect(() => {
+    const verificarSesion = async () => {
+      try {
+        const res = await fetch('/api/admin-auth', { credentials: 'include' });
+        if (res.ok) {
+          setClaveActiva('cookie-activa');
+          setAutorizado(true);
+        }
+      } catch {} finally {
+        setCargandoSesion(false);
+      }
+    };
+    verificarSesion();
     cargarSabores();
   }, []);
 
@@ -92,10 +98,10 @@ export default function AdminPage() {
     }
   };
 
-  const manejarDesbloqueo = useCallback(() => {
-    sessionStorage.setItem('sc_admin_clave', claveActiva);
+    const manejarDesbloqueo = useCallback(() => {
+    setClaveActiva('cookie-activa');
     setAutorizado(true);
-  }, [claveActiva]);
+  }, []);
 
   const manejarBloqueoSilencioso = useCallback(() => {
     setClaveActiva('');
