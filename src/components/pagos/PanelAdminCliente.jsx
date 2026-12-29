@@ -36,9 +36,9 @@ export default function PanelAdminCliente({
   const [faseBoveda, setFaseBoveda] = useState('cerrado');
   const [verificando, setVerificando] = useState(false);
   const [mostrarClave, setMostrarClave] = useState(false);
-
   const [pestana, setPestana] = useState('ventas');
   const [sabores, setSabores] = useState(saboresIniciales);
+  const [pedidos, setPedidos] = useState(pedidosIniciales);
   const [nombre, setNombre] = useState('');
   const [tipo, setTipo] = useState('100% Fruta');
   const [sinAzucar, setSinAzucar] = useState(true);
@@ -85,10 +85,12 @@ export default function PanelAdminCliente({
     }
   };
 
-  const manejarDesbloqueo = useCallback(() => {
-    setClaveActiva('cookie-activa');
-    setAutorizado(true);
-  }, []);
+  const manejarDesbloqueo = useCallback((datosBoveda) => {
+  if (datosBoveda?.pedidos) setPedidos(datosBoveda.pedidos);
+  if (datosBoveda?.sabores) setSabores(datosBoveda.sabores);
+  setClaveActiva('cookie-activa');
+  setAutorizado(true);
+}, []);
 
   const manejarBloqueoSilencioso = useCallback(() => {
     setClaveActiva('');
@@ -285,7 +287,7 @@ export default function PanelAdminCliente({
           </nav>
 
           <div className={pestana === 'ventas' ? 'block' : 'hidden'}>
-            <AdminPedidos clave={claveActiva} pedidosIniciales={pedidosIniciales} />
+            <AdminPedidos clave={claveActiva} pedidosIniciales={pedidos} />
           </div>
 
           <div className={pestana === 'sabores' ? 'block space-y-6' : 'hidden'}>

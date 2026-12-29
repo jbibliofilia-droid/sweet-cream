@@ -104,9 +104,10 @@ export default function BovedaCierreAdmin({ fase, alDesbloquear, alBloquear }) {
             if (p < 100) {
               requestAnimationFrame(animarCierre);
             } else {
-              alDesbloquear();
+              alDesbloquear(data);
             }
           };
+
           requestAnimationFrame(animarCierre);
         }, 420);
       } else {

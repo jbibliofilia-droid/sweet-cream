@@ -3,6 +3,7 @@
  * @module app/api/admin-auth/route
  */
 
+import { supabaseAdmin } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 import {
   obtenerIpCliente,
@@ -111,10 +112,31 @@ export async function POST(request) {
         );
       }
 
-    limpiarFallosIp(ip);
+          limpiarFallosIp(ip);
       const tokenSesion = firmarTokenSesion();
 
-      const response = NextResponse.json({ autorizado: true }, { status: 200 });
+      let pedidos = [];
+      let sabores = [];
+      try {
+        const [{ data: pedidosDb }, { data: saboresDb }] = await Promise.all([
+          supabaseAdmin.from('pedidos').select('*').order('creado_en', { ascending: false }),
+          supabaseAdmin
+            .from('sabores_rotativos')
+            .select('id, nombre, tipo, sin_azucar, color_badge')
+            .eq('activo', true)
+            .order('actualizado_en', { ascending: false }),
+        ]);
+        pedidos = pedidosDb || [];
+        sabores = (saboresDb || []).map((s) => ({
+          id: s.id,
+          nombre: s.nombre,
+          tipo: s.tipo,
+          sinAzucar: s.sin_azucar,
+          colorBadge: s.color_badge,
+        }));
+      } catch {}
+
+      const response = NextResponse.json({ autorizado: true, pedidos, sabores }, { status: 200 });
       response.cookies.set('sc_vault_session', tokenSesion, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -124,6 +146,7 @@ export async function POST(request) {
       });
 
       return response;
+
     }
 
     registrarFalloIp(ip);
