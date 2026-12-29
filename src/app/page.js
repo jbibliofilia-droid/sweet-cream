@@ -1,5 +1,5 @@
 /**
- * @fileoverview Página principal de Sweet Cream Concepción con precarga total en servidor (SSR).
+ * @fileoverview Página principal de Sweet Cream con precarga total en servidor (SSR).
  * @module app/page
  */
 
@@ -64,7 +64,7 @@ const PREGUNTAS_FRECUENTES = [
   {
     pregunta: '¿Dónde está ubicada la heladería Sweet Cream en Concepción?',
     respuesta:
-      'Estamos ubicados en Orompello 563, pleno centro de Concepción, a pasos de universidades y locomoción.',
+      'Estamos ubicados en Orompello 563 (entre Barros Arana y Freire), en pleno centro de Concepción, a pasos de la Plaza de la Independencia, universidades y paraderos de locomoción.',
   },
   {
     pregunta: '¿Aceptan tarjeta JUNAEB para comprar helados?',
@@ -220,7 +220,7 @@ export default async function HomePage() {
         </header>
       </div>
 
-              <main className="flex-1 w-full">
+        <main className="flex-1 w-full">
         <BannerPromos promosIniciales={promosIniciales} />
 
         <section className="py-12 md:py-16 px-4 text-center max-w-4xl mx-auto">
@@ -249,8 +249,8 @@ export default async function HomePage() {
           </h1>
 
           <p className="mt-4 text-lg text-gray-700 max-w-2xl mx-auto">
-            Disfruta en familia nuestros canastillos gigantes, conos crocantes, frappuccinos y
-            opciones 100% fruta sin azúcar en el corazón de Concepción.
+            Disfruta a tu manera de nuestros canastillos gigantes, conos crocantes, frappuccinos y
+            opciones 100% fruta sin azúcar en el corazón de la ciudad.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-4">
             <a
@@ -375,7 +375,7 @@ export default async function HomePage() {
 
             <div className="pt-4 border-t border-gray-200 flex flex-col items-center gap-2">
               <p className="text-[11px] text-gray-500">
-                © {new Date().getFullYear()} Sweet Cream Concepción. Hecho con cariño en Concepción.
+                © {new Date().getFullYear()} Sweet Cream . Hecho con cariño en Concepción.
               </p>
               <span className="inline-flex items-center gap-1.5 bg-[#EBF0FA] border border-[#1034A6]/25 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest uppercase text-[#1B263B] shadow-2xs">
                 Desarrollado por <strong className="text-[#1034A6]">TECHNIUM</strong>
