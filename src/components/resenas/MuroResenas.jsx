@@ -65,7 +65,7 @@ export default function MuroResenas() {
       aria-label="Reseñas de clientes"
       className="w-full py-12 px-4 max-w-6xl mx-auto scroll-mt-36"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between items-center text-center md:text-left gap-4 mb-8">
         <div>
           <h2 className="text-2xl md:text-3xl font-bold text-[#2D232E]">
             Lo que dicen nuestros clientes

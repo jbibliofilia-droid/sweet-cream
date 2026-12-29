@@ -170,7 +170,7 @@ export default function AdminPage() {
           : 'min-h-screen py-8'
       }`}
     >
-      <div className="flex flex-wrap justify-between items-center gap-4 mb-5 shrink-0">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-5 shrink-0 text-center md:text-left">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-widest text-[#1034A6]">
             Gestión de Heladería & Postres
@@ -181,7 +181,7 @@ export default function AdminPage() {
         <button
           type="button"
           onClick={cerrarSesionSegura}
-          className="bg-white border-2 border-[#1034A6] px-4 py-2 rounded-xl text-sm font-extrabold text-[#1034A6] hover:bg-[#1034A6] hover:text-white transition cursor-pointer"
+          className="w-full md:w-auto bg-white border-2 border-[#1034A6] px-4 py-2.5 rounded-xl text-sm font-extrabold text-[#1034A6] hover:bg-[#1034A6] hover:text-white transition cursor-pointer"
         >
           🔒 Cerrar Panel y Volver a Tienda
         </button>
@@ -314,7 +314,7 @@ export default function AdminPage() {
               onSubmit={agregarSabor}
               className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4"
             >
-              <h2 className="text-xl font-bold">Publicar Nuevo Sabor (Cada 48 hrs)</h2>
+              <h2 className="text-xl font-bold text-center md:text-left">Publicar Nuevo Sabor (Cada 48 hrs)</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold mb-1">Nombre del sabor</label>
@@ -374,7 +374,7 @@ export default function AdminPage() {
             </form>
 
             <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#D0DCEF]">
-              <h3 className="text-lg font-bold mb-4">Sabores Activos Actualmente</h3>
+              <h3 className="text-lg font-bold mb-4 text-center md:text-left">Sabores Activos Actualmente</h3>
               <ul className="divide-y divide-gray-100">
                 {sabores.map((s) => (
                   <li key={s.id} className="py-3 flex justify-between items-center">

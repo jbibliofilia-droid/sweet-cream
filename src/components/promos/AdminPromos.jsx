@@ -102,7 +102,9 @@ export default function AdminPromos({ clave }) {
         onSubmit={crearPromo}
         className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4"
       >
-        <h2 className="text-xl font-bold text-[#1B263B]">Cambiar Banner de Anuncios y Descuentos</h2>
+        <h2 className="text-xl font-bold text-[#1B263B] text-center md:text-left">
+          Cambiar Banner de Anuncios y Descuentos
+        </h2>
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
@@ -198,7 +200,10 @@ export default function AdminPromos({ clave }) {
       </form>
 
       <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#D0DCEF]">
-        <h3 className="text-lg font-bold text-[#1B263B] mb-4">Anuncios Activos en el Banner</h3>
+        <h3 className="text-lg font-bold text-[#1B263B] mb-4 text-center md:text-left">
+          Anuncios Activos en el Banner
+        </h3>
+
         <ul className="divide-y divide-gray-100">
           {promos.map((p) => (
             <li key={p.id} className="py-3 flex justify-between items-center gap-4">

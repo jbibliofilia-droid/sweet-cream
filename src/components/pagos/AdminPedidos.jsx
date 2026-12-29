@@ -112,28 +112,28 @@ export default function AdminPedidos({ clave }) {
     .filter((p) => p.estado_pago === 'Por Pagar')
     .reduce((acc, p) => acc + p.total, 0);
 
-      return (
+  return (
     <section className="mb-10 bg-white p-6 rounded-3xl shadow-md border-2 border-[#D0DCEF] space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-center md:text-left">
         <div>
           <h2 className="text-xl font-extrabold text-[#1B263B]">Monitor de Ventas en Tiempo Real</h2>
           <p className="text-xs text-gray-500">Se actualiza automáticamente cada 12 segundos</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 md:flex items-center gap-2.5 w-full md:w-auto">
           <button
             type="button"
             onClick={enviarReporteCorreo}
             disabled={enviandoCorreo}
-            className="bg-[#1034A6] hover:opacity-90 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
+            className="w-full md:w-48 flex items-center justify-center bg-[#1034A6] hover:opacity-90 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition cursor-pointer"
           >
-            {enviandoCorreo ? 'Enviando...' : '✉️ Enviar Cierre al Correo'}
+            {enviandoCorreo ? 'Enviando...' : '✉️ Enviar Cierre'}
           </button>
 
           <button
             type="button"
             onClick={cargarPedidos}
-            className="bg-[#EBF0FA] hover:bg-[#DCE5F7] text-[#1034A6] text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
+            className="w-full md:w-48 flex items-center justify-center bg-[#EBF0FA] hover:bg-[#DCE5F7] text-[#1034A6] text-xs font-bold px-3 py-2.5 rounded-xl transition cursor-pointer"
           >
             ↻ Actualizar ahora
           </button>

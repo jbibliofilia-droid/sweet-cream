@@ -168,13 +168,13 @@ export default function TiendaInteractiva({
     }
   };
 
-      return (
+return (
     <section id="carta" className="w-full py-12 px-4 max-w-6xl mx-auto scroll-mt-36">
       <div
         style={{ borderColor: 'var(--color-primario-suave)' }}
         className="bg-white rounded-3xl p-6 md:p-8 shadow-md border-2 mb-10"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between items-center text-center md:text-left gap-3 mb-4">
           <div>
             <span
               style={{ color: 'var(--color-primario)' }}
@@ -222,7 +222,7 @@ export default function TiendaInteractiva({
 
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2 space-y-5">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#2D232E]">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#2D232E] text-center md:text-left">
             2. Elige tu Formato o Especialidad
           </h2>
 
@@ -263,7 +263,7 @@ export default function TiendaInteractiva({
 
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
-                      <div className="flex justify-between items-start gap-2">
+                      <div className="flex justify-center md:justify-between items-baseline gap-2.5 text-center md:text-left">
                         <h3 className="font-extrabold text-lg text-[#2D232E]">{prod.nombre}</h3>
                         <span
                           style={{ color: 'var(--color-primario)' }}
@@ -272,7 +272,7 @@ export default function TiendaInteractiva({
                           ${prod.precio.toLocaleString('es-CL')}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                      <p className="text-xs text-gray-600 mt-1.5 leading-relaxed text-center md:text-left">
                         {prod.descripcion}
                       </p>
                     </div>

@@ -66,7 +66,7 @@ export default function AdminDecoracion({ clave }) {
   return (
     <section className="space-y-6 min-h-[420px]">
       <div className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4">
-        <div>
+        <div className="text-center md:text-left">
           <h2 className="text-xl font-bold text-[#1B263B]">Paleta de Colores de la Página</h2>
           <p className="text-xs text-gray-500">
             Cambia los colores principales de toda la tienda con un clic.
@@ -99,7 +99,7 @@ export default function AdminDecoracion({ clave }) {
       </div>
 
       <div className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4">
-        <div>
+        <div className="text-center md:text-left">
           <h2 className="text-xl font-bold text-[#1B263B]">Decoración Festiva de los Costados</h2>
           <p className="text-xs text-gray-500">
             Ambienta los bordes de la tienda en fechas especiales.

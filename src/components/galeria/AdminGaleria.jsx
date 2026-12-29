@@ -93,7 +93,9 @@ export default function AdminGaleria({ clave }) {
         onSubmit={subirFotoCarrusel}
         className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4"
       >
-        <h2 className="text-xl font-bold text-[#1B263B]">Subir Foto de Clientes Felices</h2>
+        <h2 className="text-xl font-bold text-[#1B263B] text-center md:text-left">
+          Subir Foto de Clientes Felices
+        </h2>
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
@@ -154,7 +156,10 @@ export default function AdminGaleria({ clave }) {
       </form>
 
       <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#D0DCEF]">
-        <h3 className="text-lg font-bold text-[#1B263B] mb-4">Fotos en el Carrusel</h3>
+        <h3 className="text-lg font-bold text-[#1B263B] mb-4 text-center md:text-left">
+          Fotos en el Carrusel
+        </h3>
+        
         <ul className="divide-y divide-gray-100">
           {fotos.map((f) => (
             <li key={f.id} className="py-3 flex justify-between items-center gap-4">

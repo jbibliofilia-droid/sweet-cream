@@ -85,7 +85,7 @@ export default function AdminIngredientes({ clave }) {
         onSubmit={agregarIngrediente}
         className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4"
       >
-        <h2 className="text-xl font-bold text-[#1B263B]">
+        <h2 className="text-xl font-bold text-[#1B263B] text-center md:text-left">
           Personalización: Toppings, Salsas y Formatos
         </h2>
 
@@ -152,9 +152,10 @@ export default function AdminIngredientes({ clave }) {
 
       <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#D0DCEF] space-y-5">
         <div>
-          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2">
+          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-center md:text-left">
             Toppings y Salsas Extra
           </h3>
+
           <ul className="divide-y divide-gray-100">
             {extras.map((item) => (
               <li key={item.id} className="py-2 flex justify-between items-center text-sm">
@@ -174,7 +175,7 @@ export default function AdminIngredientes({ clave }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2">
+          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-center md:text-left">
             Ingredientes Incluidos Base
           </h3>
           <ul className="divide-y divide-gray-100">
@@ -194,9 +195,10 @@ export default function AdminIngredientes({ clave }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2">
+          <h3 className="text-sm font-extrabold uppercase text-[#1034A6] mb-2 text-center md:text-left">
             Formatos Armar desde Cero
           </h3>
+
           <ul className="divide-y divide-gray-100">
             {bases.map((item) => (
               <li key={item.id} className="py-2 flex justify-between items-center text-sm">

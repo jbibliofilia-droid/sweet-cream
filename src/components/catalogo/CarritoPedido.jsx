@@ -74,7 +74,7 @@ export default function CarritoPedido({
       style={{ borderColor: 'var(--color-primario-suave)' }}
       className="bg-white rounded-3xl p-6 shadow-lg border-2 sticky top-28 space-y-5"
     >
-      <div className="border-b border-gray-100 pb-3">
+      <div className="border-b border-gray-100 pb-3 text-center md:text-left">
         <h3 className="text-xl font-extrabold text-[#2D232E]">Tu Pedido Sweet Cream</h3>
         {saborActual && (
           <p className="text-xs text-gray-500 mt-0.5">
@@ -82,6 +82,8 @@ export default function CarritoPedido({
           </p>
         )}
       </div>
+
+
 
       {carrito.length === 0 && !ordenConfirmada && (
         <p

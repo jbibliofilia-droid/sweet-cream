@@ -108,7 +108,9 @@ export default function AdminCatalogo({ clave }) {
         onSubmit={guardarProducto}
         className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4"
       >
-        <h2 className="text-xl font-bold text-[#1B263B]">Agregar Producto y Foto a la Carta</h2>
+        <h2 className="text-xl font-bold text-[#1B263B] text-center md:text-left">
+          Agregar Producto y Foto a la Carta
+        </h2>
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
@@ -207,7 +209,10 @@ export default function AdminCatalogo({ clave }) {
       </form>
 
       <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#D0DCEF]">
-        <h3 className="text-lg font-bold text-[#1B263B] mb-4">Productos en la Carta</h3>
+        <h3 className="text-lg font-bold text-[#1B263B] mb-4 text-center md:text-left">
+          Productos en la Carta
+        </h3>
+
         <ul className="divide-y divide-gray-100">
           {productos.map((p) => (
             <li key={p.id} className="py-3 flex justify-between items-center gap-4">
