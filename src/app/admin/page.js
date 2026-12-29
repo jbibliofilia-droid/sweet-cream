@@ -153,8 +153,7 @@ export default function AdminPage() {
 
   if (cargandoSesion) return null;
 
-
-    return (
+  return (
     <main
       className={`bg-[#F4F7FC] px-4 max-w-4xl mx-auto text-[#1B263B] ${
         !autorizado
@@ -234,7 +233,7 @@ export default function AdminPage() {
         </form>
       )}
 
-      {/* Contenedor Superpuesto fluido sin saltos de altura */}
+            {/* Contenedor Superpuesto fluido sin saltos de altura */}
       {!autorizado && (
         <div className="relative flex-1 flex flex-col min-h-0 overflow-hidden rounded-3xl">
           <div className="relative z-20 flex-1 flex flex-col min-h-0">
@@ -245,16 +244,16 @@ export default function AdminPage() {
             />
           </div>
 
-          {/* Vista previa neutra detrás del cierre (sin filtrar ventas reales) */}
+          {/* Vista previa neutra detrás del cierre (con los 6 botones del mismo tamaño) */}
           <div
             aria-hidden="true"
             className="absolute inset-0 z-10 p-4 space-y-4 pointer-events-none select-none"
           >
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {PESTANAS.map((tab) => (
                 <span
                   key={tab.id}
-                  className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-[#1B263B] border border-[#D0DCEF]"
+                  className="w-full flex items-center justify-center text-center px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-[#1B263B] border border-[#D0DCEF]"
                 >
                   {tab.label}
                 </span>
@@ -281,7 +280,8 @@ export default function AdminPage() {
             </span>
           </div>
 
-          <nav aria-label="Secciones del panel" className="flex flex-wrap gap-2 mb-8">
+          {/* 6 botones exactamente del mismo ancho (2 columnas en celular, 3 en PC) */}
+          <nav aria-label="Secciones del panel" className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-8">
             {PESTANAS.map((tab) => {
               const activa = pestana === tab.id;
               return (
@@ -289,7 +289,7 @@ export default function AdminPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setPestana(tab.id)}
-                  className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  className={`w-full flex items-center justify-center text-center px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                     activa
                       ? 'bg-[#1034A6] text-white shadow-md'
                       : 'bg-white text-[#1B263B] border border-[#D0DCEF] hover:border-[#1034A6]'
@@ -301,7 +301,7 @@ export default function AdminPage() {
             })}
           </nav>
 
-                    <div className={pestana === 'ventas' ? 'block' : 'hidden'}>
+          <div className={pestana === 'ventas' ? 'block' : 'hidden'}>
             <AdminPedidos clave={claveActiva} />
           </div>
 
@@ -415,6 +415,4 @@ export default function AdminPage() {
     </main>
   );
 }
-
-
 

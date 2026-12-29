@@ -9,6 +9,7 @@ import BannerPromos from '@/components/promos/BannerPromos';
 import CarruselClientes from '@/components/galeria/CarruselClientes';
 import BotonArmarDesdeCero from '@/components/catalogo/BotonArmarDesdeCero';
 import DecoracionLateral from '@/components/decoracion/DecoracionLateral';
+import EncabezadoHelado from '@/components/decoracion/EncabezadoHelado';
 import { supabaseAdmin } from '@/lib/supabase';
 import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin'; 
 import BovedaCierreAdmin from '@/components/decoracion/BovedaCierreAdmin';
@@ -169,56 +170,7 @@ export default async function HomePage() {
       style={{ ...estilosIniciales, backgroundColor: 'var(--color-fondo)' }}
       className="min-h-screen flex flex-col transition-colors duration-300"
     >
-      {/* Encabezado Superior estilo Crema de Helado */}
-      <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
-        <header
-          style={{
-            backgroundImage:
-              'linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%)',
-          }}
-          className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-2xl shadow-lg"
-        >
-          <div className="w-full px-6 md:px-12 py-5 grid grid-cols-3 items-center">
-            <div className="flex items-center justify-start">
-              <a href="#" className="flex items-center gap-2">
-                <img
-                  src="/images/logo.png"
-                  alt="Logo Sweet Cream Concepción"
-                  className="w-14 h-14 md:w-18 md:h-18 rounded-full object-cover shadow-md border-2 border-white"
-                />
-              </a>
-            </div>
-
-            <div className="text-center">
-              <span className="block font-extrabold text-2xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none">
-                Sweet Cream
-              </span>
-            </div>
-
-            <nav className="flex items-center justify-end gap-3 md:gap-5 text-xs md:text-sm font-extrabold text-white">
-              <a href="#carta" className="hover:text-[#FFB800] transition drop-shadow-xs">
-                Sabores y Carta
-              </a>
-              <a href="#resenas" className="hover:text-[#FFB800] transition hidden sm:inline drop-shadow-xs">
-                Reseñas
-              </a>
-              <a href="#faq" className="hover:text-[#FFB800] transition drop-shadow-xs">
-                Ubicación
-              </a>
-            </nav>
-          </div>
-
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1200 42"
-            preserveAspectRatio="none"
-            style={{ color: 'var(--color-secundario)' }}
-            className="absolute -bottom-5 left-0 w-full h-6 fill-current pointer-events-none"
-          >
-            <path d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z" />
-          </svg>
-        </header>
-      </div>
+      <EncabezadoHelado />
 
       <main className="flex-1 w-full">
 
@@ -243,8 +195,8 @@ export default async function HomePage() {
               </span>
             </div>
 
-            {/* Fila 2: Horario centrado debajo */}
-            <span className="bg-[#FFB800]/20 text-[#9A6B00] font-bold px-4 py-1.5 rounded-full text-xs md:text-sm">
+            {/* Fila 2: Horario con el mismo ancho en celular y tamaño normal en PC */}
+            <span className="w-full sm:w-auto max-w-xl bg-[#FFB800]/20 text-[#9A6B00] font-bold px-4 py-1.5 rounded-full text-xs md:text-sm">
               🕒 Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
             </span>
           </div>
@@ -352,7 +304,10 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-lg mx-auto">
               <a
-                href="https://instagram.com/sweetcreamcl/?hl=es-la"
+                href={
+                  'https://' +
+                  'https://instagram.com/sweetcreamcl/?hl=es-la'
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
