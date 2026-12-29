@@ -28,7 +28,7 @@ export default function EncabezadoHelado() {
     const verificarScroll = () => {
       const scrollActual = window.scrollY + window.innerHeight;
       const alturaTotal = document.documentElement.scrollHeight;
-      setEnElFondo(alturaTotal - scrollActual <= 60);
+      setEnElFondo(alturaTotal - scrollActual <= 220);
     };
 
     verificarScroll();
@@ -41,6 +41,15 @@ export default function EncabezadoHelado() {
     };
   }, []);
 
+  useEffect(() => {
+    if (menuAbierto) {
+      document.body.classList.add('menu-movil-abierto');
+    } else {
+      document.body.classList.remove('menu-movil-abierto');
+    }
+    return () => document.body.classList.remove('menu-movil-abierto');
+  }, [menuAbierto]);
+
   const subirSuavemente = () => {
     cerrarMenu();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -48,7 +57,6 @@ export default function EncabezadoHelado() {
 
   return (
     <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
-      {/* Encabezado Principal (Bocha de crema derretida) */}
       <header
         style={{
           backgroundImage:
@@ -56,7 +64,6 @@ export default function EncabezadoHelado() {
         }}
         className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-2xl shadow-lg"
       >
-        {/* Capa de Chispas de Colores (Aparecen suavemente al llegar al final de la página) */}
         <div
           aria-hidden="true"
           className={`absolute inset-0 overflow-hidden rounded-t-[2.5rem] rounded-b-2xl pointer-events-none transition-opacity duration-500 ${
@@ -78,7 +85,6 @@ export default function EncabezadoHelado() {
         </div>
 
         <div className="relative z-10 w-full px-5 md:px-12 py-4 md:py-5 grid grid-cols-3 items-center">
-          {/* Logo izquierda */}
           <div className="flex items-center justify-start">
             <a href="#" onClick={cerrarMenu} className="flex items-center gap-2">
               <img
@@ -89,7 +95,6 @@ export default function EncabezadoHelado() {
             </a>
           </div>
 
-                    {/* Centro: Título "Sweet Cream" o Botón Cereza al llegar al fondo */}
           <div className="flex items-center justify-center relative min-h-[3rem] md:min-h-[3.75rem]">
             <span
               className={`block font-extrabold text-xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none whitespace-nowrap transition-all duration-300 ${
@@ -101,7 +106,6 @@ export default function EncabezadoHelado() {
               Sweet Cream
             </span>
 
-            {/* Botón Cereza para subir suavemente */}
             <button
               type="button"
               onClick={subirSuavemente}
@@ -143,7 +147,6 @@ export default function EncabezadoHelado() {
             </button>
           </div>
 
-          {/* Navegación PC + Botón Hamburguesa Celular */}
           <div className="flex items-center justify-end">
             <nav className="hidden md:flex items-center gap-5 text-sm font-extrabold text-white">
               <a href="#carta" className="hover:text-[#FFB800] transition drop-shadow-xs">
@@ -176,7 +179,6 @@ export default function EncabezadoHelado() {
           </div>
         </div>
 
-        {/* Borde crema derretida inferior */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 42"
@@ -188,7 +190,6 @@ export default function EncabezadoHelado() {
         </svg>
       </header>
 
-      {/* Acordeón debajo del encabezado */}
       {menuAbierto && (
         <nav
           aria-label="Menú móvil"
@@ -236,4 +237,3 @@ export default function EncabezadoHelado() {
     </div>
   );
 }
-

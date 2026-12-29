@@ -255,7 +255,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="mt-44 md:mt-20 px-2 sm:px-6 pb-6 w-full">
+        <div className="mt-20 px-2 sm:px-6 pb-6 [.menu-movil-abierto_&]:pb-44 md:[.menu-movil-abierto_&]:pb-6 w-full transition-all duration-300">
         <footer
           style={{
             backgroundColor: '#E8B878',
