@@ -1,58 +1,16 @@
 /**
- * @fileoverview Endpoint de autenticación bancaria con Cookie HttpOnly, Rate Limiting y defensa profunda.
+ * @fileoverview Endpoint seguro de triple verificación con pausa anti-bots de 1.5s y defensa profunda.
  * @module app/api/admin-auth/route
  */
 
 import { NextResponse } from 'next/server';
-import {
-  obtenerIpCliente,
-  verificarBloqueoIp,
-  registrarFalloIp,
-  limpiarFallosIp,
-  firmarTokenSesion,
-  verificarTokenSesion,
-} from '@/lib/seguridadAdmin';
 
 const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const MENSAJE_CRYO =
   '❄️ SURPRISE! CRYO-MODE ACTIVATED. One more try and I\'ll freeze your browser harder than the six pounds of steel hanging between my legs. 🧱';
 
-export async function GET(request) {
-  const token = request.cookies.get('sc_vault_session')?.value;
-  const autenticado = verificarTokenSesion(token);
-  return NextResponse.json({ autenticado }, { status: autenticado ? 200 : 401 });
-}
-
-export async function DELETE() {
-  const response = NextResponse.json({ cerrado: true }, { status: 200 });
-  response.cookies.set('sc_vault_session', '', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    path: '/',
-    maxAge: 0,
-  });
-  return response;
-}
-
 export async function POST(request) {
-  const ip = obtenerIpCliente(request);
-
-  const estadoIp = verificarBloqueoIp(ip);
-  if (estadoIp.bloqueado) {
-    return NextResponse.json(
-      {
-        error: `Acceso bloqueado temporalmente. Intenta en ${estadoIp.minutosRestantes} min.`,
-        cryo_alert: MENSAJE_CRYO,
-      },
-      {
-        status: 429,
-        headers: { 'X-Cryo-Defense': MENSAJE_CRYO },
-      }
-    );
-  }
-
   try {
     const body = await request.json();
     const etapa = body.etapa || 'credenciales';
@@ -69,7 +27,6 @@ export async function POST(request) {
     const intentoManipulacion = Object.keys(body).some((k) => !clavesPermitidas.includes(k));
 
     if (intentoManipulacion) {
-      registrarFalloIp(ip);
       await esperar(1500);
       return NextResponse.json(
         { error: 'Acceso denegado.', cryo_alert: MENSAJE_CRYO },
@@ -85,7 +42,6 @@ export async function POST(request) {
       const claveIngresada = (body.clave || '').trim();
 
       if (correoIngresado !== correoOficial || claveIngresada !== claveOficial) {
-        registrarFalloIp(ip);
         await esperar(1500);
         return NextResponse.json(
           { error: 'Correo o contraseña de administrador incorrectos.' },
@@ -100,7 +56,6 @@ export async function POST(request) {
       const palabraIngresada = (body.palabra || '').trim().toLowerCase();
 
       if (palabraIngresada !== palabraOficial) {
-        registrarFalloIp(ip);
         await esperar(1500);
         return NextResponse.json(
           { autorizado: false, cryo_alert: MENSAJE_CRYO },
@@ -111,22 +66,9 @@ export async function POST(request) {
         );
       }
 
-      limpiarFallosIp(ip);
-      const tokenSesion = firmarTokenSesion();
-
-      const response = NextResponse.json({ autorizado: true }, { status: 200 });
-      response.cookies.set('sc_vault_session', tokenSesion, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/',
-        maxAge: 60 * 60 * 4,
-      });
-
-      return response;
+      return NextResponse.json({ autorizado: true }, { status: 200 });
     }
 
-    registrarFalloIp(ip);
     await esperar(1500);
     return NextResponse.json(
       { error: 'Etapa inválida.', cryo_alert: MENSAJE_CRYO },
