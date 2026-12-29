@@ -14,23 +14,20 @@ const SECUENCIA_SECRETA = 'max c c black';
 export default function SelloAutorTechnium() {
   const [mostrarCertificado, setMostrarCertificado] = useState(false);
 
-  // 1. Firma elegante en la consola del navegador (F12)
-  useEffect(() => {
-    const arteHelado = `
-       _.-.
-     ,'/ //\\
-    /// // /)
-   /// // //|
-  /// // ///
- /// // ///
-(\` : // /
- \`;\`_: /
-  \`._,'
+  // 1. Firma Max C. C. Black en la consola del navegador (F12)
+    useEffect(() => {
+    const arteAsintota = `
+   █████╗ ███████╗██╗███╗   ██╗████████╗ ██████╗ ████████╗ █████╗ 
+  ██╔══██╗██╔════╝██║████╗  ██║╚══██╔══╝██╔═══██╗╚══██╔══╝██╔══██╗
+  ███████║███████╗██║██╔██╗ ██║   ██║   ██║   ██║   ██║   ███████║
+  ██╔══██║╚════██║██║██║╚██╗██║   ██║   ██║   ██║   ██║   ██╔══██║
+  ██║  ██║███████║██║██║ ╚████║   ██║   ╚██████╔╝   ██║   ██║  ██║
+  ╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝    ╚═╝   ╚═╝  ╚═╝
     `;
 
     console.log(
-      `%c${arteHelado}\n%c🍦 SWEET CREAM CONCEPCIÓN %c\nArquitectura, Diseño & Seguridad por %cJean Rocha — TECHNIUM%c\nTodos los derechos reservados © 2026`,
-      'color: #FF4D79; font-weight: bold;',
+      `%c${arteAsintota}\n%c🍦 SWEET CREAM CONCEPCIÓN %c\nArquitectura, Diseño & Seguridad por %cJean Rocha — TECHNIUM%c\nTodos los derechos reservados © 2026`,
+      'color: #FF4D79; font-weight: bold; font-family: monospace;',
       'background: #1034A6; color: #FFFFFF; font-size: 14px; font-weight: bold; padding: 6px 12px; border-radius: 8px;',
       'color: #555555; font-size: 12px; margin-top: 4px;',
       'color: #1034A6; font-size: 13px; font-weight: 900;',
