@@ -255,7 +255,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="mt-40 md:mt-20 px-2 sm:px-6 pb-6 w-full">
+        <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -268,8 +268,9 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-6 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-6 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl translate-y-24 md:translate-y-0"
         >
+
           <div
             aria-hidden="true"
             className="absolute -top-5 left-0 right-0 flex justify-around overflow-hidden pointer-events-none select-none"
