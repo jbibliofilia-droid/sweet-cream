@@ -249,7 +249,7 @@ return (
                     borderColor: destacado ? 'var(--color-primario)' : 'var(--color-primario-suave)',
                     boxShadow: destacado ? '0 0 0 4px var(--color-primario-suave)' : undefined,
                   }}
-                  className={`bg-white rounded-3xl overflow-hidden shadow-md border-2 transition flex flex-col scroll-mt-56 md:scroll-mt-52 ${
+                  className={`bg-white rounded-3xl overflow-hidden shadow-md border-2 transition flex flex-col scroll-mt-[136px] ${
                     destacado ? 'scale-[1.01]' : ''
                   }`}
                 >

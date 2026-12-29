@@ -272,17 +272,26 @@ export default async function HomePage() {
           className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-4 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-24 md:[.menu-movil-abierto_&]:translate-y-0"
         >
 
+          {/* Chorreo de helado artesanal derritiéndose sobre el barquillo y costados */}
           <div
             aria-hidden="true"
-            className="absolute -top-5 left-0 right-0 flex justify-around overflow-hidden pointer-events-none select-none"
+            className="pointer-events-none select-none absolute top-0 left-0 right-0 z-0 overflow-hidden"
           >
-            {[...Array(14)].map((_, i) => (
-              <span
-                key={i}
-                style={{ backgroundColor: 'var(--color-fondo)' }}
-                className="w-12 h-8 rounded-b-full shadow-xs border-b-2 border-[#FFB800]/40"
+            <svg
+              viewBox="0 0 1200 185"
+              preserveAspectRatio="none"
+              className="w-full h-36 sm:h-44 drop-shadow-sm"
+            >
+              <path
+                d="M0,0 L1200,0 L1200,68 C1175,68 1170,155 1152,155 C1134,155 1130,52 1105,52 C1080,52 1074,118 1056,118 C1038,118 1032,42 1005,42 C978,42 972,88 955,88 C938,88 932,34 900,34 C865,34 855,62 835,62 C815,62 805,28 765,28 C725,28 715,52 695,52 C675,52 665,26 600,26 C535,26 525,52 505,52 C485,52 475,28 435,28 C395,28 385,62 365,62 C345,62 335,34 300,34 C268,34 262,88 245,88 C228,88 222,42 195,42 C168,42 162,118 144,118 C126,118 120,52 95,52 C70,52 66,155 48,155 C30,155 25,68 0,68 Z"
+                fill="var(--color-fondo)"
               />
-            ))}
+              {/* Gotas sueltas cayendo por los costados lejos de las letras */}
+              <ellipse cx="48" cy="172" rx="9" ry="12" fill="var(--color-fondo)" />
+              <ellipse cx="144" cy="138" rx="7" ry="10" fill="var(--color-fondo)" />
+              <ellipse cx="1056" cy="138" rx="7" ry="10" fill="var(--color-fondo)" />
+              <ellipse cx="1152" cy="172" rx="9" ry="12" fill="var(--color-fondo)" />
+            </svg>
           </div>
 
           <div className="max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
