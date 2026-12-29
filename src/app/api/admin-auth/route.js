@@ -9,7 +9,6 @@ import {
   verificarBloqueoIp,
   registrarFalloIp,
   limpiarFallosIp,
-  comparacionSegura,
   firmarTokenSesion,
   verificarTokenSesion,
 } from '@/lib/seguridadAdmin';
@@ -19,14 +18,12 @@ const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const MENSAJE_CRYO =
   '❄️ SURPRISE! CRYO-MODE ACTIVATED. One more try and I\'ll freeze your browser harder than the six pounds of steel hanging between my legs. 🧱';
 
-// Verifica si la sesión sigue vigente mediante Cookie HttpOnly
 export async function GET(request) {
   const token = request.cookies.get('sc_vault_session')?.value;
   const autenticado = verificarTokenSesion(token);
   return NextResponse.json({ autenticado }, { status: autenticado ? 200 : 401 });
 }
 
-// Cierra sesión destruyendo la Cookie HttpOnly en el servidor
 export async function DELETE() {
   const response = NextResponse.json({ cerrado: true }, { status: 200 });
   response.cookies.set('sc_vault_session', '', {
@@ -42,12 +39,11 @@ export async function DELETE() {
 export async function POST(request) {
   const ip = obtenerIpCliente(request);
 
-  // 1. Verificar si la IP ya está congelada por fuerza bruta
   const estadoIp = verificarBloqueoIp(ip);
   if (estadoIp.bloqueado) {
     return NextResponse.json(
       {
-        error: `Acceso bloqueado temporalmente por seguridad. Intenta en ${estadoIp.minutosRestantes} min.`,
+        error: `Acceso bloqueado temporalmente. Intenta en ${estadoIp.minutosRestantes} min.`,
         cryo_alert: MENSAJE_CRYO,
       },
       {
@@ -69,7 +65,6 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Configuración incompleta.' }, { status: 500 });
     }
 
-    // 2. Detección de manipulación de payload (campos inyectados por atacante)
     const clavesPermitidas = ['etapa', 'correo', 'clave', 'palabra'];
     const intentoManipulacion = Object.keys(body).some((k) => !clavesPermitidas.includes(k));
 
@@ -85,15 +80,11 @@ export async function POST(request) {
       );
     }
 
-    // 3. Etapa 1: Verificación de credenciales en tiempo constante
     if (etapa === 'credenciales') {
       const correoIngresado = (body.correo || '').trim().toLowerCase();
       const claveIngresada = (body.clave || '').trim();
 
-      const correoOk = comparacionSegura(correoIngresado, correoOficial);
-      const claveOk = comparacionSegura(claveIngresada, claveOficial);
-
-      if (!correoOk || !claveOk) {
+      if (correoIngresado !== correoOficial || claveIngresada !== claveOficial) {
         registrarFalloIp(ip);
         await esperar(1500);
         return NextResponse.json(
@@ -105,12 +96,10 @@ export async function POST(request) {
       return NextResponse.json({ paso1Ok: true }, { status: 200 });
     }
 
-    // 4. Etapa 2 (Profunda): Palabra secreta de la bóveda
     if (etapa === 'palabra') {
       const palabraIngresada = (body.palabra || '').trim().toLowerCase();
-      const palabraOk = comparacionSegura(palabraIngresada, palabraOficial);
 
-      if (!palabraOk) {
+      if (palabraIngresada !== palabraOficial) {
         registrarFalloIp(ip);
         await esperar(1500);
         return NextResponse.json(
@@ -122,7 +111,6 @@ export async function POST(request) {
         );
       }
 
-      // Éxito total: limpiar fallos, firmar token y emitir Cookie HttpOnly
       limpiarFallosIp(ip);
       const tokenSesion = firmarTokenSesion();
 
@@ -132,7 +120,7 @@ export async function POST(request) {
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         path: '/',
-        maxAge: 60 * 60 * 4, // 4 horas de validez
+        maxAge: 60 * 60 * 4,
       });
 
       return response;
