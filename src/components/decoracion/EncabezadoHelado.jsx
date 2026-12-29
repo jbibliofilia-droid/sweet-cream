@@ -24,12 +24,21 @@ export default function EncabezadoHelado() {
 
   const cerrarMenu = () => setMenuAbierto(false);
 
-  useEffect(() => {
+    useEffect(() => {
     const verificarScroll = () => {
-      const scrollActual = window.scrollY + window.innerHeight;
-      const alturaTotal = document.documentElement.scrollHeight;
-      setEnElFondo(alturaTotal - scrollActual <= 60);
+    const scrollActual = window.scrollY + window.innerHeight;
+    const alturaTotal = document.documentElement.scrollHeight;
+    setEnElFondo(alturaTotal - scrollActual <= 60);
     };
+
+    useEffect(() => {
+    if (menuAbierto) {
+      document.body.classList.add('menu-movil-abierto');
+    } else {
+      document.body.classList.remove('menu-movil-abierto');
+    }
+    return () => document.body.classList.remove('menu-movil-abierto');
+  }, [menuAbierto]);
 
     verificarScroll();
     window.addEventListener('scroll', verificarScroll, { passive: true });

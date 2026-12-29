@@ -268,7 +268,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-4 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl translate-y-24 md:translate-y-0"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-16 pb-14 px-4 sm:px-16 text-center border-t-8 border-[#C88A3B] rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-24 md:[.menu-movil-abierto_&]:translate-y-0"
         >
 
           <div
