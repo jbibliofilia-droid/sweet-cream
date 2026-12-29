@@ -9,6 +9,7 @@ import { useState, useEffect } from 'react';
 
 export default function AdminPedidos({ clave }) {
   const [pedidos, setPedidos] = useState([]);
+  const [cargandoInicial, setCargandoInicial] = useState(true);
   const [error, setError] = useState('');
   const [avisoCorreo, setAvisoCorreo] = useState('');
   const [enviandoCorreo, setEnviandoCorreo] = useState(false);
@@ -26,7 +27,9 @@ export default function AdminPedidos({ clave }) {
       } else if (res.status === 401) {
         setError('Clave incorrecta.');
       }
-    } catch {}
+    } catch {} finally {
+      setCargandoInicial(false);
+    }
   };
 
   useEffect(() => {
@@ -146,80 +149,91 @@ export default function AdminPedidos({ clave }) {
         </p>
       )}
 
-      {/* Resumen financiero flotante armonizado en gama Azul Egipcio */}
-      <div className="sticky top-4 z-10 bg-white/95 backdrop-blur-xs py-2 rounded-2xl grid sm:grid-cols-2 gap-4">
-        <div className="p-4 rounded-2xl bg-[#EBF0FA] border border-[#1034A6]/30 shadow-sm">
-          <span className="text-xs font-bold text-[#1034A6] uppercase">
-            Ganancia Confirmada (Pagado)
+    {cargandoInicial ? (
+        <div className="min-h-[340px] flex flex-col items-center justify-center text-center bg-[#F4F7FC] rounded-2xl border border-[#D0DCEF] p-6 space-y-2">
+          <span className="text-sm font-extrabold text-[#1034A6] animate-pulse">
+            Sincronizando caja y pedidos en vivo...
           </span>
-          <p className="text-2xl md:text-3xl font-extrabold text-[#1034A6] mt-1">
-            ${totalPagado.toLocaleString('es-CL')}
-          </p>
+          <span className="text-xs text-[#3A5A8C]">Conectando con Supabase</span>
         </div>
-        <div className="p-4 rounded-2xl bg-[#F4F7FC] border border-[#94B0DA] shadow-sm">
-          <span className="text-xs font-bold text-[#3A5A8C] uppercase">
-            Pendiente de Cobro (Por Pagar)
-          </span>
-          <p className="text-2xl md:text-3xl font-extrabold text-[#3A5A8C] mt-1">
-            ${totalPorPagar.toLocaleString('es-CL')}
-          </p>
-        </div>
-      </div>
-
-      {error && (
-        <p className="text-xs font-bold text-[#1034A6] bg-[#EBF0FA] p-3 rounded-xl">{error}</p>
-      )}
-
-      {pedidos.length === 0 && !error ? (
-        <p className="text-sm text-[#3A5A8C] text-center py-6 bg-[#F4F7FC] rounded-2xl">
-          Aún no hay pedidos registrados.
-        </p>
       ) : (
-        <ul className="divide-y divide-gray-100">
-          {pedidos.map((p) => {
-            const pagado = p.estado_pago === 'Pagado';
-            return (
-              <li key={p.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-[#1B263B] text-white text-[11px] font-bold px-2 py-0.5 rounded-md">
-                      {p.orden_id}
-                    </span>
-                    <span className="font-extrabold text-sm text-[#1B263B]">{p.cliente}</span>
-                    <span className="text-xs text-gray-500">({p.telefono})</span>
-                  </div>
-                  <p className="text-xs text-gray-700">
-                    <strong>Sabor:</strong> {p.sabor} • {p.detalle}
-                  </p>
-                  <p className="text-[11px] text-gray-500">
-                    Método: <strong>{p.metodo_pago}</strong>
-                  </p>
-                </div>
+        <>
+          {/* Resumen financiero flotante armonizado en gama Azul Egipcio */}
+          <div className="sticky top-4 z-10 bg-white/95 backdrop-blur-xs py-2 rounded-2xl grid sm:grid-cols-2 gap-4">
+            <div className="p-4 rounded-2xl bg-[#EBF0FA] border border-[#1034A6]/30 shadow-sm">
+              <span className="text-xs font-bold text-[#1034A6] uppercase">
+                Ganancia Confirmada (Pagado)
+              </span>
+              <p className="text-2xl md:text-3xl font-extrabold text-[#1034A6] mt-1">
+                ${totalPagado.toLocaleString('es-CL')}
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl bg-[#F4F7FC] border border-[#94B0DA] shadow-sm">
+              <span className="text-xs font-bold text-[#3A5A8C] uppercase">
+                Pendiente de Cobro (Por Pagar)
+              </span>
+              <p className="text-2xl md:text-3xl font-extrabold text-[#3A5A8C] mt-1">
+                ${totalPorPagar.toLocaleString('es-CL')}
+              </p>
+            </div>
+          </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                  <span className="font-extrabold text-base text-[#1034A6]">
-                    ${p.total.toLocaleString('es-CL')}
-                  </span>
+          {error && (
+            <p className="text-xs font-bold text-[#1034A6] bg-[#EBF0FA] p-3 rounded-xl">{error}</p>
+          )}
 
-                  <button
-                    type="button"
-                    onClick={() => alternarEstadoPago(p)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer ${
-                      pagado
-                        ? 'bg-[#1034A6] text-white hover:opacity-90'
-                        : 'bg-white text-[#1034A6] border-2 border-[#1034A6] hover:bg-[#EBF0FA]'
-                    }`}
-                  >
-                    {pagado ? '✓ Pagado' : '⏳ Por Pagar'}
-                  </button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+          {pedidos.length === 0 && !error ? (
+            <p className="text-sm text-[#3A5A8C] text-center py-6 bg-[#F4F7FC] rounded-2xl">
+              Aún no hay pedidos registrados.
+            </p>
+          ) : (
+            <ul className="divide-y divide-gray-100">
+              {pedidos.map((p) => {
+                const pagado = p.estado_pago === 'Pagado';
+                return (
+                  <li key={p.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="bg-[#1B263B] text-white text-[11px] font-bold px-2 py-0.5 rounded-md">
+                          {p.orden_id}
+                        </span>
+                        <span className="font-extrabold text-sm text-[#1B263B]">{p.cliente}</span>
+                        <span className="text-xs text-gray-500">({p.telefono})</span>
+                      </div>
+                      <p className="text-xs text-gray-700">
+                        <strong>Sabor:</strong> {p.sabor} • {p.detalle}
+                      </p>
+                      <p className="text-[11px] text-gray-500">
+                        Método: <strong>{p.metodo_pago}</strong>
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <span className="font-extrabold text-base text-[#1034A6]">
+                        ${p.total.toLocaleString('es-CL')}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() => alternarEstadoPago(p)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer ${
+                          pagado
+                            ? 'bg-[#1034A6] text-white hover:opacity-90'
+                            : 'bg-white text-[#1034A6] border-2 border-[#1034A6] hover:bg-[#EBF0FA]'
+                        }`}
+                      >
+                        {pagado ? '✓ Pagado' : '⏳ Por Pagar'}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
       )}
 
-            {/* Confirmación flotante por encima del botón sin moverlo */}
+      {/* Confirmación flotante por encima del botón sin moverlo */}
       {pedidos.length > 0 && (
         <div className="relative pt-6 border-t border-gray-200 flex flex-col items-center">
           {confirmandoCierre && (

@@ -241,6 +241,14 @@ export default function AdminPage() {
         </form>
       )}
 
+     {/* Precarga silenciosa de montos mientras el usuario escribe la palabra clave */}
+      {!autorizado && faseBoveda === 'reto' && (
+        <div className="hidden" aria-hidden="true">
+          <AdminPedidos clave="cookie-activa" />
+        </div>
+      )}
+
+
       {!autorizado && (
         <div className="relative flex-1 flex flex-col min-h-0 overflow-hidden rounded-3xl">
           <div className="relative z-20 flex-1 flex flex-col min-h-0">

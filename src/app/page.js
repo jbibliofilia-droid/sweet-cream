@@ -93,7 +93,7 @@ export default async function HomePage() {
   let promosIniciales = [];
 
   try {
-    const [
+        const [
       { data: configDb },
       { data: saboresDb },
       { data: prodsDb },
@@ -102,9 +102,10 @@ export default async function HomePage() {
     ] = await Promise.all([
       supabaseAdmin.from('configuracion_sitio').select('clave, valor'),
       supabaseAdmin
-        .from('sabores_dia')
+        .from('sabores_rotativos')
         .select('id, nombre, tipo, sin_azucar, color_badge')
-        .eq('activo', true),
+        .eq('activo', true)
+        .order('actualizado_en', { ascending: false }),
       supabaseAdmin
         .from('productos_carta')
         .select('id, nombre, descripcion, precio, acepta_junaeb, en_promocion, imagen_url')
