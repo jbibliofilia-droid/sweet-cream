@@ -350,20 +350,16 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-lg mx-auto">
               <a
-                href={
-                  'https://' +
-                  'https://instagram.com' +
-                  'sweetcreamcl/?hl=es-la'
-                }
+                href="https://instagram.com/sweetcreamcl/?hl=es-la"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="inline-flex items-center gap-2 text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md hover:opacity-90 transition"
+                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md hover:opacity-90 transition"
               >
                 📸 Instagram (@sweetcreamcl)
               </a>
@@ -378,7 +374,7 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md transition"
               >
                 💬 WhatsApp Directo
               </a>
