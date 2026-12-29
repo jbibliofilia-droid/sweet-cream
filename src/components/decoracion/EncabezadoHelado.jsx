@@ -1,20 +1,54 @@
 /**
- * @fileoverview Encabezado con menú hamburguesa desplegable debajo de la crema estilo píldora.
+ * @fileoverview Encabezado con menú hamburguesa estilo etiquetas, chispas al final de la página y botón de cereza para subir.
  * @module components/decoracion/EncabezadoHelado
  */
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+
+const CHISPAS = [
+  { top: '18%', left: '22%', rotate: '25deg', color: '#FFB800' },
+  { top: '68%', left: '26%', rotate: '-35deg', color: '#2EC4B6' },
+  { top: '24%', left: '34%', rotate: '60deg', color: '#FF4D79' },
+  { top: '72%', left: '38%', rotate: '15deg', color: '#FFFFFF' },
+  { top: '20%', left: '62%', rotate: '-20deg', color: '#FF4D79' },
+  { top: '70%', left: '66%', rotate: '40deg', color: '#FFB800' },
+  { top: '26%', left: '74%', rotate: '-50deg', color: '#2EC4B6' },
+  { top: '65%', left: '78%', rotate: '12deg', color: '#FFFFFF' },
+];
 
 export default function EncabezadoHelado() {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [enElFondo, setEnElFondo] = useState(false);
 
   const cerrarMenu = () => setMenuAbierto(false);
 
+  useEffect(() => {
+    const verificarScroll = () => {
+      const scrollActual = window.scrollY + window.innerHeight;
+      const alturaTotal = document.documentElement.scrollHeight;
+      setEnElFondo(alturaTotal - scrollActual <= 60);
+    };
+
+    verificarScroll();
+    window.addEventListener('scroll', verificarScroll, { passive: true });
+    window.addEventListener('resize', verificarScroll);
+
+    return () => {
+      window.removeEventListener('scroll', verificarScroll);
+      window.removeEventListener('resize', verificarScroll);
+    };
+  }, []);
+
+  const subirSuavemente = () => {
+    cerrarMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
-      {/* Encabezado Principal (Siempre compacto con su borde de crema abajo) */}
+      {/* Encabezado Principal (Bocha de crema derretida) */}
       <header
         style={{
           backgroundImage:
@@ -22,7 +56,28 @@ export default function EncabezadoHelado() {
         }}
         className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-2xl shadow-lg"
       >
-        <div className="w-full px-5 md:px-12 py-4 md:py-5 grid grid-cols-3 items-center">
+        {/* Capa de Chispas de Colores (Aparecen suavemente al llegar al final de la página) */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 overflow-hidden rounded-t-[2.5rem] rounded-b-2xl pointer-events-none transition-opacity duration-500 ${
+            enElFondo ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {CHISPAS.map((chispa, idx) => (
+            <span
+              key={idx}
+              style={{
+                top: chispa.top,
+                left: chispa.left,
+                backgroundColor: chispa.color,
+                transform: `rotate(${chispa.rotate})`,
+              }}
+              className="absolute w-3.5 h-1.5 rounded-full shadow-xs"
+            />
+          ))}
+        </div>
+
+        <div className="relative z-10 w-full px-5 md:px-12 py-4 md:py-5 grid grid-cols-3 items-center">
           {/* Logo izquierda */}
           <div className="flex items-center justify-start">
             <a href="#" onClick={cerrarMenu} className="flex items-center gap-2">
@@ -34,16 +89,62 @@ export default function EncabezadoHelado() {
             </a>
           </div>
 
-          {/* Título central */}
-          <div className="text-center">
-            <span className="block font-extrabold text-xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none whitespace-nowrap">
+                    {/* Centro: Título "Sweet Cream" o Botón Cereza al llegar al fondo */}
+          <div className="flex items-center justify-center relative min-h-[3rem] md:min-h-[3.75rem]">
+            <span
+              className={`block font-extrabold text-xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none whitespace-nowrap transition-all duration-300 ${
+                enElFondo
+                  ? 'opacity-0 scale-75 pointer-events-none absolute'
+                  : 'opacity-100 scale-100'
+              }`}
+            >
               Sweet Cream
             </span>
+
+            {/* Botón Cereza para subir suavemente */}
+            <button
+              type="button"
+              onClick={subirSuavemente}
+              aria-label="Volver arriba"
+              title="Volver arriba"
+              className={`group flex flex-col items-center justify-center cursor-pointer transition-all duration-300 ${
+                enElFondo
+                  ? 'opacity-100 scale-100'
+                  : 'opacity-0 scale-50 pointer-events-none absolute'
+              }`}
+            >
+              <svg
+                viewBox="0 0 64 64"
+                className="w-11 h-11 md:w-13 md:h-13 drop-shadow-md group-hover:-translate-y-1 transition-transform"
+              >
+                <path
+                  d="M33 24 C34 13, 43 7, 50 9"
+                  fill="none"
+                  stroke="#2EC4B6"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M46 9 C52 6, 57 10, 53 15 C49 17, 45 13, 46 9 Z"
+                  fill="#2EC4B6"
+                />
+                <circle cx="31" cy="40" r="17" fill="#E6194B" stroke="#FFFFFF" strokeWidth="2.5" />
+                <path
+                  d="M22 33 C22 29, 26 27, 29 28"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-white/95 -mt-1 drop-shadow-xs">
+                ↑ Subir
+              </span>
+            </button>
           </div>
 
           {/* Navegación PC + Botón Hamburguesa Celular */}
           <div className="flex items-center justify-end">
-            {/* Menú normal solo en PC/Tablet */}
             <nav className="hidden md:flex items-center gap-5 text-sm font-extrabold text-white">
               <a href="#carta" className="hover:text-[#FFB800] transition drop-shadow-xs">
                 Sabores y Carta
@@ -56,7 +157,6 @@ export default function EncabezadoHelado() {
               </a>
             </nav>
 
-            {/* Botón hamburguesa solo en celular */}
             <button
               type="button"
               onClick={() => setMenuAbierto(!menuAbierto)}
@@ -88,7 +188,7 @@ export default function EncabezadoHelado() {
         </svg>
       </header>
 
-      {/* Acordeón debajo del encabezado (mismo tamaño y forma de las etiquetas Orompello / JUNAEB / Horarios) */}
+      {/* Acordeón debajo del encabezado */}
       {menuAbierto && (
         <nav
           aria-label="Menú móvil"
@@ -136,3 +236,4 @@ export default function EncabezadoHelado() {
     </div>
   );
 }
+
