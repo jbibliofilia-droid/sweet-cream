@@ -111,14 +111,14 @@ export async function POST(request) {
         );
       }
 
-      limpiarFallosIp(ip);
+    limpiarFallosIp(ip);
       const tokenSesion = firmarTokenSesion();
 
       const response = NextResponse.json({ autorizado: true }, { status: 200 });
       response.cookies.set('sc_vault_session', tokenSesion, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
+        sameSite: 'lax',
         path: '/',
         maxAge: 60 * 60 * 4,
       });

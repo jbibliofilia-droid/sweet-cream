@@ -80,11 +80,13 @@ export default function BovedaCierreAdmin({ fase, alDesbloquear, alBloquear }) {
     if (fase !== 'reto' || candadoRoto) return;
 
     try {
-      const res = await fetch('/api/admin-auth', {
+    const res = await fetch('/api/admin-auth', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ etapa: 'palabra', palabra }),
       });
+
       const data = await res.json();
 
       if (res.ok && data.autorizado) {
