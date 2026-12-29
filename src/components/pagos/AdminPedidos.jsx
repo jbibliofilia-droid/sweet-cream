@@ -7,9 +7,9 @@
 
 import { useState, useEffect } from 'react';
 
-export default function AdminPedidos({ clave }) {
-  const [pedidos, setPedidos] = useState([]);
-  const [cargandoInicial, setCargandoInicial] = useState(true);
+export default function AdminPedidos({ clave, pedidosIniciales = [] }) {
+  const [pedidos, setPedidos] = useState(pedidosIniciales);
+  const [cargandoInicial, setCargandoInicial] = useState(pedidosIniciales.length === 0);
   const [error, setError] = useState('');
   const [avisoCorreo, setAvisoCorreo] = useState('');
   const [enviandoCorreo, setEnviandoCorreo] = useState(false);
