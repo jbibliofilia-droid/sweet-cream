@@ -308,14 +308,15 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Panel negro mate ajustado dentro del marco cromado de la pizarra */}
+                   {/* Panel negro mate encajado al milímetro dentro del marco plateado */}
           <div
             style={{
-              transform: 'rotate(-4.5deg) skewY(-1.2deg)',
+              transform: 'rotate(-4.8deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
             }}
-            className="absolute right-[3.4%] top-[16.8%] w-[21.5%] h-[33.5%] z-20 rounded-xl px-3 py-2 lg:px-4 lg:py-3 flex flex-col justify-between text-center text-white select-auto"
+            className="absolute right-[3.1%] top-[17.5%] w-[22.2%] h-[35.5%] z-20 rounded-xl px-3 py-2 lg:px-4 lg:py-3 flex flex-col justify-between text-center text-white select-auto"
           >
+
             <div className="space-y-0.5 lg:space-y-1">
               <p className="font-extrabold text-[11px] lg:text-sm xl:text-base text-[#FF758F] tracking-tight leading-tight">
                 Sweet Cream Concepción
