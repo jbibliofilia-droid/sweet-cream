@@ -252,7 +252,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full">
+              <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-132px)] md:min-h-0 flex flex-col justify-end">
         {/* Dulce posada justo encima del borde superior del mesón (solo PC - sin cambios) */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
           <div className="relative w-76 lg:w-84">
@@ -299,7 +299,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-24 md:pt-16 pb-14 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 w-full max-w-6xl md:max-w-4xl mx-auto flex-1 md:flex-none flex flex-col justify-center text-[#2D232E] pt-18 md:pt-16 pb-10 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -330,7 +330,7 @@ export default async function HomePage() {
           </div>
 
           {/* Papel blanco */}
-          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-7 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3.5">
+          <div className="relative z-10 w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-7 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3.5">
             <div className="space-y-1">
               <p
                 style={{ color: 'var(--color-primario)' }}
