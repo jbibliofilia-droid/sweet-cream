@@ -255,19 +255,20 @@ export default async function HomePage() {
            {/* =====================================================================
           1. ESCENA DE CIERRE PARA PC / PANTALLAS GRANDES (TIENDA RETROFUTURISTA)
          ===================================================================== */}
-      <div
+            <div
         id="escena-tienda-pc"
-        className="hidden md:block relative mt-24 w-full overflow-hidden"
+        className="hidden md:block relative mt-20 px-6 pb-6 w-full overflow-hidden"
       >
         <div
           style={{
             maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 7%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 5%, black 100%)',
             WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 7%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 5%, black 100%)',
           }}
-          className="relative w-full max-w-[1440px] mx-auto aspect-video select-none"
+          className="relative w-full max-w-6xl mx-auto aspect-video rounded-3xl overflow-hidden shadow-xl select-none"
         >
+
           {/* Fondo ilustrado de la tienda Sweet Cream */}
           <img
             src="/images/fondo-tienda.png"
