@@ -252,9 +252,9 @@ export default async function HomePage() {
         </section>
       </main>
 
-          <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce en su posición exacta sin moverse */}
-        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-1">
+        <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Dulce posada justo encima del borde superior del mesón */}
+        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
           <div className="relative w-76 lg:w-84">
             <img
               src="/images/dulce.png"
