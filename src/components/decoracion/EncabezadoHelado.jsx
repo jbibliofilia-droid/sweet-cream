@@ -1,5 +1,5 @@
 /**
- * @fileoverview Encabezado con menú hamburguesa inteligente: en móvil cierra el menú al bajar y se transforma en bola de helado ancha al final; en PC se oculta suavemente para dejar ver a Dulce.
+ * @fileoverview Encabezado con menú hamburguesa inteligente: en móvil cierra el menú al bajar y se transforma en bola de helado grande al final; en PC se oculta suavemente para dejar ver a Dulce.
  * @module components/decoracion/EncabezadoHelado
  */
 
@@ -103,7 +103,7 @@ export default function EncabezadoHelado() {
         }}
         className={`relative mx-auto shadow-lg transition-all duration-500 ease-out ${
           mostrarBolaMovil
-            ? 'w-[92%] max-w-[22.5rem] sm:max-w-[25rem] rounded-t-[999px] rounded-b-3xl pt-4 pb-2 border-b-4 border-black/15'
+            ? 'w-[95%] max-w-[23.5rem] sm:max-w-[25rem] rounded-t-[999px] rounded-b-3xl pt-7 pb-4 border-b-4 border-black/15'
             : 'max-w-7xl rounded-t-[2.5rem] rounded-b-none'
         }`}
       >
@@ -127,11 +127,11 @@ export default function EncabezadoHelado() {
               className="absolute w-3.5 h-1.5 rounded-full shadow-xs"
             />
           ))}
-        </div>
+        </div> 
 
                 <div
           className={`relative z-10 w-full grid grid-cols-3 items-center transition-all duration-500 ${
-            mostrarBolaMovil ? 'px-3 py-4' : 'px-5 md:px-12 py-4 md:py-5'
+            mostrarBolaMovil ? 'px-3 py-5' : 'px-5 md:px-12 py-4 md:py-5'
           }`}
         >
           <div
