@@ -365,10 +365,10 @@ export default async function HomePage() {
 
             <div className="pt-1.5 border-t border-white/15 flex flex-col items-center gap-1">
               <p className="text-[8.5px] lg:text-[10.5px] xl:text-[11px] text-white/75 leading-none">
-                © {new Date().getFullYear()} Sweet Cream Concepción.
+                © {new Date().getFullYear()} Sweet Cream
               </p>
-              <span className="inline-flex items-center gap-1 bg-white/10 border border-white/25 px-3 py-0.5 lg:py-1 rounded-full text-[8.5px] lg:text-[10.5px] xl:text-[11px] font-extrabold tracking-widest uppercase text-white">
-                Por <strong className="text-[#FFB800]">TECHNIUM</strong>
+                <span className="inline-flex items-center justify-center gap-1 bg-white/10 border border-white/25 px-3 py-0.5 lg:px-3.5 lg:py-1 rounded-full text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] font-extrabold tracking-wider uppercase text-white whitespace-nowrap">
+                Desarrollado por <strong className="text-[#FFB800]">TECHNIUM</strong>
               </span>
             </div>
           </div>
