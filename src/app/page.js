@@ -252,10 +252,10 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <div className="relative mt-32 md:mt-52 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce subida para que la base de sus brazos quede apoyada justo encima del borde del mesón */}
+            <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Dulce subida junto con el borde superior del cono */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-1">
-          <div className="relative w-72 lg:w-80">
+          <div className="relative w-76 lg:w-84">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
@@ -267,7 +267,7 @@ export default async function HomePage() {
               href="#contenedor-raiz"
               aria-label="Volver arriba"
               title="Volver arriba"
-              className="pointer-events-auto group absolute left-[51.5%] -translate-x-1/2 bottom-[9.8%] w-10 h-10 lg:w-11 lg:h-11 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute left-[51.5%] -translate-x-1/2 bottom-[9.8%] w-11 h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
@@ -293,7 +293,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-21 pb-10 md:pb-2 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-22 pb-10 md:pb-8 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -323,24 +323,27 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Etiqueta blanca compacta */}
-          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-2xl p-6 md:px-5 md:py-2 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-1">
-            <div className="leading-tight">
+          {/* Etiqueta blanca agrandada junto con el cono */}
+          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-7 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3.5">
+            <div>
               <p
                 style={{ color: 'var(--color-primario)' }}
-                className="font-extrabold text-xl md:text-base"
+                className="font-extrabold text-xl md:text-2xl"
               >
                 Sweet Cream Concepción
               </p>
-              <p className="font-bold text-sm md:text-[11px] text-[#2D232E]">
+              <p className="font-bold text-sm text-[#2D232E] mt-1">
                 Orompello 563, Concepción • Región del Biobío
               </p>
-              <p className="text-gray-700 text-xs md:text-[10px] font-bold">
-                Horario: Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs • Pagos con Débito, Crédito, Efectivo y JUNAEB
+              <p className="text-gray-700 text-xs font-bold mt-1">
+                Horario: Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
+              </p>
+              <p className="text-gray-600 text-xs mt-1">
+                Heladería artesanal familiar • Pagos con Débito, Crédito, Efectivo y JUNAEB
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-2 max-w-md mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-lg mx-auto">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -349,7 +352,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs md:text-[11px] px-5 py-3 md:py-1 rounded-xl shadow-sm hover:opacity-90 transition"
+                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md hover:opacity-90 transition"
               >
                 📸 Instagram (@sweetcreamcl)
               </a>
@@ -364,17 +367,17 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-[11px] px-5 py-3 md:py-1 rounded-xl shadow-sm transition"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 rounded-2xl shadow-md transition"
               >
                 💬 WhatsApp Directo
               </a>
             </div>
 
-            <div className="pt-4 md:pt-1 border-t border-gray-200 flex flex-wrap items-center justify-center gap-2">
-              <p className="text-[11px] md:text-[10px] text-gray-500">
-                © {new Date().getFullYear()} Sweet Cream Concepción.
+            <div className="pt-4 border-t border-gray-200 flex flex-col items-center gap-2">
+              <p className="text-[11px] text-gray-500">
+                © {new Date().getFullYear()} Sweet Cream . Hecho con cariño en Concepción.
               </p>
-              <span className="inline-flex items-center gap-1 bg-[#EBF0FA] border border-[#1034A6]/25 px-3 py-0.5 rounded-full text-xs md:text-[10px] font-extrabold tracking-widest uppercase text-[#1B263B]">
+              <span className="inline-flex items-center gap-1.5 bg-[#EBF0FA] border border-[#1034A6]/25 px-4 py-1.5 rounded-full text-xs font-extrabold tracking-widest uppercase text-[#1B263B] shadow-2xs">
                 Desarrollado por <strong className="text-[#1034A6]">TECHNIUM</strong>
               </span>
             </div>
