@@ -283,16 +283,17 @@ export default async function HomePage() {
               </span>
             </a>
 
-            {/* Capa superior recortada al ras del dedo y la uña negra */}
+            {/* Capa superior recortada exactamente sobre el dedo para tapar el borde del logo */}
 <img
   src="/images/dulce.png"
   alt=""
   aria-hidden="true"
   style={{
-    clipPath: 'polygon(35% 87%, 45% 90.2%, 51.5% 92.8%, 50% 96%, 35% 96%)',
+    clipPath: 'polygon(35% 86%, 46.5% 89.2%, 52.5% 92.2%, 51% 96%, 35% 96%)',
   }}
   className="w-full h-auto object-contain absolute inset-0 z-20 pointer-events-none select-none"
 />
+
 
 
 
