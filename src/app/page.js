@@ -252,14 +252,20 @@ export default async function HomePage() {
         </section>
       </main>
 
-          <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce en su tamaño grande, apoyando sus brazos justo en el borde del barquillo */}
+        <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Dulce con sombra de contacto sobre el mostrador y logo interactivo centrado al milímetro */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-1">
           <div className="relative w-76 lg:w-84">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
-              className="w-full h-auto object-contain drop-shadow-xl"
+              className="w-full h-auto object-contain drop-shadow-md"
+            />
+
+            {/* Sombra horizontal suave de apoyo sobre el borde tubular */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none"
             />
 
             {/* Logo interactivo centrado dentro del aro rosa del vaso = Botón para subir */}
@@ -267,14 +273,17 @@ export default async function HomePage() {
               href="#contenedor-raiz"
               aria-label="Volver arriba"
               title="Volver arriba"
-              className="pointer-events-auto group absolute left-[51.5%] -translate-x-1/2 bottom-[9.8%] w-11 h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute left-[52%] -translate-x-1/2 bottom-[9.6%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
                 alt="Sweet Cream - Volver arriba"
-                className="w-full h-full rounded-full object-cover"
+                className="w-full h-full rounded-full object-cover ring-2 ring-white/80 group-hover:ring-[#FFB800] transition-all"
               />
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-8 bg-[#2D232E] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">
+              <span
+                style={{ backgroundColor: 'var(--color-primario)' }}
+                className="opacity-0 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-200 absolute -top-9 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-md whitespace-nowrap"
+              >
                 ↑ Subir
               </span>
             </a>
@@ -293,7 +302,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-19 pb-10 md:pb-5 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-21 pb-10 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -323,8 +332,8 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Etiqueta blanca en altura intermedia */}
-          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-6 md:py-4 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-2">
+          {/* Etiqueta blanca con altura equilibrada */}
+          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-6 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-2.5">
             <div>
               <p
                 style={{ color: 'var(--color-primario)' }}
@@ -373,7 +382,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="pt-4 md:pt-2 border-t border-gray-200 flex flex-col items-center gap-1">
+            <div className="pt-4 md:pt-2.5 border-t border-gray-200 flex flex-col items-center gap-1">
               <p className="text-[11px] md:text-[10px] text-gray-500">
                 © {new Date().getFullYear()} Sweet Cream . Hecho con cariño en Concepción.
               </p>
@@ -384,7 +393,6 @@ export default async function HomePage() {
           </div>
         </footer>
       </div>
-
 
       <DecoracionLateral temaInicial={temaInicial} />
       <AccesoSecretoAdmin />
