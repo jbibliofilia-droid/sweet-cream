@@ -35,7 +35,7 @@ export default function EncabezadoHelado() {
     return () => window.removeEventListener('scroll', manejarScroll);
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     if (menuAbierto) {
       document.body.classList.add('menu-movil-abierto');
     } else {
@@ -55,7 +55,11 @@ export default function EncabezadoHelado() {
   };
 
   return (
-    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full transform-gpu">
+    <div
+      className={`${
+        menuAbierto ? 'relative' : 'sticky top-0'
+      } z-20 px-2 sm:px-4 pt-2 w-full transform-gpu`}
+    >
       <header
         style={{
           backgroundImage:
@@ -131,7 +135,15 @@ export default function EncabezadoHelado() {
                   d="M46 9 C52 6, 57 10, 53 15 C49 17, 45 13, 46 9 Z"
                   fill="#2EC4B6"
                 />
-                <circle id="jean-rocha-technium-cherry" cx="31" cy="40" r="17" fill="#E6194B" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle
+                  id="jean-rocha-technium-cherry"
+                  cx="31"
+                  cy="40"
+                  r="17"
+                  fill="#E6194B"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.5"
+                />
                 <path
                   d="M22 33 C22 29, 26 27, 29 28"
                   fill="none"
@@ -166,11 +178,23 @@ export default function EncabezadoHelado() {
               className="md:hidden p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
             >
               {menuAbierto ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  viewBox="0 0 24 24"
+                >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  viewBox="0 0 24 24"
+                >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               )}
@@ -185,7 +209,10 @@ export default function EncabezadoHelado() {
           style={{ color: 'var(--color-secundario)' }}
           className="absolute -bottom-[23px] left-0 w-full h-6 fill-current pointer-events-none"
         >
-          <path id="jean-rocha-technium-cream-drip" d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z" />
+          <path
+            id="jean-rocha-technium-cream-drip"
+            d="M0,0 L1200,0 L1200,12 C1140,12 1120,38 1060,38 C1000,38 980,10 920,10 C860,10 840,42 770,42 C700,42 680,14 610,14 C540,14 510,36 440,36 C370,36 350,8 280,8 C210,8 190,40 120,40 C60,40 35,14 0,14 Z"
+          />
         </svg>
       </header>
 
