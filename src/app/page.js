@@ -252,16 +252,19 @@ export default async function HomePage() {
         </section>
       </main>
 
-              {/* =====================================================================
+             {/* =====================================================================
           1. ESCENA DE CIERRE PARA PC / PANTALLAS GRANDES (TIENDA RETROFUTURISTA)
          ===================================================================== */}
-      <div className="hidden md:block relative mt-28 w-full overflow-hidden">
+      <div
+        id="escena-tienda-pc"
+        className="hidden md:block relative mt-24 w-full overflow-hidden"
+      >
         <div
           style={{
             maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 6%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 7%, black 100%)',
             WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 6%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 7%, black 100%)',
           }}
           className="relative w-full max-w-[1440px] mx-auto aspect-video select-none"
         >
@@ -272,8 +275,8 @@ export default async function HomePage() {
             className="w-full h-full object-cover"
           />
 
-          {/* Dulce posada en el centro del arco sobre el mostrador */}
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[9.8%] w-[26%] z-20">
+          {/* Dulce posada directamente sobre el mesón cromado de la ilustración */}
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[7.2%] w-[26.5%] z-20">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
@@ -305,27 +308,30 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Información oficial y botones funcionales montados dentro de la pizarra negra derecha */}
+          {/* Panel negro mate dentro del marco cromado (oculta el helado dibujado y da espacio completo) */}
           <div
-            style={{ transform: 'rotate(-2.2deg)' }}
-            className="absolute right-[9.2%] top-[16.8%] w-[19.2%] h-[33.5%] z-20 flex flex-col justify-between text-left px-2 py-1 text-white select-auto"
+            style={{
+              transform: 'rotate(-5.2deg) skewY(-0.8deg)',
+              backgroundColor: '#232528',
+            }}
+            className="absolute right-[3.8%] top-[14.2%] w-[24.8%] h-[36.5%] z-20 rounded-xl px-3.5 py-2.5 lg:px-5 lg:py-3.5 flex flex-col justify-between text-center text-white shadow-inner select-auto"
           >
             <div className="space-y-0.5 lg:space-y-1">
-              <p className="font-extrabold text-[11px] lg:text-sm xl:text-base text-[#FF758F] tracking-tight leading-tight drop-shadow-xs">
+              <p className="font-extrabold text-xs lg:text-base xl:text-lg text-[#FF758F] tracking-tight leading-tight">
                 Sweet Cream Concepción
               </p>
-              <p className="font-bold text-[9px] lg:text-[11px] xl:text-xs text-white/95 leading-snug">
+              <p className="font-bold text-[10px] lg:text-xs xl:text-sm text-white/95 leading-snug">
                 📍 Orompello 563, Concepción
               </p>
-              <p className="text-[8px] lg:text-[10px] xl:text-[11px] text-[#80FFDB] font-semibold leading-snug">
+              <p className="text-[9px] lg:text-[11px] xl:text-xs text-[#80FFDB] font-semibold leading-snug">
                 🕒 Lun–Sáb 12:00–20:30 • Dom 13:00–20:00
               </p>
-              <p className="text-[8px] lg:text-[9.5px] xl:text-[10.5px] text-white/80 leading-tight">
+              <p className="text-[8.5px] lg:text-[10.5px] xl:text-xs text-white/80 leading-tight">
                 Heladería artesanal • Débito, Crédito, Efectivo y JUNAEB
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 my-1">
+            <div className="grid grid-cols-2 gap-2 my-1">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -334,7 +340,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8px] lg:text-[10px] xl:text-[11px] py-1 lg:py-1.5 px-1.5 rounded-lg shadow-md hover:scale-105 transition"
+                className="inline-flex items-center justify-center gap-1.5 text-white font-extrabold text-[9px] lg:text-xs py-1.5 lg:py-2 px-2 rounded-xl shadow-md hover:scale-105 transition"
               >
                 📸 Instagram
               </a>
@@ -349,43 +355,20 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8px] lg:text-[10px] xl:text-[11px] py-1 lg:py-1.5 px-1.5 rounded-lg shadow-md hover:scale-105 transition"
+                className="inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[9px] lg:text-xs py-1.5 lg:py-2 px-2 rounded-xl shadow-md hover:scale-105 transition"
               >
                 💬 WhatsApp
               </a>
             </div>
 
-            <div className="pt-1 border-t border-white/15 flex flex-col items-start gap-0.5">
-              <p className="text-[7.5px] lg:text-[9px] text-white/65 leading-none">
+            <div className="pt-1.5 border-t border-white/15 flex flex-col items-center gap-1">
+              <p className="text-[8px] lg:text-[10px] text-white/65 leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
-              <span className="inline-flex items-center gap-1 bg-white/10 border border-white/25 px-2 py-0.5 rounded-full text-[7.5px] lg:text-[9px] font-extrabold tracking-widest uppercase text-white">
-                Por <strong className="text-[#FFB800]">TECHNIUM</strong>
+              <span className="inline-flex items-center gap-1 bg-white/10 border border-white/25 px-2.5 py-0.5 rounded-full text-[8px] lg:text-[10px] font-extrabold tracking-widest uppercase text-white">
+                Desarrollado por <strong className="text-[#FFB800]">TECHNIUM</strong>
               </span>
             </div>
-          </div>
-
-          {/* Mesón inferior ancho de extremo a extremo con textura de barquillo teñido con la temática actual */}
-          <div
-            style={{
-              backgroundColor: 'var(--color-primario)',
-              backgroundImage: `
-                linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.22) 100%),
-                linear-gradient(45deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.16) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.16) 75%)
-              `,
-              backgroundSize: '100% 100%, 26px 26px, 26px 26px, 26px 26px, 26px 26px',
-            }}
-            className="absolute inset-x-0 bottom-0 h-[10%] z-10 shadow-inner"
-          >
-            {/* Doble borde tubular metálico/temático del mostrador */}
-            <div className="w-full h-2.5 bg-gradient-to-b from-white/90 via-gray-200 to-gray-400 border-y border-[#2D232E]/60 shadow-xs" />
-            <div
-              style={{ backgroundColor: 'var(--color-secundario)' }}
-              className="w-full h-2 border-b border-[#2D232E]/50 opacity-90"
-            />
           </div>
         </div>
       </div>
@@ -393,7 +376,10 @@ export default async function HomePage() {
             {/* =====================================================================
           2. FOOTER CONO DE HELADO EXCLUSIVO PARA CELULARES (100% INTACTO)
          ===================================================================== */}
-      <div className="md:hidden relative mt-44 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] flex flex-col justify-end">
+      <div
+        id="footer-movil"
+        className="md:hidden relative mt-44 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] flex flex-col justify-end"
+      >
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -503,6 +489,8 @@ export default async function HomePage() {
     </div>
   );
 }
+
+
 
 
 

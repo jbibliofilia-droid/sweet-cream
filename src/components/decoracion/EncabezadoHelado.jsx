@@ -41,7 +41,7 @@ export default function EncabezadoHelado() {
 
   const cerrarMenu = () => setMenuAbierto(false);
 
-   useEffect(() => {
+     useEffect(() => {
     const manejarScroll = () => {
       const y = window.scrollY;
       setPasoElBanner(y > 60);
@@ -54,21 +54,27 @@ export default function EncabezadoHelado() {
     window.addEventListener('scroll', manejarScroll, { passive: true });
     manejarScroll();
 
-    // Detecta con precisión exacta cuándo el footer/barquillo entra en vista (sin fallos por zoom)
-    const footerEl = document.querySelector('footer');
+    const esPantallaMovil = window.innerWidth < 768;
+    const objetivo = document.querySelector(
+      esPantallaMovil ? '#footer-movil' : '#escena-tienda-pc'
+    );
+
     let observer;
-    if (footerEl) {
+    if (objetivo) {
       observer = new IntersectionObserver(
         ([entry]) => {
-          const llegoAlFondo = entry.isIntersecting && entry.intersectionRatio >= 0.65;
+          const umbral = esPantallaMovil ? 0.65 : 0.25;
+          const llegoAlFondo =
+            entry.isIntersecting && entry.intersectionRatio >= umbral;
+
           if (llegoAlFondo && menuAbiertoRef.current) {
             setMenuAbierto(false);
           }
           setEnElFondo(llegoAlFondo);
         },
-        { threshold: [0, 0.65, 0.9] }
+        { threshold: [0, 0.25, 0.65, 0.9] }
       );
-      observer.observe(footerEl);
+      observer.observe(objetivo);
     }
 
     return () => {
