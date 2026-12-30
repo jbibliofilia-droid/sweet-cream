@@ -252,8 +252,8 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce con sombra de contacto sobre el mostrador y logo interactivo centrado al milímetro */}
+              <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Dulce en su posición exacta sin moverse */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-1">
           <div className="relative w-76 lg:w-84">
             <img
@@ -302,7 +302,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-21 pb-10 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-20 pb-10 md:pb-6 px-4 sm:px-10 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -332,27 +332,27 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Etiqueta blanca con altura equilibrada */}
-          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-6 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-2.5">
+          {/* Papel blanco agrandado dentro del barquillo */}
+          <div className="relative z-10 max-w-2xl md:max-w-3xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-8 md:py-6 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3">
             <div>
               <p
                 style={{ color: 'var(--color-primario)' }}
-                className="font-extrabold text-xl md:text-lg"
+                className="font-extrabold text-xl md:text-2xl"
               >
                 Sweet Cream Concepción
               </p>
-              <p className="font-bold text-sm md:text-xs text-[#2D232E] mt-0.5">
+              <p className="font-bold text-sm text-[#2D232E] mt-1">
                 Orompello 563, Concepción • Región del Biobío
               </p>
-              <p className="text-gray-700 text-xs md:text-[11px] font-bold mt-0.5">
+              <p className="text-gray-700 text-xs font-bold mt-1">
                 Horario: Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
               </p>
-              <p className="text-gray-600 text-xs md:text-[11px] mt-0.5">
+              <p className="text-gray-600 text-xs mt-1">
                 Heladería artesanal familiar • Pagos con Débito, Crédito, Efectivo y JUNAEB
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-2.5 pt-0.5 max-w-md mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-lg mx-auto">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -361,7 +361,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs px-5 py-3 md:py-2 rounded-2xl shadow-md hover:opacity-90 transition"
+                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs md:text-sm px-5 py-3 md:py-2.5 rounded-2xl shadow-md hover:opacity-90 transition"
               >
                 📸 Instagram (@sweetcreamcl)
               </a>
@@ -376,23 +376,24 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs px-5 py-3 md:py-2 rounded-2xl shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 md:py-2.5 rounded-2xl shadow-md transition"
               >
                 💬 WhatsApp Directo
               </a>
             </div>
 
-            <div className="pt-4 md:pt-2.5 border-t border-gray-200 flex flex-col items-center gap-1">
-              <p className="text-[11px] md:text-[10px] text-gray-500">
+            <div className="pt-4 md:pt-3 border-t border-gray-200 flex flex-col items-center gap-1.5">
+              <p className="text-[11px] text-gray-500">
                 © {new Date().getFullYear()} Sweet Cream . Hecho con cariño en Concepción.
               </p>
-              <span className="inline-flex items-center gap-1.5 bg-[#EBF0FA] border border-[#1034A6]/25 px-4 py-1 md:py-0.5 rounded-full text-xs md:text-[10px] font-extrabold tracking-widest uppercase text-[#1B263B] shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 bg-[#EBF0FA] border border-[#1034A6]/25 px-4 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase text-[#1B263B] shadow-2xs">
                 Desarrollado por <strong className="text-[#1034A6]">TECHNIUM</strong>
               </span>
             </div>
           </div>
         </footer>
       </div>
+
 
       <DecoracionLateral temaInicial={temaInicial} />
       <AccesoSecretoAdmin />
