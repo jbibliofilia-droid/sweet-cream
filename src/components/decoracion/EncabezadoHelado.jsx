@@ -24,8 +24,8 @@ export default function EncabezadoHelado() {
 
   const cerrarMenu = () => setMenuAbierto(false);
 
-   useEffect(() => {
-      const manejarScroll = () => {
+  useEffect(() => {
+    const manejarScroll = () => {
       const posicion = window.scrollY + window.innerHeight;
       const limite = document.body.offsetHeight - 40;
       setEnElFondo(posicion >= limite);
@@ -35,17 +35,14 @@ export default function EncabezadoHelado() {
     return () => window.removeEventListener('scroll', manejarScroll);
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     if (menuAbierto) {
       document.body.classList.add('menu-movil-abierto');
-      if (enElFondo) {
-        window.scrollBy({ top: -180, behavior: 'smooth' });
-      }
     } else {
       document.body.classList.remove('menu-movil-abierto');
     }
     return () => document.body.classList.remove('menu-movil-abierto');
-  }, [menuAbierto, enElFondo]);
+  }, [menuAbierto]);
 
   useEffect(() => {
     window.addEventListener('cerrar-menu-movil', cerrarMenu);
@@ -57,8 +54,12 @@ export default function EncabezadoHelado() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-    return (
-    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full transform-gpu">
+  return (
+    <div
+      className={`${
+        enElFondo && menuAbierto ? 'relative' : 'sticky top-0'
+      } z-20 px-2 sm:px-4 pt-2 w-full transform-gpu`}
+    >
       <header
         style={{
           backgroundImage:
