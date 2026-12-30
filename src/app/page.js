@@ -252,23 +252,24 @@ export default async function HomePage() {
         </section>
       </main>
 
-           {/* =====================================================================
+             {/* =====================================================================
           1. ESCENA DE CIERRE PARA PC / PANTALLAS GRANDES (TIENDA RETROFUTURISTA)
          ===================================================================== */}
-            <div
+      <div
         id="escena-tienda-pc"
-        className="hidden md:block relative mt-20 px-6 pb-6 w-full overflow-hidden"
+        className="hidden md:block relative mt-20 px-2 pb-0 w-full overflow-hidden"
       >
         <div
           style={{
             maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 5%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 7%, black 100%), linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)',
             WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 5%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 7%, black 100%), linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)',
+            maskComposite: 'intersect',
+            WebkitMaskComposite: 'source-in',
           }}
-          className="relative w-full max-w-6xl mx-auto aspect-video rounded-3xl overflow-hidden shadow-xl select-none"
+          className="relative w-full max-w-[1320px] mx-auto aspect-video select-none"
         >
-
           {/* Fondo ilustrado de la tienda Sweet Cream */}
           <img
             src="/images/fondo-tienda.png"
@@ -276,7 +277,7 @@ export default async function HomePage() {
             className="w-full h-full object-cover"
           />
 
-                    {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
+          {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
           <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[15.2%] w-[24.2%] z-20">
             <img
               src="/images/dulce.png"
@@ -309,32 +310,32 @@ export default async function HomePage() {
             />
           </div>
 
-                 {/* Panel negro mate con el cuadro intacto y textos agrandados */}
+          {/* Panel negro mate con recorte diagonal y textos ajustados para que quepan completos */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
               clipPath: 'polygon(0% 10%, 100% 0%, 96% 100%, 0% 100%)',
             }}
-            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-2 pr-3 pt-4 pb-2 lg:pl-2.5 lg:pr-4 lg:pt-5 lg:pb-2.5 flex flex-col justify-center gap-2 lg:gap-2.5 text-center text-white select-auto"
+            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-2 pr-3 pt-4 pb-1.5 lg:pl-2.5 lg:pr-4 lg:pt-5 lg:pb-2 flex flex-col justify-center gap-1 lg:gap-1.5 text-center text-white select-auto"
           >
-            <div className="space-y-0.5 lg:space-y-1">
-              <p className="font-extrabold text-xs lg:text-base xl:text-lg text-[#FF758F] tracking-tight leading-tight">
+            <div className="space-y-0.5">
+              <p className="font-extrabold text-[10px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
                 Sweet Cream Concepción
               </p>
-              <p className="font-bold text-[10px] lg:text-xs xl:text-sm text-white/95 leading-snug">
+              <p className="font-bold text-[8.5px] lg:text-[10.5px] xl:text-xs text-white/95 leading-tight">
                 📍 Orompello 563, Concepción
               </p>
-              <p className="text-[9px] lg:text-[11px] xl:text-xs text-[#80FFDB] font-semibold leading-snug">
+              <p className="text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] text-[#80FFDB] font-semibold leading-tight">
                 🕒 Lun–Sáb 12:00–20:30 • Dom 13:00–20:00
               </p>
-              <p className="text-[8.5px] lg:text-[10.5px] xl:text-[11.5px] text-white/85 leading-tight">
+              <p className="text-[7.5px] lg:text-[9px] xl:text-[10px] text-white/85 leading-tight">
                 Heladería artesanal • Débito, Crédito, Efectivo y JUNAEB
               </p>
             </div>
 
             {/* Botones apilados: Instagram arriba y WhatsApp abajo */}
-            <div className="flex flex-col gap-1.5 my-0.5 max-w-[88%] mx-auto w-full">
+            <div className="flex flex-col gap-1 my-0.5 max-w-[86%] mx-auto w-full">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -343,7 +344,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="w-full inline-flex items-center justify-center gap-1.5 text-white font-extrabold text-[9px] lg:text-[11px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
+                className="w-full inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8px] lg:text-[10px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
               >
                 📸 Instagram
               </a>
@@ -358,22 +359,22 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[9px] lg:text-[11px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
+                className="w-full inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8px] lg:text-[10px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
               >
                 💬 WhatsApp
               </a>
             </div>
 
-            <div className="pt-1.5 border-t border-white/15 flex flex-col items-center gap-1">
-              <p className="text-[8.5px] lg:text-[10.5px] xl:text-[11px] text-white/75 leading-none">
-                © {new Date().getFullYear()} Sweet Cream
+            <div className="pt-1 border-t border-white/15 flex flex-col items-center gap-0.5 w-full">
+              <p className="text-[7.5px] lg:text-[9px] text-white/75 leading-none">
+                © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
               <span
                 style={{
                   backgroundImage:
                     'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
                 }}
-                className="inline-flex items-center justify-center gap-1 border border-white/80 px-3 py-0.5 lg:px-3.5 lg:py-1 rounded-full text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 border border-white/80 px-2.5 py-0.5 lg:px-3 lg:py-0.5 rounded-full text-[7px] lg:text-[8.5px] xl:text-[9.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
               >
                 Desarrollado por{' '}
                 <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
@@ -382,6 +383,7 @@ export default async function HomePage() {
           </div>
         </div>
       </div>
+
 
     {/* =====================================================================
           2. FOOTER CONO DE HELADO EXCLUSIVO PARA CELULARES (100% INTACTO)
