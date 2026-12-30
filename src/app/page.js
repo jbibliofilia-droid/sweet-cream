@@ -252,7 +252,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <div className="mt-28 md:mt-36 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+        <div className="mt-32 md:mt-40 px-2 sm:px-6 pb-6 w-full overflow-hidden">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -267,12 +267,11 @@ export default async function HomePage() {
           }}
           className="relative max-w-6xl mx-auto text-[#2D232E] pt-18 pb-10 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
         >
-          {/* Cuello liso con doble borde tubular del barquillo (ahora bien visible en gran parte del borde) */}
+          {/* Cuello liso con doble borde tubular limpio del barquillo (sin chorreos) */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex flex-col"
           >
-            {/* Aro tubular superior */}
             <div
               style={{
                 backgroundImage:
@@ -280,7 +279,6 @@ export default async function HomePage() {
               }}
               className="w-full h-3.5 sm:h-4 rounded-full border-2 border-[#5C3A21] shadow-xs"
             />
-            {/* Banda lisa intermedia del cuello del cono */}
             <div
               style={{
                 backgroundImage:
@@ -288,7 +286,6 @@ export default async function HomePage() {
               }}
               className="w-full h-4 sm:h-5 border-x-2 border-[#5C3A21]"
             />
-            {/* Segundo aro tubular inferior */}
             <div
               style={{
                 backgroundImage:
@@ -296,74 +293,6 @@ export default async function HomePage() {
               }}
               className="w-full h-3 sm:h-3.5 rounded-full border-2 border-[#5C3A21] shadow-md"
             />
-          </div>
-
-          {/* Solo algunos chorreos sueltos cayendo desde arriba, dejando el borde tubular visible entre medio */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute top-0 left-0 right-0 z-20 overflow-hidden"
-          >
-            <svg
-              viewBox="0 0 1200 130"
-              preserveAspectRatio="none"
-              className="w-full h-20 sm:h-24 drop-shadow-sm"
-            >
-              {/* Chorreo 1 (izquierda) */}
-              <path
-                d="M70,0 L165,0 C150,24 146,82 124,82 C102,82 96,26 70,0 Z"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4.5"
-                strokeLinejoin="round"
-              />
-              {/* Gotita suelta bajo chorreo 1 */}
-              <ellipse
-                cx="124"
-                cy="106"
-                rx="7"
-                ry="10"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4"
-              />
-
-              {/* Chorreo 2 (centro-izquierda, más corto) */}
-              <path
-                d="M340,0 L420,0 C406,18 402,56 384,56 C366,56 360,20 340,0 Z"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4.5"
-                strokeLinejoin="round"
-              />
-
-              {/* Chorreo 3 (centro-derecha, más corto) */}
-              <path
-                d="M780,0 L860,0 C840,20 834,56 816,56 C798,56 794,18 780,0 Z"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4.5"
-                strokeLinejoin="round"
-              />
-
-              {/* Chorreo 4 (derecha) */}
-              <path
-                d="M1035,0 L1130,0 C1104,26 1098,82 1076,82 C1054,82 1050,24 1035,0 Z"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4.5"
-                strokeLinejoin="round"
-              />
-              {/* Gotita suelta bajo chorreo 4 */}
-              <ellipse
-                cx="1076"
-                cy="106"
-                rx="7"
-                ry="10"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4"
-              />
-            </svg>
           </div>
 
           <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">

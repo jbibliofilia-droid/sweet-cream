@@ -30,13 +30,59 @@ input::-ms-clear {
   display: none;
 }
 
-/* Agrega espacio abajo cuando el menú móvil está abierto para que el barquillo no quede tapado */
-body.menu-movil-abierto #contenedor-raiz {
-  padding-bottom: 145px;
+/* Animación de succión en espiral para los botones del menú al descubrir el truco */
+@keyframes succionEspiral {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.05) rotate(-540deg) translateY(-65px);
+  }
 }
 
-@media (min-width: 768px) {
-  body.menu-movil-abierto #contenedor-raiz {
-    padding-bottom: 0;
+.animacion-succion-espiral {
+  animation: succionEspiral 0.55s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+  pointer-events: none;
+}
+
+/* Destello arcoíris pastel y giro de remolino al transformarse en bola de helado con menú abierto */
+@keyframes remolinoBola {
+  0% {
+    transform: scale(0.88) rotate(-12deg);
+    filter: hue-rotate(0deg) saturate(1.3);
   }
+  35% {
+    transform: scale(1.06) rotate(8deg);
+    filter: hue-rotate(140deg) saturate(1.6);
+  }
+  70% {
+    transform: scale(0.98) rotate(-4deg);
+    filter: hue-rotate(280deg) saturate(1.4);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: hue-rotate(360deg) saturate(1);
+  }
+}
+
+.animacion-truco-bola {
+  animation: remolinoBola 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.capa-arcoiris-truco {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 1.5rem 1.5rem;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 77, 121, 0.55),
+    rgba(255, 184, 0, 0.55),
+    rgba(46, 196, 182, 0.55),
+    rgba(157, 78, 221, 0.55),
+    rgba(255, 77, 121, 0.55)
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.6s ease;
 }
