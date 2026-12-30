@@ -308,15 +308,15 @@ export default async function HomePage() {
             />
           </div>
 
-    {/* Panel negro mate ajustado dentro del marco plateado con botones apilados */}
+              {/* Panel negro mate ajustado dentro del marco plateado con márgenes equilibrados arriba y abajo */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
             }}
-            className="absolute right-[2.8%] top-[18.2%] w-[20.6%] h-[34.8%] z-20 rounded-xl px-2.5 py-2 lg:px-3.5 lg:py-2.5 flex flex-col justify-between text-center text-white select-auto"
+            className="absolute right-[2.8%] top-[18.2%] w-[20.6%] h-[34.8%] z-20 rounded-xl px-2.5 py-3.5 lg:px-3.5 lg:py-4.5 flex flex-col justify-between text-center text-white select-auto"
           >
-            <div className="space-y-0.5">
+            <div className="space-y-0.5 pt-0.5">
               <p className="font-extrabold text-[11px] lg:text-sm xl:text-base text-[#FF758F] tracking-tight leading-tight">
                 Sweet Cream Concepción
               </p>
@@ -362,7 +362,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="pt-1 border-t border-white/15 flex flex-col items-center gap-0.5">
+            <div className="pt-1 pb-0.5 border-t border-white/15 flex flex-col items-center gap-0.5">
               <p className="text-[7px] lg:text-[8.5px] text-white/65 leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
