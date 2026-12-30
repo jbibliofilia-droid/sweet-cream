@@ -17,6 +17,7 @@ body {
   background-color: var(--color-fondo);
   color: #2D232E;
   transition: background-color 0.4s ease;
+  overflow-x: hidden;
 }
 
 img,
@@ -38,4 +39,27 @@ input::-ms-clear {
 
 .group:hover .logo-vaso-dulce {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 85%, 0% 76%, 0% 72%);
+}
+
+/* 1. Protección contra desbordes en pantallas ultra-estrechas (< 340px) */
+@media (max-width: 340px) {
+  header span {
+    font-size: 1.15rem !important;
+  }
+}
+
+/* 2. Adaptación fluida para laptops bajas (alto entre 541px y 760px en escritorio) */
+@media (min-width: 768px) and (max-height: 760px) {
+  footer {
+    padding-top: 3.5rem !important;
+    padding-bottom: 1rem !important;
+  }
+}
+
+/* 3. Protección para celulares girados en horizontal o pantallas ultra-bajas (<= 540px de alto) */
+@media (max-height: 540px) {
+  footer {
+    padding-top: 3rem !important;
+    padding-bottom: 1rem !important;
+  }
 }
