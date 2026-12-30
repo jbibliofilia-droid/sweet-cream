@@ -310,14 +310,14 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Panel negro mate con recorte diagonal y textos ajustados para que quepan completos */}
+                    {/* Panel negro mate con distribución simétrica y márgenes limpios a los costados */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
               clipPath: 'polygon(0% 10%, 100% 0%, 96% 100%, 0% 100%)',
             }}
-            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-2 pr-3 pt-4 pb-1.5 lg:pl-2.5 lg:pr-4 lg:pt-5 lg:pb-2 flex flex-col justify-center gap-1 lg:gap-1.5 text-center text-white select-auto"
+            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-3.5 pr-2.5 pt-2.5 pb-3.5 lg:pl-4 lg:pr-3 lg:pt-3 lg:pb-4 flex flex-col justify-center gap-1.5 lg:gap-2 text-center text-white select-auto"
           >
             <div className="space-y-0.5">
               <p className="font-extrabold text-[10px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
@@ -329,13 +329,13 @@ export default async function HomePage() {
               <p className="text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] text-[#80FFDB] font-semibold leading-tight">
                 🕒 Lun–Sáb 12:00–20:30 • Dom 13:00–20:00
               </p>
-              <p className="text-[7.5px] lg:text-[9px] xl:text-[10px] text-white/85 leading-tight">
+              <p className="text-[7px] lg:text-[8.5px] xl:text-[9.5px] text-white/85 leading-tight">
                 Heladería artesanal • Débito, Crédito, Efectivo y JUNAEB
               </p>
             </div>
 
             {/* Botones apilados: Instagram arriba y WhatsApp abajo */}
-            <div className="flex flex-col gap-1 my-0.5 max-w-[86%] mx-auto w-full">
+            <div className="flex flex-col gap-1.5 my-0.5 max-w-[85%] mx-auto w-full">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -365,7 +365,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="pt-1 border-t border-white/15 flex flex-col items-center gap-0.5 w-full">
+            <div className="pt-1 border-t border-white/15 flex flex-col items-center gap-1 w-full">
               <p className="text-[7.5px] lg:text-[9px] text-white/75 leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
