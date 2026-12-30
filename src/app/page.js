@@ -252,8 +252,8 @@ export default async function HomePage() {
         </section>
       </main>
 
-            <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
-        <footer
+        <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+                <footer
           style={{
             backgroundColor: '#E8B878',
             backgroundImage: `
@@ -265,83 +265,72 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-28 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
         >
-          {/* Borde tubular enrollado clásico del barquillo en la parte superior */}
+          {/* Cuello liso con doble borde tubular del barquillo (igual que el cono de referencia) */}
           <div
             aria-hidden="true"
-            style={{
-              backgroundImage:
-                'linear-gradient(180deg, #F3CA8E 0%, #D99B4E 65%, #B8792E 100%)',
-            }}
-            className="pointer-events-none select-none absolute top-0 left-0 right-0 h-6 sm:h-7 rounded-full border-y-2 border-[#7A4B18]/60 shadow-md z-0"
-          />
+            className="pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex flex-col"
+          >
+            {/* Aro tubular superior */}
+            <div
+              style={{
+                backgroundImage:
+                  'linear-gradient(180deg, #F6D39B 0%, #DF9F50 65%, #BA782B 100%)',
+              }}
+              className="w-full h-4 sm:h-5 rounded-full border-2 border-[#5C3A21] shadow-xs"
+            />
+            {/* Banda lisa intermedia del cuello del cono */}
+            <div
+              style={{
+                backgroundImage:
+                  'linear-gradient(180deg, #EAB977 0%, #D99B4E 100%)',
+              }}
+              className="w-full h-5 sm:h-6 border-x-2 border-[#5C3A21]"
+            />
+            {/* Segundo aro tubular inferior */}
+            <div
+              style={{
+                backgroundImage:
+                  'linear-gradient(180deg, #F3CA8E 0%, #D69546 65%, #B06F24 100%)',
+              }}
+              className="w-full h-3.5 sm:h-4 rounded-full border-2 border-[#5C3A21] shadow-md"
+            />
+          </div>
 
-          {/* Chorreo continuo desde arriba: las ondas centrales quedan detrás y dos lenguas largas caen por encima del papel sin tocar letras */}
+          {/* Chorreo redondeado y elegante por encima del borde tubular, sin tocar la tarjeta blanca ni tapar letras */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-20 overflow-hidden"
           >
             <svg
-              viewBox="0 0 1200 320"
+              viewBox="0 0 1200 150"
               preserveAspectRatio="none"
-              className="w-full h-64 sm:h-72 drop-shadow-md"
+              className="w-full h-24 sm:h-28 drop-shadow-sm"
             >
+              {/* Ondas cremosas cortas y redondeadas que caen sobre los bordes tubulares */}
               <path
-                d="M0,0 L1200,0 L1200,95 C1178,95 1172,265 1150,265 C1128,265 1124,78 1096,78 C1068,78 1062,195 1040,195 C1018,195 1012,56 982,56 C952,56 946,125 926,125 C906,125 898,42 860,42 C820,42 808,68 784,68 C760,68 748,34 695,34 C645,34 635,54 600,54 C565,54 555,34 505,34 C452,34 440,68 416,68 C392,68 380,42 340,42 C302,42 294,125 274,125 C254,125 248,56 218,56 C188,56 182,195 160,195 C138,195 132,78 104,78 C76,78 72,265 50,265 C28,265 22,95 0,95 Z"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              {/* Dos chorros largos continuos desde arriba que caen por encima de las esquinas del papel blanco sin tocar el título */}
-              <path
-                d="M250,0 L355,0 C342,35 332,126 312,126 C292,126 284,48 250,0 Z"
+                d="M0,0 L1200,0 L1200,36 C1176,36 1172,88 1152,88 C1132,88 1128,32 1096,32 C1064,32 1060,64 1038,64 C1016,64 1010,24 970,24 C930,24 924,48 902,48 C880,48 874,20 820,20 C766,20 760,38 736,38 C712,38 706,18 650,18 C615,18 608,28 585,28 C562,28 555,18 510,18 C460,18 452,42 428,42 C404,42 396,20 345,20 C298,20 292,52 270,52 C248,52 242,24 198,24 C158,24 152,72 130,72 C108,72 102,30 72,30 C44,30 40,82 22,82 C8,82 4,40 0,40 Z"
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="4.5"
                 strokeLinejoin="round"
               />
-              <path
-                d="M845,0 L950,0 C916,48 908,126 888,126 C868,126 858,35 845,0 Z"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4.5"
-                strokeLinejoin="round"
-              />
-              {/* Gotas cremosas sueltas cayendo por los costados lejos de las letras */}
+              {/* Gotitas redondas sueltas cayendo justo bajo las puntas más largas, lejos del texto */}
               <ellipse
-                cx="50"
-                cy="292"
-                rx="11"
-                ry="15"
+                cx="22"
+                cy="106"
+                rx="8"
+                ry="11"
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="4"
               />
               <ellipse
-                cx="160"
-                cy="222"
-                rx="9"
-                ry="12"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4"
-              />
-              <ellipse
-                cx="1040"
-                cy="222"
-                rx="9"
-                ry="12"
-                fill="var(--color-primario)"
-                stroke="#5C3A21"
-                strokeWidth="4"
-              />
-              <ellipse
-                cx="1150"
-                cy="292"
-                rx="11"
-                ry="15"
+                cx="1152"
+                cy="112"
+                rx="8"
+                ry="11"
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="4"
@@ -409,7 +398,6 @@ export default async function HomePage() {
           </div>
         </footer>
       </div>
-
       <DecoracionLateral temaInicial={temaInicial} />
       <AccesoSecretoAdmin />
     </div>
