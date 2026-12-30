@@ -310,32 +310,32 @@ export default async function HomePage() {
             />
           </div>
 
-                    {/* Panel negro mate con distribución simétrica y márgenes limpios a los costados */}
+                  {/* Panel negro mate con distribución vertical pareja (justify-evenly) sin tocar el cuadro */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
               clipPath: 'polygon(0% 10%, 100% 0%, 96% 100%, 0% 100%)',
             }}
-            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-3.5 pr-2.5 pt-2.5 pb-3.5 lg:pl-4 lg:pr-3 lg:pt-3 lg:pb-4 flex flex-col justify-center gap-1.5 lg:gap-2 text-center text-white select-auto"
+            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-3.5 pr-2.5 pt-4 pb-3 lg:pl-4 lg:pr-3 lg:pt-5 lg:pb-3.5 flex flex-col justify-evenly text-center text-white select-auto"
           >
-            <div className="space-y-0.5">
-              <p className="font-extrabold text-[10px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
+            <div className="space-y-0.5 lg:space-y-1">
+              <p className="font-extrabold text-[10.5px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
                 Sweet Cream Concepción
               </p>
-              <p className="font-bold text-[8.5px] lg:text-[10.5px] xl:text-xs text-white/95 leading-tight">
+              <p className="font-bold text-[9px] lg:text-[10.5px] xl:text-xs text-white/95 leading-tight">
                 📍 Orompello 563, Concepción
               </p>
-              <p className="text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] text-[#80FFDB] font-semibold leading-tight">
+              <p className="text-[8px] lg:text-[9.5px] xl:text-[10.5px] text-[#80FFDB] font-semibold leading-tight">
                 🕒 Lun–Sáb 12:00–20:30 • Dom 13:00–20:00
               </p>
-              <p className="text-[7px] lg:text-[8.5px] xl:text-[9.5px] text-white/85 leading-tight">
+              <p className="text-[7.5px] lg:text-[9px] xl:text-[10px] text-white/85 leading-tight">
                 Heladería artesanal • Débito, Crédito, Efectivo y JUNAEB
               </p>
             </div>
 
             {/* Botones apilados: Instagram arriba y WhatsApp abajo */}
-            <div className="flex flex-col gap-1.5 my-0.5 max-w-[85%] mx-auto w-full">
+            <div className="flex flex-col gap-1.5 lg:gap-2 max-w-[85%] mx-auto w-full">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -344,7 +344,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="w-full inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8px] lg:text-[10px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
+                className="w-full inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8.5px] lg:text-[10.5px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
               >
                 📸 Instagram
               </a>
@@ -359,14 +359,14 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8px] lg:text-[10px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
+                className="w-full inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8.5px] lg:text-[10.5px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
               >
                 💬 WhatsApp
               </a>
             </div>
 
-            <div className="pt-1 border-t border-white/15 flex flex-col items-center gap-1 w-full">
-              <p className="text-[7.5px] lg:text-[9px] text-white/75 leading-none">
+            <div className="pt-1.5 border-t border-white/15 flex flex-col items-center gap-1 w-full">
+              <p className="text-[8px] lg:text-[9.5px] text-white/75 leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
               <span
