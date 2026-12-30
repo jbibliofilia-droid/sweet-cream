@@ -11,7 +11,7 @@ import BotonArmarDesdeCero from '@/components/catalogo/BotonArmarDesdeCero';
 import DecoracionLateral from '@/components/decoracion/DecoracionLateral';
 import EncabezadoHelado from '@/components/decoracion/EncabezadoHelado';
 import { supabaseAdmin } from '@/lib/supabase';
-import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin'; 
+import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin';
 import BovedaCierreAdmin from '@/components/decoracion/BovedaCierreAdmin';
 
 export const dynamic = 'force-dynamic';
@@ -93,7 +93,7 @@ export default async function HomePage() {
   let promosIniciales = [];
 
   try {
-        const [
+    const [
       { data: configDb },
       { data: saboresDb },
       { data: prodsDb },
@@ -161,9 +161,9 @@ export default async function HomePage() {
       colorFondo: p.color_fondo,
       productoId: p.producto_id || '',
     }));
-  } catch {}
+  } catch {} 
 
-  const estilosIniciales = PALETAS_SERVIDOR[paletaActual] || PALETAS_SERVIDOR.frambuesa;
+    const estilosIniciales = PALETAS_SERVIDOR[paletaActual] || PALETAS_SERVIDOR.frambuesa;
 
   return (
     <div
@@ -173,13 +173,11 @@ export default async function HomePage() {
     >
       <EncabezadoHelado />
 
-      <main className="flex-1 w-full">
-
+      <main className="flex-1 w-full [.menu-movil-abierto_&]:pb-40 md:[.menu-movil-abierto_&]:pb-0">
         <BannerPromos promosIniciales={promosIniciales} />
 
         <section className="pt-4 pb-12 md:py-14 px-4 text-center max-w-4xl mx-auto">
           <div className="flex flex-col items-center gap-2 mb-4 md:mb-5">
-            {/* Fila 1: Ubicación y JUNAEB con exactamente el mismo ancho */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-xl">
               <span
                 data-clave-admin="3"
@@ -196,7 +194,6 @@ export default async function HomePage() {
               </span>
             </div>
 
-            {/* Fila 2: Horario con el mismo ancho en celular y tamaño normal en PC */}
             <span className="w-full sm:w-auto max-w-xl bg-[#FFB800]/20 text-[#9A6B00] font-bold px-4 py-1.5 rounded-full text-xs md:text-sm">
               🕒 Lun a Sáb 12:00 – 20:30 hrs • Dom 13:00 – 20:00 hrs
             </span>
@@ -212,7 +209,6 @@ export default async function HomePage() {
             opciones 100% fruta sin azúcar en el corazón de la ciudad.
           </p>
 
-          {/* Par de botones principales con exactamente el mismo ancho */}
           <div className="mt-14 md:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
             <a
               href="#carta"
@@ -254,9 +250,9 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
-      </main>
+      </main> 
 
-        <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+            <div className="mt-20 [.menu-movil-abierto_&]:mt-36 md:[.menu-movil-abierto_&]:mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -271,7 +267,6 @@ export default async function HomePage() {
           }}
           className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
         >
-
           {/* Borde tubular enrollado clásico del barquillo en la parte superior */}
           <div
             aria-hidden="true"
@@ -375,9 +370,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-lg mx-auto">
               <a
-                href={
-                  'https://instagram.com/sweetcreamcl/'
-                }
+                href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
