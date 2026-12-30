@@ -252,9 +252,11 @@ export default async function HomePage() {
         </section>
       </main>
 
-                    <div className="relative mt-32 md:mt-52 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce subida para que la base de sus brazos quede apoyada justo encima del borde del mesón */}
-        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-2 lg:-mb-3">
+        {/* Dulce subida para que todo el borde inferior de sus brazos quede justo arriba del borde del mesón */}
+        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
+
+        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
+
           <div className="relative w-72 lg:w-80">
             <img
               src="/images/dulce.png"
