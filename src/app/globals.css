@@ -29,3 +29,6 @@ input::-ms-reveal,
 input::-ms-clear {
   display: none;
 }
+
+body.menu-movil-abierto { padding-bottom: 11rem; }
+
