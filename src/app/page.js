@@ -256,7 +256,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-              <div className="mt-20 px-2 sm:px-6 pb-6 [.menu-movil-abierto_&]:pb-48 md:[.menu-movil-abierto_&]:pb-6 w-full overflow-hidden transition-all duration-300">
+        <div className="mt-20 px-2 sm:px-6 pb-6 [.menu-movil-abierto_&]:pb-48 md:[.menu-movil-abierto_&]:pb-6 w-full overflow-hidden transition-all duration-300">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -269,7 +269,8 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-44 md:[.menu-movil-abierto_&]:translate-y-0"
+            className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
+
         >
           {/* Borde tubular enrollado clásico del barquillo en la parte superior */}
           <div
