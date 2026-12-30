@@ -283,14 +283,17 @@ export default async function HomePage() {
               </span>
             </a>
 
-            {/* Capa superior recortada solo en los dedos inferiores */}
-            <img
-                src="/images/dulce.png"
-                alt=""
-                aria-hidden="true"
-                style={{ clipPath: 'inset(91% 38% 0% 38%)' }}
-                className="w-full h-auto object-contain absolute inset-0 z-20 pointer-events-none select-none"
-            />
+            {/* Capa superior recortada exactamente sobre el dedo inferior y su uña */}
+<img
+  src="/images/dulce.png"
+  alt=""
+  aria-hidden="true"
+  style={{
+    clipPath: 'polygon(35% 86%, 47% 89%, 52% 92%, 50% 96%, 35% 96%)',
+  }}
+  className="w-full h-auto object-contain absolute inset-0 z-20 pointer-events-none select-none"
+/>
+
 
             {/* Sombra horizontal suave de apoyo sobre el borde tubular */}
             <div
