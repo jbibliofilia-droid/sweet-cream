@@ -256,7 +256,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+              <div className="mt-20 px-2 sm:px-6 pb-6 [.menu-movil-abierto_&]:pb-48 md:[.menu-movil-abierto_&]:pb-6 w-full overflow-hidden transition-all duration-300">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -269,9 +269,8 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-16 md:[.menu-movil-abierto_&]:translate-y-0"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-20 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl transition-transform duration-300 [.menu-movil-abierto_&]:translate-y-44 md:[.menu-movil-abierto_&]:translate-y-0"
         >
-
           {/* Borde tubular enrollado clásico del barquillo en la parte superior */}
           <div
             aria-hidden="true"
@@ -282,10 +281,10 @@ export default async function HomePage() {
             className="pointer-events-none select-none absolute top-0 left-0 right-0 h-6 sm:h-7 rounded-full border-y-2 border-[#7A4B18]/60 shadow-md z-0"
           />
 
-          {/* Chorreo acentuado con el color de la crema/temática cayendo hasta la mitad por los costados */}
+          {/* Chorreo continuo desde arriba: las ondas centrales quedan detrás y dos lenguas largas caen por encima del papel sin tocar letras */}
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute top-0 left-0 right-0 z-0 overflow-hidden"
+            className="pointer-events-none select-none absolute top-0 left-0 right-0 z-20 overflow-hidden"
           >
             <svg
               viewBox="0 0 1200 320"
@@ -297,6 +296,21 @@ export default async function HomePage() {
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="5"
+                strokeLinejoin="round"
+              />
+              {/* Dos chorros largos continuos desde arriba que caen por encima de las esquinas del papel blanco sin tocar el título */}
+              <path
+                d="M250,0 L355,0 C342,35 332,126 312,126 C292,126 284,48 250,0 Z"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4.5"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M845,0 L950,0 C916,48 908,126 888,126 C868,126 858,35 845,0 Z"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4.5"
                 strokeLinejoin="round"
               />
               {/* Gotas cremosas sueltas cayendo por los costados lejos de las letras */}
@@ -339,23 +353,7 @@ export default async function HomePage() {
             </svg>
           </div>
 
-                    <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
-            {/* Dos chorros de crema cayendo por encima del borde de la tarjeta blanca sin tocar las letras */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -top-2 left-0 right-0 z-20 overflow-hidden rounded-t-3xl"
-            >
-              <svg viewBox="0 0 600 46" preserveAspectRatio="none" className="w-full h-10 sm:h-11">
-                <path
-                  d="M0,0 L600,0 L600,10 C560,10 554,36 538,36 C522,36 516,8 485,8 L115,8 C84,8 78,42 62,42 C46,42 40,10 0,10 Z"
-                  fill="var(--color-primario)"
-                  stroke="#5C3A21"
-                  strokeWidth="3"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-
+          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
             <div>
               <p
                 style={{ color: 'var(--color-primario)' }}
@@ -363,7 +361,6 @@ export default async function HomePage() {
               >
                 Sweet Cream Concepción
               </p>
-
               <p className="font-bold text-sm text-[#2D232E] mt-1">
                 Orompello 563, Concepción • Región del Biobío
               </p>

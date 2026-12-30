@@ -60,12 +60,12 @@ export default function EncabezadoHelado() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  return (
+    return (
     <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
-            <header
+      <header
         style={{
           backgroundImage:
-            'linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%)',
+            'linear-gradient(180deg, var(--color-primario) 0%, var(--color-secundario) 100%)',
         }}
         className="relative max-w-7xl mx-auto rounded-t-[2.5rem] rounded-b-none shadow-lg"
       >
@@ -199,7 +199,7 @@ export default function EncabezadoHelado() {
         <nav
           aria-label="Menú móvil"
           style={{ backgroundColor: 'var(--color-fondo)' }}
-          className="md:hidden max-w-7xl mx-auto pt-8 pb-4 px-4 flex flex-col items-center gap-2 rounded-b-3xl shadow-md border-b border-black/5"
+          className="md:hidden max-w-7xl mx-auto pt-8 pb-4 px-4 flex flex-col items-center gap-2 rounded-b-3xl shadow-md"
         >
           <a
             href="#carta"
