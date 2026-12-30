@@ -1,5 +1,5 @@
 /**
- * @fileoverview Encabezado con menú hamburguesa inteligente, transformación en bola de helado al final y truco secreto arcoíris.
+ * @fileoverview Encabezado con menú hamburguesa inteligente: en móvil se transforma en bola de helado al final; en PC se oculta suavemente para dejar ver a Dulce en el mostrador.
  * @module components/decoracion/EncabezadoHelado
  */
 
@@ -21,6 +21,7 @@ const CHISPAS = [
 export default function EncabezadoHelado() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [enElFondo, setEnElFondo] = useState(false);
+  const [esMovil, setEsMovil] = useState(false);
   const [pasoElBanner, setPasoElBanner] = useState(false);
   const [trucoActivo, setTrucoActivo] = useState(false);
 
@@ -30,6 +31,15 @@ export default function EncabezadoHelado() {
   useEffect(() => {
     menuAbiertoRef.current = menuAbierto;
   }, [menuAbierto]);
+
+  useEffect(() => {
+    const verificarPantalla = () => {
+      setEsMovil(window.innerWidth < 768);
+    };
+    verificarPantalla();
+    window.addEventListener('resize', verificarPantalla, { passive: true });
+    return () => window.removeEventListener('resize', verificarPantalla);
+  }, []);
 
   const cerrarMenu = () => setMenuAbierto(false);
 
@@ -42,7 +52,7 @@ export default function EncabezadoHelado() {
       const limite = document.body.offsetHeight - 40;
       const llegoAlFondo = posicion >= limite;
 
-      if (llegoAlFondo && !enElFondoRef.current && menuAbiertoRef.current) {
+      if (llegoAlFondo && !enElFondoRef.current && menuAbiertoRef.current && window.innerWidth < 768) {
         setTrucoActivo(true);
         setTimeout(() => {
           setMenuAbierto(false);
@@ -82,30 +92,42 @@ export default function EncabezadoHelado() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Solo en móvil se convierte en bola de helado; en PC se oculta suavemente al llegar al final
+  const mostrarBolaMovil = enElFondo && esMovil;
+  const ocultarEnPc = enElFondo && !esMovil;
+
   return (
-    <div className="sticky top-0 z-30 px-2 sm:px-4 pt-2 w-full transform-gpu">
+    <div
+      className={`sticky top-0 z-30 px-2 sm:px-4 pt-2 w-full transform-gpu transition-all duration-500 ease-out ${
+        ocultarEnPc
+          ? 'opacity-0 -translate-y-full pointer-events-none'
+          : 'opacity-100 translate-y-0'
+      }`}
+    >
       <header
         style={{
           backgroundImage:
             'linear-gradient(180deg, var(--color-primario) 0%, var(--color-secundario) 100%)',
         }}
         className={`relative mx-auto shadow-lg transition-all duration-500 ease-out ${
-          enElFondo
-            ? 'max-w-[19rem] sm:max-w-[23rem] md:max-w-[26rem] rounded-t-[999px] rounded-b-3xl pt-3 pb-1 border-b-4 border-black/15'
+          mostrarBolaMovil
+            ? 'max-w-[19rem] sm:max-w-[23rem] rounded-t-[999px] rounded-b-3xl pt-3 pb-1 border-b-4 border-black/15'
             : 'max-w-7xl rounded-t-[2.5rem] rounded-b-none'
-        } ${trucoActivo ? 'animacion-truco-bola' : ''}`}
+        } ${trucoActivo && esMovil ? 'animacion-truco-bola' : ''}`}
       >
         <div
           aria-hidden="true"
           className={`capa-arcoiris-truco pointer-events-none ${
-            trucoActivo ? 'opacity-100' : 'opacity-0'
+            trucoActivo && esMovil ? 'opacity-100' : 'opacity-0'
           }`}
         />
 
         <div
           aria-hidden="true"
           className={`absolute inset-0 overflow-hidden pointer-events-none transition-opacity duration-500 ${
-            enElFondo ? 'opacity-100 rounded-t-[999px] rounded-b-3xl' : 'opacity-0 rounded-t-[2.5rem]'
+            mostrarBolaMovil
+              ? 'opacity-100 rounded-t-[999px] rounded-b-3xl'
+              : 'opacity-0 rounded-t-[2.5rem]'
           }`}
         >
           {CHISPAS.map((chispa, idx) => (
@@ -124,12 +146,12 @@ export default function EncabezadoHelado() {
 
                 <div
           className={`relative z-10 w-full grid grid-cols-3 items-center transition-all duration-500 ${
-            enElFondo ? 'px-3 py-4 md:py-5' : 'px-5 md:px-12 py-4 md:py-5'
+            mostrarBolaMovil ? 'px-3 py-4' : 'px-5 md:px-12 py-4 md:py-5'
           }`}
         >
           <div
             className={`flex items-center justify-start transition-all duration-500 ${
-              enElFondo
+              mostrarBolaMovil
                 ? 'opacity-0 scale-50 pointer-events-none'
                 : 'opacity-100 scale-100'
             }`}
@@ -146,7 +168,7 @@ export default function EncabezadoHelado() {
           <div className="flex items-center justify-center relative min-h-[3rem] md:min-h-[3.75rem]">
             <span
               className={`block font-extrabold text-xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none whitespace-nowrap transition-all duration-300 ${
-                enElFondo
+                mostrarBolaMovil
                   ? 'opacity-0 scale-75 pointer-events-none absolute'
                   : 'opacity-100 scale-100'
               }`}
@@ -160,14 +182,14 @@ export default function EncabezadoHelado() {
               aria-label="Volver arriba"
               title="Volver arriba"
               className={`group flex flex-col items-center justify-center cursor-pointer transition-all duration-500 ${
-                enElFondo
+                mostrarBolaMovil
                   ? 'opacity-100 scale-105'
                   : 'opacity-0 scale-50 pointer-events-none absolute'
               }`}
             >
               <svg
                 viewBox="0 0 64 64"
-                className="w-12 h-12 md:w-14 md:h-14 drop-shadow-md group-hover:-translate-y-1 transition-transform"
+                className="w-12 h-12 drop-shadow-md group-hover:-translate-y-1 transition-transform"
               >
                 <path
                   d="M33 24 C34 13, 43 7, 50 9"
@@ -205,7 +227,7 @@ export default function EncabezadoHelado() {
 
           <div
             className={`flex items-center justify-end transition-all duration-500 ${
-              enElFondo
+              mostrarBolaMovil
                 ? 'opacity-0 scale-50 pointer-events-none'
                 : 'opacity-100 scale-100'
             }`}
@@ -259,7 +281,7 @@ export default function EncabezadoHelado() {
           preserveAspectRatio="none"
           style={{ color: 'var(--color-secundario)' }}
           className={`absolute -bottom-[23px] left-0 w-full h-6 fill-current pointer-events-none transition-opacity duration-300 ${
-            enElFondo ? 'opacity-0' : 'opacity-100'
+            mostrarBolaMovil ? 'opacity-0' : 'opacity-100'
           }`}
         >
           <path
@@ -269,7 +291,7 @@ export default function EncabezadoHelado() {
         </svg>
       </header>
 
-      {menuAbierto && !enElFondo && (
+      {menuAbierto && !mostrarBolaMovil && (
         <nav
           aria-label="Menú móvil"
           style={{ backgroundColor: 'var(--color-fondo)' }}

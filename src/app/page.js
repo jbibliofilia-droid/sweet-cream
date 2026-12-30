@@ -252,7 +252,35 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="mt-32 md:mt-40 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+             <div className="relative mt-32 md:mt-56 px-2 sm:px-6 pb-6 w-full">
+        {/* Personaje "Dulce" asomando detrás del mostrador de barquillo (solo visible en PC / pantallas medianas y grandes) */}
+        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-24 lg:-mb-28">
+          <div className="relative w-72 lg:w-80">
+            <img
+              src="/images/dulce.png"
+              alt="Dulce sosteniendo un helado Sweet Cream"
+              className="w-full h-auto object-contain drop-shadow-xl"
+            />
+
+            {/* Logo interactivo montado sobre la faja blanca del vaso = Botón para subir */}
+            <a
+              href="#contenedor-raiz"
+              aria-label="Volver arriba"
+              title="Volver arriba"
+              className="pointer-events-auto group absolute left-1/2 -translate-x-1/2 bottom-[14%] w-16 h-16 lg:w-18 lg:h-18 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+            >
+              <img
+                src="/images/logo.png"
+                alt="Sweet Cream - Volver arriba"
+                className="w-full h-full rounded-full object-cover shadow-md border-2 border-[#FF4D79]"
+              />
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-8 bg-[#2D232E] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">
+                ↑ Subir
+              </span>
+            </a>
+          </div>
+        </div>
+
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -265,9 +293,9 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-18 pb-10 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl mx-auto text-[#2D232E] pt-18 md:pt-24 pb-10 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
         >
-          {/* Cuello liso con doble borde tubular limpio del barquillo (sin chorreos) */}
+          {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex flex-col"
