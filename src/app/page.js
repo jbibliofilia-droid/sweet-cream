@@ -308,14 +308,16 @@ export default async function HomePage() {
             />
           </div>
 
-            {/* Panel negro mate con el contenido agrupado en el centro */}
+        {/* Panel negro mate con recorte diagonal superior izquierdo y cobertura derecha */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
+              clipPath: 'polygon(0% 10%, 100% 0%, 96% 100%, 0% 100%)',
             }}
-            className="absolute right-[3.8%] top-[19.6%] w-[20.6%] h-[33.8%] z-20 rounded-xl px-2.5 py-2 lg:px-3.5 lg:py-2.5 flex flex-col justify-center gap-2 lg:gap-3 text-center text-white select-auto"
+            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-3 pr-5 pt-5 pb-2 lg:pl-4 lg:pr-7 lg:pt-6 lg:pb-2.5 flex flex-col justify-center gap-2 lg:gap-3 text-center text-white select-auto"
           >
+
 
 
             <div className="space-y-0.5 pt-0.5">
