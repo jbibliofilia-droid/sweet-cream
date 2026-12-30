@@ -35,14 +35,17 @@ export default function EncabezadoHelado() {
     return () => window.removeEventListener('scroll', manejarScroll);
   }, []);
 
-  useEffect(() => {
+    useEffect(() => {
     if (menuAbierto) {
       document.body.classList.add('menu-movil-abierto');
+      if (enElFondo) {
+        window.scrollBy({ top: -180, behavior: 'smooth' });
+      }
     } else {
       document.body.classList.remove('menu-movil-abierto');
     }
     return () => document.body.classList.remove('menu-movil-abierto');
-  }, [menuAbierto]);
+  }, [menuAbierto, enElFondo]);
 
   useEffect(() => {
     window.addEventListener('cerrar-menu-movil', cerrarMenu);
