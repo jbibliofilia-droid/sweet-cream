@@ -1,5 +1,5 @@
 /**
- * @fileoverview Encabezado con menú hamburguesa inteligente: en móvil se transforma en bola de helado al final; en PC se oculta suavemente para dejar ver a Dulce en el mostrador.
+ * @fileoverview Encabezado con menú hamburguesa inteligente: en móvil cierra el menú al bajar y se transforma en bola de helado al final; en PC se oculta suavemente para dejar ver a Dulce.
  * @module components/decoracion/EncabezadoHelado
  */
 
@@ -23,10 +23,8 @@ export default function EncabezadoHelado() {
   const [enElFondo, setEnElFondo] = useState(false);
   const [esMovil, setEsMovil] = useState(false);
   const [pasoElBanner, setPasoElBanner] = useState(false);
-  const [trucoActivo, setTrucoActivo] = useState(false);
 
   const menuAbiertoRef = useRef(false);
-  const enElFondoRef = useRef(false);
 
   useEffect(() => {
     menuAbiertoRef.current = menuAbierto;
@@ -48,30 +46,26 @@ export default function EncabezadoHelado() {
       const y = window.scrollY;
       setPasoElBanner(y > 60);
 
-      const posicion = y + window.innerHeight;
-      const limite = document.body.offsetHeight - 40;
-      const llegoAlFondo = posicion >= limite;
-
-      if (llegoAlFondo && !enElFondoRef.current && menuAbiertoRef.current && window.innerWidth < 768) {
-        setTrucoActivo(true);
-        setTimeout(() => {
-          setMenuAbierto(false);
-        }, 550);
-        setTimeout(() => {
-          setTrucoActivo(false);
-        }, 1600);
-      } else if (llegoAlFondo && menuAbiertoRef.current && !trucoActivo) {
+      // Si el usuario empieza a bajar y tenía el menú abierto, lo cerramos limpiamente
+      if (y > 80 && menuAbiertoRef.current) {
         setMenuAbierto(false);
       }
 
-      enElFondoRef.current = llegoAlFondo;
+      const posicion = y + window.innerHeight;
+      const limite = document.body.offsetHeight - 35;
+      const llegoAlFondo = posicion >= limite;
+
+      if (llegoAlFondo && menuAbiertoRef.current) {
+        setMenuAbierto(false);
+      }
+
       setEnElFondo(llegoAlFondo);
     };
 
     window.addEventListener('scroll', manejarScroll, { passive: true });
     manejarScroll();
     return () => window.removeEventListener('scroll', manejarScroll);
-  }, [trucoActivo]);
+  }, []);
 
   useEffect(() => {
     if (menuAbierto) {
@@ -92,7 +86,6 @@ export default function EncabezadoHelado() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Solo en móvil se convierte en bola de helado; en PC se oculta suavemente al llegar al final
   const mostrarBolaMovil = enElFondo && esMovil;
   const ocultarEnPc = enElFondo && !esMovil;
 
@@ -111,17 +104,10 @@ export default function EncabezadoHelado() {
         }}
         className={`relative mx-auto shadow-lg transition-all duration-500 ease-out ${
           mostrarBolaMovil
-            ? 'max-w-[19rem] sm:max-w-[23rem] rounded-t-[999px] rounded-b-3xl pt-3 pb-1 border-b-4 border-black/15'
+            ? 'max-w-[19.5rem] sm:max-w-[23rem] rounded-t-[999px] rounded-b-3xl pt-4 pb-2 border-b-4 border-black/15'
             : 'max-w-7xl rounded-t-[2.5rem] rounded-b-none'
-        } ${trucoActivo && esMovil ? 'animacion-truco-bola' : ''}`}
+        }`}
       >
-        <div
-          aria-hidden="true"
-          className={`capa-arcoiris-truco pointer-events-none ${
-            trucoActivo && esMovil ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-
         <div
           aria-hidden="true"
           className={`absolute inset-0 overflow-hidden pointer-events-none transition-opacity duration-500 ${
@@ -142,7 +128,7 @@ export default function EncabezadoHelado() {
               className="absolute w-3.5 h-1.5 rounded-full shadow-xs"
             />
           ))}
-        </div> 
+        </div>
 
                 <div
           className={`relative z-10 w-full grid grid-cols-3 items-center transition-all duration-500 ${
@@ -220,7 +206,7 @@ export default function EncabezadoHelado() {
                 />
               </svg>
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-white/95 -mt-1 drop-shadow-xs whitespace-nowrap">
-                {trucoActivo ? '✨ ¡Sabor Secreto! ↑' : '↑ Subir'}
+                ↑ Subir
               </span>
             </button>
           </div>
@@ -299,7 +285,7 @@ export default function EncabezadoHelado() {
             pasoElBanner
               ? 'absolute left-2 right-2 sm:left-4 sm:right-4 top-full z-20'
               : 'relative'
-          } ${trucoActivo ? 'animacion-succion-espiral' : ''}`}
+          }`}
         >
           <a
             href="#carta"

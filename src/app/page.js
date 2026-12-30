@@ -252,18 +252,16 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce posada justo encima del borde superior del mesón */}
+        <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full">
+        {/* Dulce posada justo encima del borde superior del mesón (solo PC - sin cambios) */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
-            <div className="relative w-76 lg:w-84">
-            {/* Imagen base única de Dulce */}
+          <div className="relative w-76 lg:w-84">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
               className="w-full h-auto object-contain drop-shadow-md relative z-0"
             />
 
-            {/* Logo interactivo: sin el atributo title para evitar el rectángulo blanco del navegador */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
@@ -282,13 +280,11 @@ export default async function HomePage() {
               </span>
             </a>
 
-            {/* Sombra horizontal suave de apoyo sobre el borde tubular */}
             <div
               aria-hidden="true"
               className="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none z-20"
             />
           </div>
-
         </div>
 
         <footer
@@ -303,7 +299,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-16 pb-10 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-24 md:pt-16 pb-14 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -333,7 +329,7 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Papel blanco con márgenes superior e inferior simétricos y letras desaplastadas */}
+          {/* Papel blanco */}
           <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-7 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3.5">
             <div className="space-y-1">
               <p
@@ -394,7 +390,6 @@ export default async function HomePage() {
           </div>
         </footer>
       </div>
-
 
       <DecoracionLateral temaInicial={temaInicial} />
       <AccesoSecretoAdmin />
