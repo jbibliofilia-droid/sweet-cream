@@ -29,3 +29,14 @@ input::-ms-reveal,
 input::-ms-clear {
   display: none;
 }
+
+/* Agrega espacio abajo cuando el menú móvil está abierto para que el barquillo no quede tapado */
+body.menu-movil-abierto #contenedor-raiz {
+  padding-bottom: 145px;
+}
+
+@media (min-width: 768px) {
+  body.menu-movil-abierto #contenedor-raiz {
+    padding-bottom: 0;
+  }
+}
