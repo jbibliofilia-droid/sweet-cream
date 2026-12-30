@@ -252,7 +252,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-              <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-132px)] md:min-h-0 flex flex-col justify-end">
+          <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-124px)] md:min-h-0 flex flex-col justify-end">
         {/* Dulce posada justo encima del borde superior del mesón (solo PC - sin cambios) */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
           <div className="relative w-76 lg:w-84">
