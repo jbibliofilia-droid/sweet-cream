@@ -24,21 +24,15 @@ export default function EncabezadoHelado() {
 
   const cerrarMenu = () => setMenuAbierto(false);
 
-  useEffect(() => {
-    const verificarScroll = () => {
-      const scrollActual = window.scrollY + window.innerHeight;
-      const alturaTotal = document.documentElement.scrollHeight;
-      setEnElFondo(alturaTotal - scrollActual <= 60);
+   useEffect(() => {
+      const manejarScroll = () => {
+      const posicion = window.scrollY + window.innerHeight;
+      const limite = document.body.offsetHeight - 40;
+      setEnElFondo(posicion >= limite);
     };
 
-    verificarScroll();
-    window.addEventListener('scroll', verificarScroll, { passive: true });
-    window.addEventListener('resize', verificarScroll);
-
-    return () => {
-      window.removeEventListener('scroll', verificarScroll);
-      window.removeEventListener('resize', verificarScroll);
-    };
+    window.addEventListener('scroll', manejarScroll, { passive: true });
+    return () => window.removeEventListener('scroll', manejarScroll);
   }, []);
 
   useEffect(() => {
@@ -50,7 +44,7 @@ export default function EncabezadoHelado() {
     return () => document.body.classList.remove('menu-movil-abierto');
   }, [menuAbierto]);
 
-    useEffect(() => {
+  useEffect(() => {
     window.addEventListener('cerrar-menu-movil', cerrarMenu);
     return () => window.removeEventListener('cerrar-menu-movil', cerrarMenu);
   }, []);
@@ -61,7 +55,7 @@ export default function EncabezadoHelado() {
   };
 
     return (
-    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full">
+    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full transform-gpu">
       <header
         style={{
           backgroundImage:
