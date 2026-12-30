@@ -50,9 +50,12 @@ export default function EncabezadoHelado() {
         setMenuAbierto(false);
       }
 
-      const posicion = y + window.innerHeight;
-      const limite = document.body.offsetHeight - 35;
-      const llegoAlFondo = posicion >= limite;
+      const posicion = Math.ceil(y + window.innerHeight);
+      const alturaTotal = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      );
+      const llegoAlFondo = posicion >= alturaTotal - 16;
 
       if (llegoAlFondo && menuAbiertoRef.current) {
         setMenuAbierto(false);
@@ -152,7 +155,7 @@ export default function EncabezadoHelado() {
 
           <div className="flex items-center justify-center relative min-h-[3rem] md:min-h-[3.75rem]">
             <span
-              className={`block font-extrabold text-xl sm:text-4xl md:text-5xl tracking-tight text-white drop-shadow-xs leading-none whitespace-nowrap transition-all duration-300 ${
+              className={`block font-extrabold text-xl sm:text-3xl md:text-3xl lg:text-5xl tracking-tight text-white drop-shadow-xs leading-none whitespace-nowrap transition-all duration-300 ${
                 mostrarBolaMovil
                   ? 'opacity-0 scale-75 pointer-events-none absolute'
                   : 'opacity-100 scale-100'
@@ -217,7 +220,7 @@ export default function EncabezadoHelado() {
                 : 'opacity-100 scale-100'
             }`}
           >
-            <nav className="hidden md:flex items-center gap-5 text-sm font-extrabold text-white">
+            <nav className="hidden md:flex items-center md:gap-3 lg:gap-5 md:text-xs lg:text-sm font-extrabold text-white whitespace-nowrap">
               <a href="#carta" className="hover:text-[#FFB800] transition drop-shadow-xs">
                 Sabores y Carta
               </a>

@@ -252,10 +252,10 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-152px)] md:min-h-0 flex flex-col justify-end">
-        {/* Dulce posada justo encima del borde superior del mesón (solo PC - sin cambios) */}
+              <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-146px)] md:min-h-0 flex flex-col justify-end">
+        {/* Dulce posada justo encima del borde superior del mesón (adaptable a cualquier altura de PC/laptop) */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
-          <div className="relative w-76 lg:w-84">
+          <div className="relative w-[min(21rem,38vh)] lg:w-[min(22rem,42vh)]">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
@@ -265,7 +265,7 @@ export default async function HomePage() {
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
-              className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[15%] h-[15%] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
@@ -282,7 +282,7 @@ export default async function HomePage() {
 
             <div
               aria-hidden="true"
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none z-20"
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[72%] h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none z-20"
             />
           </div>
         </div>
@@ -329,7 +329,7 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Papel blanco (100% intacto) */}
+          {/* Papel blanco */}
           <div className="relative z-10 w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-7 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3.5">
             <div className="space-y-1">
               <p
