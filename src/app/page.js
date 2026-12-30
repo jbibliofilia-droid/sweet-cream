@@ -310,14 +310,14 @@ export default async function HomePage() {
             />
           </div>
 
-                  {/* Panel negro mate con distribución vertical pareja (justify-evenly) sin tocar el cuadro */}
+                  {/* Panel negro mate aprovechando el espacio inferior sin mover el título ni el cuadro */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
               clipPath: 'polygon(0% 10%, 100% 0%, 96% 100%, 0% 100%)',
             }}
-            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-3.5 pr-2.5 pt-4 pb-3 lg:pl-4 lg:pr-3 lg:pt-5 lg:pb-3.5 flex flex-col justify-evenly text-center text-white select-auto"
+            className="absolute right-[2.6%] top-[18.4%] w-[22.4%] h-[35%] z-20 rounded-xl pl-3.5 pr-2.5 pt-4 pb-1.5 lg:pl-4 lg:pr-3 lg:pt-5 lg:pb-2 flex flex-col justify-between text-center text-white select-auto"
           >
             <div className="space-y-0.5 lg:space-y-1">
               <p className="font-extrabold text-[10.5px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
@@ -334,8 +334,8 @@ export default async function HomePage() {
               </p>
             </div>
 
-            {/* Botones apilados: Instagram arriba y WhatsApp abajo */}
-            <div className="flex flex-col gap-1.5 lg:gap-2 max-w-[85%] mx-auto w-full">
+            {/* Botones apilados con un poco más de presencia vertical */}
+            <div className="flex flex-col gap-2 lg:gap-2.5 max-w-[85%] mx-auto w-full">
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -344,7 +344,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="w-full inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8.5px] lg:text-[10.5px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
+                className="w-full inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8.5px] lg:text-[10.5px] py-1.5 lg:py-2 px-2 rounded-lg shadow-md hover:scale-105 transition"
               >
                 📸 Instagram
               </a>
@@ -359,13 +359,13 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8.5px] lg:text-[10.5px] py-1 lg:py-1.5 px-2 rounded-lg shadow-md hover:scale-105 transition"
+                className="w-full inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8.5px] lg:text-[10.5px] py-1.5 lg:py-2 px-2 rounded-lg shadow-md hover:scale-105 transition"
               >
                 💬 WhatsApp
               </a>
             </div>
 
-            <div className="pt-1.5 border-t border-white/15 flex flex-col items-center gap-1 w-full">
+            <div className="pt-2 lg:pt-2.5 border-t border-white/15 flex flex-col items-center gap-1 w-full">
               <p className="text-[8px] lg:text-[9.5px] text-white/75 leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
@@ -374,7 +374,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
                 }}
-                className="inline-flex items-center justify-center gap-1 border border-white/80 px-2.5 py-0.5 lg:px-3 lg:py-0.5 rounded-full text-[7px] lg:text-[8.5px] xl:text-[9.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 border border-white/80 px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full text-[7px] lg:text-[8.5px] xl:text-[9.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
               >
                 Desarrollado por{' '}
                 <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
