@@ -252,8 +252,28 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] md:min-h-0 flex flex-col justify-end">
-        {/* Dulce posada justo encima del borde superior del mesón (adaptable a cualquier altura de PC/laptop) */}
+              <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] md:min-h-0 flex flex-col justify-end overflow-hidden">
+        {/* Fondo ilustrado retrofuturista de la heladería Sweet Cream (solo PC / pantallas medianas y grandes) */}
+        <div
+          aria-hidden="true"
+          style={{
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, black 18%, black 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, black 18%, black 100%)',
+          }}
+          className="hidden md:block pointer-events-none select-none absolute inset-x-0 bottom-0 top-0 z-0 overflow-hidden"
+        >
+          <img
+            src="/images/fondo-tienda.png"
+            alt=""
+            className="w-full h-full object-cover object-bottom opacity-95"
+          />
+          {/* Sutil velo crema para que Dulce y el mostrador destaquen en primer plano */}
+          <div className="absolute inset-0 bg-[#FFF9F2]/15" />
+        </div>
+
+        {/* Dulce posada justo encima del borde superior del mesón (encuadrada dentro del arco central) */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
           <div className="relative w-[min(21rem,38vh)] lg:w-[min(22rem,42vh)]">
             <img
@@ -351,7 +371,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
               <a
-                href="https://instagram.com/sweetcreamcl/?hl=es-la"
+                href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
