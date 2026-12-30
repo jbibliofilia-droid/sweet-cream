@@ -252,8 +252,8 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="relative mt-32 md:mt-52 px-2 sm:px-6 pb-6 md:pb-0 w-full">
-        {/* Dulce en su posición exacta sin moverse, apoyando la base de sus brazos justo sobre el primer tubular */}
+              <div className="relative mt-32 md:mt-52 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Dulce en su posición exacta sin moverse, apoyando la base de sus brazos sobre la galleta */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-16 lg:-mb-18">
           <div className="relative w-72 lg:w-80">
             <img
@@ -293,7 +293,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-18 pb-10 md:pb-3 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-26 pb-10 md:pb-3 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -323,7 +323,7 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Etiqueta blanca más baja de altura para que todo el barquillo sea más pequeño verticalmente */}
+          {/* Etiqueta blanca compacta debajo de la franja de galleta */}
           <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-6 md:py-2.5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-1.5">
             <div>
               <p
