@@ -252,28 +252,23 @@ export default async function HomePage() {
         </section>
       </main>
 
-              <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+          <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
         {/* Dulce posada justo encima del borde superior del mesón */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
           <div className="relative w-76 lg:w-84">
+            {/* Capa base de Dulce */}
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
-              className="w-full h-auto object-contain drop-shadow-md"
+              className="w-full h-auto object-contain drop-shadow-md relative z-0"
             />
 
-            {/* Sombra horizontal suave de apoyo sobre el borde tubular */}
-            <div
-              aria-hidden="true"
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none"
-            />
-
-            {/* Logo interactivo centrado dentro del aro rosa del vaso = Botón para subir */}
+            {/* Logo interactivo: detrás de los dedos en reposo (z-10), al frente al pasar el cursor (hover:z-30) */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
               title="Volver arriba"
-              className="pointer-events-auto group absolute left-[52%] -translate-x-1/2 bottom-[9.6%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[9.6%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
@@ -287,6 +282,21 @@ export default async function HomePage() {
                 ↑ Subir
               </span>
             </a>
+
+            {/* Capa superior recortada solo en los dedos inferiores para que queden por delante del logo en reposo */}
+            <img
+              src="/images/dulce.png"
+              alt=""
+              aria-hidden="true"
+              style={{ clipPath: 'inset(86% 36% 0% 36%)' }}
+              className="w-full h-auto object-contain absolute inset-0 z-20 pointer-events-none select-none"
+            />
+
+            {/* Sombra horizontal suave de apoyo sobre el borde tubular */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none z-20"
+            />
           </div>
         </div>
 
@@ -393,6 +403,7 @@ export default async function HomePage() {
           </div>
         </footer>
       </div>
+
 
       <DecoracionLateral temaInicial={temaInicial} />
       <AccesoSecretoAdmin />
