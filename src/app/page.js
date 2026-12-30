@@ -308,14 +308,15 @@ export default async function HomePage() {
             />
           </div>
 
-        {/* Panel negro mate movido abajo y a la izquierda para encajar limpio dentro del marco */}
+            {/* Panel negro mate con el contenido agrupado en el centro */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#232528',
             }}
-            className="absolute right-[3.8%] top-[19.6%] w-[20.6%] h-[33.8%] z-20 rounded-xl px-2.5 py-2.5 lg:px-3.5 lg:py-3 flex flex-col justify-between text-center text-white select-auto"
+            className="absolute right-[3.8%] top-[19.6%] w-[20.6%] h-[33.8%] z-20 rounded-xl px-2.5 py-2 lg:px-3.5 lg:py-2.5 flex flex-col justify-center gap-2 lg:gap-3 text-center text-white select-auto"
           >
+
 
             <div className="space-y-0.5 pt-0.5">
               <p className="font-extrabold text-[11px] lg:text-sm xl:text-base text-[#FF758F] tracking-tight leading-tight">
