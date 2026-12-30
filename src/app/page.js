@@ -252,36 +252,35 @@ export default async function HomePage() {
         </section>
       </main>
 
-              <div className="relative mt-44 md:mt-36 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] md:min-h-0 flex flex-col justify-end overflow-hidden">
-        {/* Fondo ilustrado retrofuturista de la heladería Sweet Cream (solo PC / pantallas medianas y grandes) */}
+              {/* =====================================================================
+          1. ESCENA DE CIERRE PARA PC / PANTALLAS GRANDES (TIENDA RETROFUTURISTA)
+         ===================================================================== */}
+      <div className="hidden md:block relative mt-28 w-full overflow-hidden">
         <div
-          aria-hidden="true"
           style={{
             maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 18%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 6%, black 100%)',
             WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 18%, black 100%)',
+              'linear-gradient(to bottom, transparent 0%, black 6%, black 100%)',
           }}
-          className="hidden md:block pointer-events-none select-none absolute inset-x-0 bottom-0 top-0 z-0 overflow-hidden"
+          className="relative w-full max-w-[1440px] mx-auto aspect-video select-none"
         >
+          {/* Fondo ilustrado de la tienda Sweet Cream */}
           <img
             src="/images/fondo-tienda.png"
-            alt=""
-            className="w-full h-full object-cover object-bottom opacity-95"
+            alt="Interior retrofuturista de Sweet Cream Concepción"
+            className="w-full h-full object-cover"
           />
-          {/* Sutil velo crema para que Dulce y el mostrador destaquen en primer plano */}
-          <div className="absolute inset-0 bg-[#FFF9F2]/15" />
-        </div>
 
-        {/* Dulce posada justo encima del borde superior del mesón (encuadrada dentro del arco central) */}
-        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
-          <div className="relative w-[min(21rem,38vh)] lg:w-[min(22rem,42vh)]">
+          {/* Dulce posada en el centro del arco sobre el mostrador */}
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[9.8%] w-[26%] z-20">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
               className="w-full h-auto object-contain drop-shadow-md relative z-0"
             />
 
+            {/* Logo interactivo en el vaso = Botón para subir */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
@@ -305,8 +304,96 @@ export default async function HomePage() {
               className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[72%] h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none z-20"
             />
           </div>
-        </div>
 
+          {/* Información oficial y botones funcionales montados dentro de la pizarra negra derecha */}
+          <div
+            style={{ transform: 'rotate(-2.2deg)' }}
+            className="absolute right-[9.2%] top-[16.8%] w-[19.2%] h-[33.5%] z-20 flex flex-col justify-between text-left px-2 py-1 text-white select-auto"
+          >
+            <div className="space-y-0.5 lg:space-y-1">
+              <p className="font-extrabold text-[11px] lg:text-sm xl:text-base text-[#FF758F] tracking-tight leading-tight drop-shadow-xs">
+                Sweet Cream Concepción
+              </p>
+              <p className="font-bold text-[9px] lg:text-[11px] xl:text-xs text-white/95 leading-snug">
+                📍 Orompello 563, Concepción
+              </p>
+              <p className="text-[8px] lg:text-[10px] xl:text-[11px] text-[#80FFDB] font-semibold leading-snug">
+                🕒 Lun–Sáb 12:00–20:30 • Dom 13:00–20:00
+              </p>
+              <p className="text-[8px] lg:text-[9.5px] xl:text-[10.5px] text-white/80 leading-tight">
+                Heladería artesanal • Débito, Crédito, Efectivo y JUNAEB
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 my-1">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
+                }}
+                className="inline-flex items-center justify-center gap-1 text-white font-extrabold text-[8px] lg:text-[10px] xl:text-[11px] py-1 lg:py-1.5 px-1.5 rounded-lg shadow-md hover:scale-105 transition"
+              >
+                📸 Instagram
+              </a>
+
+              <a
+                href={
+                  'https://' +
+                  'wa.me/' +
+                  '56941338408' +
+                  '?text=' +
+                  encodeURIComponent('Hola Sweet Cream! Quisiera hacer una consulta.')
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[8px] lg:text-[10px] xl:text-[11px] py-1 lg:py-1.5 px-1.5 rounded-lg shadow-md hover:scale-105 transition"
+              >
+                💬 WhatsApp
+              </a>
+            </div>
+
+            <div className="pt-1 border-t border-white/15 flex flex-col items-start gap-0.5">
+              <p className="text-[7.5px] lg:text-[9px] text-white/65 leading-none">
+                © {new Date().getFullYear()} Sweet Cream Concepción.
+              </p>
+              <span className="inline-flex items-center gap-1 bg-white/10 border border-white/25 px-2 py-0.5 rounded-full text-[7.5px] lg:text-[9px] font-extrabold tracking-widest uppercase text-white">
+                Por <strong className="text-[#FFB800]">TECHNIUM</strong>
+              </span>
+            </div>
+          </div>
+
+          {/* Mesón inferior ancho de extremo a extremo con textura de barquillo teñido con la temática actual */}
+          <div
+            style={{
+              backgroundColor: 'var(--color-primario)',
+              backgroundImage: `
+                linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.22) 100%),
+                linear-gradient(45deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.16) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.16) 75%)
+              `,
+              backgroundSize: '100% 100%, 26px 26px, 26px 26px, 26px 26px, 26px 26px',
+            }}
+            className="absolute inset-x-0 bottom-0 h-[10%] z-10 shadow-inner"
+          >
+            {/* Doble borde tubular metálico/temático del mostrador */}
+            <div className="w-full h-2.5 bg-gradient-to-b from-white/90 via-gray-200 to-gray-400 border-y border-[#2D232E]/60 shadow-xs" />
+            <div
+              style={{ backgroundColor: 'var(--color-secundario)' }}
+              className="w-full h-2 border-b border-[#2D232E]/50 opacity-90"
+            />
+          </div>
+        </div>
+      </div>
+
+            {/* =====================================================================
+          2. FOOTER CONO DE HELADO EXCLUSIVO PARA CELULARES (100% INTACTO)
+         ===================================================================== */}
+      <div className="md:hidden relative mt-44 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] flex flex-col justify-end">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -319,9 +406,9 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 w-full max-w-6xl md:max-w-4xl mx-auto flex-1 md:flex-none flex flex-col justify-center text-[#2D232E] pt-15 md:pt-16 pb-7 md:pb-6 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col justify-center text-[#2D232E] pt-15 pb-7 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
-          {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
+          {/* Cuello liso con doble borde tubular limpio del barquillo */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex flex-col"
@@ -350,11 +437,11 @@ export default async function HomePage() {
           </div>
 
           {/* Papel blanco */}
-          <div className="relative z-10 w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:px-7 md:py-5 shadow-md border border-[#C88A3B]/40 space-y-4 md:space-y-3.5">
+          <div className="relative z-10 w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 shadow-md border border-[#C88A3B]/40 space-y-4">
             <div className="space-y-1">
               <p
                 style={{ color: 'var(--color-primario)' }}
-                className="font-extrabold text-xl md:text-2xl"
+                className="font-extrabold text-xl"
               >
                 Sweet Cream Concepción
               </p>
@@ -378,7 +465,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs md:text-sm px-5 py-3 md:py-2.5 rounded-2xl shadow-md hover:opacity-90 transition"
+                className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-xs px-5 py-3 rounded-2xl shadow-md hover:opacity-90 transition"
               >
                 📸 Instagram (@sweetcreamcl)
               </a>
@@ -393,13 +480,13 @@ export default async function HomePage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm px-5 py-3 md:py-2.5 rounded-2xl shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs px-5 py-3 rounded-2xl shadow-md transition"
               >
                 💬 WhatsApp Directo
               </a>
             </div>
 
-            <div className="pt-4 md:pt-3 border-t border-gray-200 flex flex-col items-center gap-1.5">
+            <div className="pt-4 border-t border-gray-200 flex flex-col items-center gap-1.5">
               <p className="text-[11px] text-gray-500">
                 © {new Date().getFullYear()} Sweet Cream . Hecho con cariño en Concepción.
               </p>
@@ -416,6 +503,7 @@ export default async function HomePage() {
     </div>
   );
 }
+
 
 
 
