@@ -252,8 +252,8 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
-                <footer
+      <div className="mt-10 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+        <footer
           style={{
             backgroundColor: '#E8B878',
             backgroundImage: `
@@ -265,9 +265,9 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative max-w-6xl mx-auto text-[#2D232E] pt-28 pb-14 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
+          className="relative max-w-6xl mx-auto text-[#2D232E] pt-18 pb-10 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
         >
-          {/* Cuello liso con doble borde tubular del barquillo (igual que el cono de referencia) */}
+          {/* Cuello liso con doble borde tubular del barquillo (ahora bien visible en gran parte del borde) */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex flex-col"
@@ -278,7 +278,7 @@ export default async function HomePage() {
                 backgroundImage:
                   'linear-gradient(180deg, #F6D39B 0%, #DF9F50 65%, #BA782B 100%)',
               }}
-              className="w-full h-4 sm:h-5 rounded-full border-2 border-[#5C3A21] shadow-xs"
+              className="w-full h-3.5 sm:h-4 rounded-full border-2 border-[#5C3A21] shadow-xs"
             />
             {/* Banda lisa intermedia del cuello del cono */}
             <div
@@ -286,7 +286,7 @@ export default async function HomePage() {
                 backgroundImage:
                   'linear-gradient(180deg, #EAB977 0%, #D99B4E 100%)',
               }}
-              className="w-full h-5 sm:h-6 border-x-2 border-[#5C3A21]"
+              className="w-full h-4 sm:h-5 border-x-2 border-[#5C3A21]"
             />
             {/* Segundo aro tubular inferior */}
             <div
@@ -294,43 +294,71 @@ export default async function HomePage() {
                 backgroundImage:
                   'linear-gradient(180deg, #F3CA8E 0%, #D69546 65%, #B06F24 100%)',
               }}
-              className="w-full h-3.5 sm:h-4 rounded-full border-2 border-[#5C3A21] shadow-md"
+              className="w-full h-3 sm:h-3.5 rounded-full border-2 border-[#5C3A21] shadow-md"
             />
           </div>
 
-          {/* Chorreo redondeado y elegante por encima del borde tubular, sin tocar la tarjeta blanca ni tapar letras */}
+          {/* Solo algunos chorreos sueltos cayendo desde arriba, dejando el borde tubular visible entre medio */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-20 overflow-hidden"
           >
             <svg
-              viewBox="0 0 1200 150"
+              viewBox="0 0 1200 130"
               preserveAspectRatio="none"
-              className="w-full h-24 sm:h-28 drop-shadow-sm"
+              className="w-full h-20 sm:h-24 drop-shadow-sm"
             >
-              {/* Ondas cremosas cortas y redondeadas que caen sobre los bordes tubulares */}
+              {/* Chorreo 1 (izquierda) */}
               <path
-                d="M0,0 L1200,0 L1200,36 C1176,36 1172,88 1152,88 C1132,88 1128,32 1096,32 C1064,32 1060,64 1038,64 C1016,64 1010,24 970,24 C930,24 924,48 902,48 C880,48 874,20 820,20 C766,20 760,38 736,38 C712,38 706,18 650,18 C615,18 608,28 585,28 C562,28 555,18 510,18 C460,18 452,42 428,42 C404,42 396,20 345,20 C298,20 292,52 270,52 C248,52 242,24 198,24 C158,24 152,72 130,72 C108,72 102,30 72,30 C44,30 40,82 22,82 C8,82 4,40 0,40 Z"
+                d="M70,0 L165,0 C150,24 146,82 124,82 C102,82 96,26 70,0 Z"
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="4.5"
                 strokeLinejoin="round"
               />
-              {/* Gotitas redondas sueltas cayendo justo bajo las puntas más largas, lejos del texto */}
+              {/* Gotita suelta bajo chorreo 1 */}
               <ellipse
-                cx="22"
+                cx="124"
                 cy="106"
-                rx="8"
-                ry="11"
+                rx="7"
+                ry="10"
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="4"
               />
+
+              {/* Chorreo 2 (centro-izquierda, más corto) */}
+              <path
+                d="M340,0 L420,0 C406,18 402,56 384,56 C366,56 360,20 340,0 Z"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4.5"
+                strokeLinejoin="round"
+              />
+
+              {/* Chorreo 3 (centro-derecha, más corto) */}
+              <path
+                d="M780,0 L860,0 C840,20 834,56 816,56 C798,56 794,18 780,0 Z"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4.5"
+                strokeLinejoin="round"
+              />
+
+              {/* Chorreo 4 (derecha) */}
+              <path
+                d="M1035,0 L1130,0 C1104,26 1098,82 1076,82 C1054,82 1050,24 1035,0 Z"
+                fill="var(--color-primario)"
+                stroke="#5C3A21"
+                strokeWidth="4.5"
+                strokeLinejoin="round"
+              />
+              {/* Gotita suelta bajo chorreo 4 */}
               <ellipse
-                cx="1152"
-                cy="112"
-                rx="8"
-                ry="11"
+                cx="1076"
+                cy="106"
+                rx="7"
+                ry="10"
                 fill="var(--color-primario)"
                 stroke="#5C3A21"
                 strokeWidth="4"
