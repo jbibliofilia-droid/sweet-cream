@@ -263,11 +263,10 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0"
             />
 
-            {/* Logo interactivo: la etiqueta ↑ Subir queda libre fuera del recorte */}
+            {/* Logo interactivo: sin el atributo title para evitar el rectángulo blanco del navegador */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
-              title="Volver arriba"
               className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
