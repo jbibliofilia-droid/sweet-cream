@@ -41,7 +41,7 @@ export default function EncabezadoHelado() {
 
   const cerrarMenu = () => setMenuAbierto(false);
 
-  useEffect(() => {
+   useEffect(() => {
     const manejarScroll = () => {
       const y = window.scrollY;
       setPasoElBanner(y > 60);
@@ -49,24 +49,32 @@ export default function EncabezadoHelado() {
       if (y > 80 && menuAbiertoRef.current) {
         setMenuAbierto(false);
       }
-
-      const posicion = Math.ceil(y + window.innerHeight);
-      const alturaTotal = Math.max(
-        document.body.scrollHeight,
-        document.documentElement.scrollHeight
-      );
-      const llegoAlFondo = posicion >= alturaTotal - 16;
-
-      if (llegoAlFondo && menuAbiertoRef.current) {
-        setMenuAbierto(false);
-      }
-
-      setEnElFondo(llegoAlFondo);
     };
 
     window.addEventListener('scroll', manejarScroll, { passive: true });
     manejarScroll();
-    return () => window.removeEventListener('scroll', manejarScroll);
+
+    // Detecta con precisión exacta cuándo el footer/barquillo entra en vista (sin fallos por zoom)
+    const footerEl = document.querySelector('footer');
+    let observer;
+    if (footerEl) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          const llegoAlFondo = entry.isIntersecting && entry.intersectionRatio >= 0.65;
+          if (llegoAlFondo && menuAbiertoRef.current) {
+            setMenuAbierto(false);
+          }
+          setEnElFondo(llegoAlFondo);
+        },
+        { threshold: [0, 0.65, 0.9] }
+      );
+      observer.observe(footerEl);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', manejarScroll);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
