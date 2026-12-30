@@ -232,7 +232,7 @@ export default async function HomePage() {
         <CarruselClientes fotosIniciales={fotosIniciales} />
         <MuroResenas />
 
-                <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
+        <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
           <h2 className="text-2xl md:text-3xl font-bold text-center text-[#2D232E] mb-8">
             Preguntas Frecuentes sobre Sweet Cream
           </h2>
@@ -256,7 +256,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-        <div className="mt-20 px-2 sm:px-6 pb-6 [.menu-movil-abierto_&]:pb-44 md:[.menu-movil-abierto_&]:pb-6 w-full overflow-hidden">
+        <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
         <footer
           style={{
             backgroundColor: '#E8B878',
@@ -376,8 +376,7 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-lg mx-auto">
               <a
                 href={
-                  'https://' +
-                  'https://instagram.com'
+                  'https://instagram.com/sweetcreamcl/'
                 }
                 target="_blank"
                 rel="noopener noreferrer"
