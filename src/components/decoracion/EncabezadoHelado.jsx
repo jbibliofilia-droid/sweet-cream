@@ -38,11 +38,16 @@ export default function EncabezadoHelado() {
   useEffect(() => {
     if (menuAbierto) {
       document.body.classList.add('menu-movil-abierto');
+      if (enElFondo) {
+        setTimeout(() => {
+          window.scrollBy({ top: 160, behavior: 'smooth' });
+        }, 40);
+      }
     } else {
       document.body.classList.remove('menu-movil-abierto');
     }
     return () => document.body.classList.remove('menu-movil-abierto');
-  }, [menuAbierto]);
+  }, [menuAbierto, enElFondo]);
 
   useEffect(() => {
     window.addEventListener('cerrar-menu-movil', cerrarMenu);
@@ -55,11 +60,7 @@ export default function EncabezadoHelado() {
   };
 
   return (
-    <div
-      className={`${
-        enElFondo && menuAbierto ? 'relative' : 'sticky top-0'
-      } z-20 px-2 sm:px-4 pt-2 w-full transform-gpu`}
-    >
+    <div className="sticky top-0 z-20 px-2 sm:px-4 pt-2 w-full transform-gpu">
       <header
         style={{
           backgroundImage:
