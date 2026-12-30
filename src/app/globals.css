@@ -30,18 +30,13 @@ input::-ms-clear {
   display: none;
 }
 
-/* Empuja el bloque completo del barquillo hacia abajo cuando el menú móvil se abre */
-body.menu-movil-abierto #contenedor-raiz > div:has(footer) {
-  transform: translateY(145px);
-  transition: transform 0.25s ease;
-}
-
-#contenedor-raiz > div:has(footer) {
-  transition: transform 0.25s ease;
+/* Agrega espacio abajo cuando el menú móvil está abierto para que el barquillo no quede tapado */
+body.menu-movil-abierto #contenedor-raiz {
+  padding-bottom: 145px;
 }
 
 @media (min-width: 768px) {
-  body.menu-movil-abierto #contenedor-raiz > div:has(footer) {
-    transform: none;
+  body.menu-movil-abierto #contenedor-raiz {
+    padding-bottom: 0;
   }
 }
