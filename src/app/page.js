@@ -263,17 +263,17 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0"
             />
 
-            {/* Logo interactivo con muesca para el dedo en reposo y círculo completo al hacer hover */}
+            {/* Logo interactivo: la etiqueta ↑ Subir queda libre fuera del recorte */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
               title="Volver arriba"
-              className="logo-vaso-dulce pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
                 alt="Sweet Cream - Volver arriba"
-                className="w-full h-full rounded-full object-cover group-hover:ring-2 group-hover:ring-[#FFB800] transition-all"
+                className="logo-vaso-dulce w-full h-full rounded-full object-cover group-hover:ring-2 group-hover:ring-[#FFB800] transition-all"
               />
               <span
                 style={{ backgroundColor: 'var(--color-primario)' }}

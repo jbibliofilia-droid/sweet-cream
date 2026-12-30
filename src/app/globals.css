@@ -93,6 +93,6 @@ input::-ms-clear {
   transition: transform 0.3s ease, clip-path 0.2s ease;
 }
 
-.logo-vaso-dulce:hover {
+.group:hover .logo-vaso-dulce {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 85%, 0% 76%, 0% 72%);
 }
