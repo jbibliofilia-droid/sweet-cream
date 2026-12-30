@@ -11,7 +11,7 @@ import BotonArmarDesdeCero from '@/components/catalogo/BotonArmarDesdeCero';
 import DecoracionLateral from '@/components/decoracion/DecoracionLateral';
 import EncabezadoHelado from '@/components/decoracion/EncabezadoHelado';
 import { supabaseAdmin } from '@/lib/supabase';
-import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin';
+import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin'; 
 import BovedaCierreAdmin from '@/components/decoracion/BovedaCierreAdmin';
 
 export const dynamic = 'force-dynamic';
@@ -161,7 +161,7 @@ export default async function HomePage() {
       colorFondo: p.color_fondo,
       productoId: p.producto_id || '',
     }));
-  } catch {} 
+  } catch {}
 
     const estilosIniciales = PALETAS_SERVIDOR[paletaActual] || PALETAS_SERVIDOR.frambuesa;
 
@@ -173,7 +173,7 @@ export default async function HomePage() {
     >
       <EncabezadoHelado />
 
-      <main className="flex-1 w-full [.menu-movil-abierto_&]:pb-40 md:[.menu-movil-abierto_&]:pb-0">
+      <main className="flex-1 w-full">
         <BannerPromos promosIniciales={promosIniciales} />
 
         <section className="pt-4 pb-12 md:py-14 px-4 text-center max-w-4xl mx-auto">
@@ -250,9 +250,9 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
-      </main> 
+      </main>
 
-            <div className="mt-20 [.menu-movil-abierto_&]:mt-36 md:[.menu-movil-abierto_&]:mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
+            <div className="mt-20 px-2 sm:px-6 pb-6 w-full overflow-hidden">
         <footer
           style={{
             backgroundColor: '#E8B878',
