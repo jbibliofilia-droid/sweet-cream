@@ -252,27 +252,27 @@ export default async function HomePage() {
         </section>
       </main>
 
-             <div className="relative mt-32 md:mt-56 px-2 sm:px-6 pb-6 w-full">
-        {/* Personaje "Dulce" asomando detrás del mostrador de barquillo (solo visible en PC / pantallas medianas y grandes) */}
-        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-24 lg:-mb-28">
-          <div className="relative w-72 lg:w-80">
+              <div className="relative mt-32 md:mt-48 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Personaje "Dulce" DETRÁS del mostrador de barquillo (z-0, mientras el footer tiene z-10) */}
+        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-0 -mb-28 lg:-mb-32">
+          <div className="relative w-68 lg:w-76">
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
-              className="w-full h-auto object-contain drop-shadow-xl"
+              className="w-full h-auto object-contain drop-shadow-md"
             />
 
-            {/* Logo interactivo montado sobre la faja blanca del vaso = Botón para subir */}
+            {/* Logo interactivo ajustado al milímetro dentro del aro rosa del vaso = Botón para subir */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
               title="Volver arriba"
-              className="pointer-events-auto group absolute left-1/2 -translate-x-1/2 bottom-[14%] w-16 h-16 lg:w-18 lg:h-18 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute left-[51.5%] -translate-x-1/2 bottom-[9.8%] w-11 h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
                 alt="Sweet Cream - Volver arriba"
-                className="w-full h-full rounded-full object-cover shadow-md border-2 border-[#FF4D79]"
+                className="w-full h-full rounded-full object-cover"
               />
               <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-8 bg-[#2D232E] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">
                 ↑ Subir
@@ -293,7 +293,7 @@ export default async function HomePage() {
             backgroundSize: '28px 28px',
             clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)',
           }}
-          className="relative z-10 max-w-6xl mx-auto text-[#2D232E] pt-18 md:pt-24 pb-10 px-4 sm:px-16 text-center rounded-t-3xl shadow-xl"
+          className="relative z-10 max-w-6xl md:max-w-4xl mx-auto text-[#2D232E] pt-18 md:pt-22 pb-10 md:pb-8 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
           {/* Cuello liso con doble borde tubular limpio del barquillo / mostrador */}
           <div
@@ -323,7 +323,7 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-8 shadow-md border border-[#C88A3B]/40 space-y-4">
+          <div className="relative z-10 max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 md:p-7 shadow-md border border-[#C88A3B]/40 space-y-4">
             <div>
               <p
                 style={{ color: 'var(--color-primario)' }}
