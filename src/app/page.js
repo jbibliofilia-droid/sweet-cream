@@ -367,8 +367,15 @@ export default async function HomePage() {
               <p className="text-[8.5px] lg:text-[10.5px] xl:text-[11px] text-white/75 leading-none">
                 © {new Date().getFullYear()} Sweet Cream
               </p>
-                <span className="inline-flex items-center justify-center gap-1 bg-white/10 border border-white/25 px-3 py-0.5 lg:px-3.5 lg:py-1 rounded-full text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] font-extrabold tracking-wider uppercase text-white whitespace-nowrap">
-                Desarrollado por <strong className="text-[#FFB800]">TECHNIUM</strong>
+              <span
+                style={{
+                  backgroundImage:
+                    'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
+                }}
+                className="inline-flex items-center justify-center gap-1 border border-white/80 px-3 py-0.5 lg:px-3.5 lg:py-1 rounded-full text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
+              >
+                Desarrollado por{' '}
+                <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
               </span>
             </div>
           </div>
