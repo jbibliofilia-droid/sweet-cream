@@ -351,7 +351,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/sweetcreamcl/?hl=es-la"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
