@@ -228,7 +228,7 @@ export default async function HomePage() {
         <CarruselClientes fotosIniciales={fotosIniciales} />
         <MuroResenas />
 
-        <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
+                <section id="faq" className="py-12 px-4 max-w-4xl mx-auto scroll-mt-36">
           <h2 className="text-2xl md:text-3xl font-bold text-center text-[#2D232E] mb-8">
             Preguntas Frecuentes sobre Sweet Cream
           </h2>
@@ -252,11 +252,9 @@ export default async function HomePage() {
         </section>
       </main>
 
-        {/* Dulce subida para que todo el borde inferior de sus brazos quede justo arriba del borde del mesón */}
-        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
-
-        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
-
+      <div className="relative mt-32 md:mt-52 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        {/* Dulce subida para que la base de sus brazos quede apoyada justo encima del borde del mesón */}
+        <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 -mb-1">
           <div className="relative w-72 lg:w-80">
             <img
               src="/images/dulce.png"
@@ -389,5 +387,6 @@ export default async function HomePage() {
     </div>
   );
 }
+
 
 
