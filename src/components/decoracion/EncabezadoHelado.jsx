@@ -41,7 +41,7 @@ export default function EncabezadoHelado() {
 
   const cerrarMenu = () => setMenuAbierto(false);
 
-     useEffect(() => {
+    useEffect(() => {
     const manejarScroll = () => {
       const y = window.scrollY;
       setPasoElBanner(y > 60);
@@ -63,7 +63,7 @@ export default function EncabezadoHelado() {
     if (objetivo) {
       observer = new IntersectionObserver(
         ([entry]) => {
-          const umbral = esPantallaMovil ? 0.65 : 0.25;
+          const umbral = esPantallaMovil ? 0.65 : 0.72;
           const llegoAlFondo =
             entry.isIntersecting && entry.intersectionRatio >= umbral;
 
@@ -72,7 +72,7 @@ export default function EncabezadoHelado() {
           }
           setEnElFondo(llegoAlFondo);
         },
-        { threshold: [0, 0.25, 0.65, 0.9] }
+        { threshold: [0, 0.25, 0.65, 0.72, 0.9] }
       );
       observer.observe(objetivo);
     }
@@ -82,6 +82,7 @@ export default function EncabezadoHelado() {
       if (observer) observer.disconnect();
     };
   }, []);
+
 
   useEffect(() => {
     if (menuAbierto) {
