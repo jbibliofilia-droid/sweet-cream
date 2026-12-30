@@ -30,4 +30,21 @@ input::-ms-clear {
   display: none;
 }
 
+/* Cuando el menú móvil se abre, empujamos el contenido principal hacia abajo para que el menú no lo tape */
+body.menu-movil-abierto main {
+  margin-top: 145px;
+  transition: margin-top 0.25s ease;
+}
+
+/* Mantiene una transición suave al cerrar el menú */
+main {
+  transition: margin-top 0.25s ease;
+}
+
+/* Aseguramos que en pantallas de escritorio (md: 768px o más) nunca se aplique este margen */
+@media (min-width: 768px) {
+  body.menu-movil-abierto main {
+    margin-top: 0;
+  }
+}
 
