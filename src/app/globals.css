@@ -86,3 +86,13 @@ input::-ms-clear {
   mix-blend-mode: screen;
   transition: opacity 0.6s ease;
 }
+
+/* Recorte en la esquina inferior izquierda del logo para que el dedo y la uña queden encima en reposo */
+.logo-vaso-dulce {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 48% 100%, 34% 85%, 12% 76%, 0% 72%);
+  transition: transform 0.3s ease, clip-path 0.2s ease;
+}
+
+.logo-vaso-dulce:hover {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 85%, 0% 76%, 0% 72%);
+}

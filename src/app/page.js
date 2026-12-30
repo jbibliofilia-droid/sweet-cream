@@ -252,28 +252,28 @@ export default async function HomePage() {
         </section>
       </main>
 
-          <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
+        <div className="relative mt-32 md:mt-36 px-2 sm:px-6 pb-6 md:pb-0 w-full">
         {/* Dulce posada justo encima del borde superior del mesón */}
         <div className="hidden md:flex justify-center pointer-events-none select-none relative z-20 mb-0">
-          <div className="relative w-76 lg:w-84">
-            {/* Capa base de Dulce */}
+            <div className="relative w-76 lg:w-84">
+            {/* Imagen base única de Dulce */}
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
               className="w-full h-auto object-contain drop-shadow-md relative z-0"
             />
 
-            {/* Logo interactivo: detrás de los dedos en reposo (z-10), al frente al pasar el cursor (hover:z-30) */}
+            {/* Logo interactivo con muesca para el dedo en reposo y círculo completo al hacer hover */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
               title="Volver arriba"
-              className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[9.6%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="logo-vaso-dulce pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full flex items-center justify-center hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
                 alt="Sweet Cream - Volver arriba"
-                className="w-full h-full rounded-full object-cover ring-2 ring-white/80 group-hover:ring-[#FFB800] transition-all"
+                className="w-full h-full rounded-full object-cover group-hover:ring-2 group-hover:ring-[#FFB800] transition-all"
               />
               <span
                 style={{ backgroundColor: 'var(--color-primario)' }}
@@ -283,26 +283,13 @@ export default async function HomePage() {
               </span>
             </a>
 
-            {/* Capa superior recortada exactamente sobre el dedo para tapar el borde del logo */}
-<img
-  src="/images/dulce.png"
-  alt=""
-  aria-hidden="true"
-  style={{
-    clipPath: 'polygon(35% 86%, 46.5% 89.2%, 52.5% 92.2%, 51% 96%, 35% 96%)',
-  }}
-  className="w-full h-auto object-contain absolute inset-0 z-20 pointer-events-none select-none"
-/>
-
-
-
-
             {/* Sombra horizontal suave de apoyo sobre el borde tubular */}
             <div
               aria-hidden="true"
               className="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-2.5 bg-[#3D230A]/30 blur-xs rounded-full pointer-events-none z-20"
             />
           </div>
+
         </div>
 
         <footer
