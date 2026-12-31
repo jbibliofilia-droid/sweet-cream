@@ -23,6 +23,10 @@ const PALETAS_SERVIDOR = {
     '--color-secundario': '#FF758F',
     '--color-acento': '#2EC4B6',
     '--color-fondo': '#FFF9F2',
+    '--filtro-tienda': 'none',
+    '--filtro-dulce': 'none',
+    '--velo-tienda': 'transparent',
+    '--sombra-tienda': 'none',
   },
   pistacho: {
     '--color-primario': '#1A8A7E',
@@ -30,6 +34,10 @@ const PALETAS_SERVIDOR = {
     '--color-secundario': '#2EC4B6',
     '--color-acento': '#FFB800',
     '--color-fondo': '#F4FBF9',
+    '--filtro-tienda': 'hue-rotate(-15deg) saturate(1.05)',
+    '--filtro-dulce': 'hue-rotate(-15deg)',
+    '--velo-tienda': 'rgba(46, 196, 182, 0.08)',
+    '--sombra-tienda': 'none',
   },
   mango: {
     '--color-primario': '#F77F00',
@@ -37,6 +45,10 @@ const PALETAS_SERVIDOR = {
     '--color-secundario': '#FCBF49',
     '--color-acento': '#2EC4B6',
     '--color-fondo': '#FFFDF5',
+    '--filtro-tienda': 'sepia(0.18) saturate(1.2) hue-rotate(-12deg)',
+    '--filtro-dulce': 'sepia(0.15) saturate(1.15)',
+    '--velo-tienda': 'rgba(252, 191, 73, 0.1)',
+    '--sombra-tienda': 'none',
   },
   chocolate: {
     '--color-primario': '#5C3A21',
@@ -44,6 +56,10 @@ const PALETAS_SERVIDOR = {
     '--color-secundario': '#8D5B4C',
     '--color-acento': '#D49A42',
     '--color-fondo': '#FAF5F0',
+    '--filtro-tienda': 'sepia(0.28) contrast(1.04) brightness(0.96)',
+    '--filtro-dulce': 'sepia(0.22) brightness(0.98)',
+    '--velo-tienda': 'rgba(92, 58, 33, 0.1)',
+    '--sombra-tienda': 'none',
   },
   arandano: {
     '--color-primario': '#5A189A',
@@ -51,6 +67,10 @@ const PALETAS_SERVIDOR = {
     '--color-secundario': '#9D4EDD',
     '--color-acento': '#FF4D79',
     '--color-fondo': '#F9F5FF',
+    '--filtro-tienda': 'hue-rotate(38deg) saturate(1.12)',
+    '--filtro-dulce': 'hue-rotate(32deg) saturate(1.06)',
+    '--velo-tienda': 'rgba(157, 78, 221, 0.1)',
+    '--sombra-tienda': 'none',
   },
   egipcio: {
     '--color-primario': '#1034A6',
@@ -58,6 +78,34 @@ const PALETAS_SERVIDOR = {
     '--color-secundario': '#274C77',
     '--color-acento': '#FFB800',
     '--color-fondo': '#F4F7FC',
+    '--filtro-tienda': 'hue-rotate(24deg) saturate(1.1) brightness(0.96)',
+    '--filtro-dulce': 'hue-rotate(20deg)',
+    '--velo-tienda': 'rgba(16, 52, 166, 0.1)',
+    '--sombra-tienda': 'none',
+  },
+  retrofuturismo: {
+    '--color-primario': '#00B4D8',
+    '--color-primario-suave': 'rgba(0, 180, 216, 0.15)',
+    '--color-secundario': '#FF4D8D',
+    '--color-acento': '#FFB800',
+    '--color-fondo': '#F4FCFF',
+    '--filtro-tienda': 'saturate(1.18) contrast(1.05) brightness(1.02)',
+    '--filtro-dulce': 'saturate(1.12) contrast(1.03)',
+    '--velo-tienda': 'rgba(0, 180, 216, 0.06)',
+    '--sombra-tienda': 'none',
+  },
+  sameDream: {
+    '--color-primario': '#4B365F',
+    '--color-primario-suave': 'rgba(75, 54, 95, 0.18)',
+    '--color-secundario': '#C852D8',
+    '--color-acento': '#E07BE0',
+    '--color-fondo': '#F5F2F8',
+    '--filtro-tienda':
+      'grayscale(0.45) sepia(0.35) hue-rotate(272deg) saturate(2.35) brightness(0.56) contrast(1.25)',
+    '--filtro-dulce':
+      'grayscale(0.4) sepia(0.38) hue-rotate(278deg) saturate(2.4) brightness(0.66) contrast(1.26)',
+    '--velo-tienda': 'rgba(28, 34, 38, 0.42)',
+    '--sombra-tienda': 'inset 0 0 130px rgba(200, 82, 216, 0.48)',
   },
 };
 
@@ -298,16 +346,16 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro: conserva rostro, cuello, manos y el helado completo */}
+            {/* Capa protectora sin filtro: cubre únicamente piel de rostro/cuello y manos/helado */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 24% 36% at 50% 78%, black 78%, transparent 100%)',
+                  'radial-gradient(ellipse 15% 29% at 50% 28%, black 76%, transparent 100%), radial-gradient(ellipse 24% 36% at 50% 78%, black 78%, transparent 100%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 24% 36% at 50% 78%, black 78%, transparent 100%)',
+                  'radial-gradient(ellipse 15% 29% at 50% 28%, black 76%, transparent 100%), radial-gradient(ellipse 24% 36% at 50% 78%, black 78%, transparent 100%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
