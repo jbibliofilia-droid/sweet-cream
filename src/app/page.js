@@ -368,27 +368,38 @@ export default async function HomePage() {
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
 
-            {/* 3. Mejillas completas, pómulos y cuello entero */}
+            {/* 3. Mejillas, labios, mentón y cuello (estrechado arriba para no tocar patillas ni cabello) */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(28% 25%, 45% 28%, 54% 27%, 72% 22%, 70% 39%, 65% 53%, 39% 53%, 33% 40%)',
+                  'polygon(33% 27%, 45% 29%, 54% 28%, 65% 24%, 64% 39%, 61% 53%, 39% 53%, 35% 40%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
 
-
-            {/* 4. Helado y manos con todos los dedos (estrechado a los costados para no tocar las mangas) */}
+            {/* 4. Helado y manos centrales con todos sus dedos */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(43% 52%, 57% 52%, 62% 64%, 64% 75%, 68% 79%, 66% 96%, 50% 99%, 34% 96%, 32% 79%, 36% 75%, 38% 64%)',
+                  'polygon(43% 52%, 57% 52%, 62% 64%, 63% 75%, 65% 96%, 50% 99%, 35% 96%, 37% 75%, 38% 64%)',
+              }}
+              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
+            />
+
+            {/* 5. Piel descubierta de ambas muñecas y antebrazos bajo los puños */}
+            <img
+              src="/images/dulce.png"
+              alt=""
+              aria-hidden="true"
+              style={{
+                clipPath:
+                  'polygon(23% 77%, 38% 76%, 38% 93%, 22% 93%, 22% 85%, 62% 85%, 62% 76%, 77% 77%, 77% 93%, 62% 93%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
