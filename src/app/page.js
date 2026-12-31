@@ -360,14 +360,15 @@ export default async function HomePage() {
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1A. Frente completa (height=12 para cubrir el borde sobre la ceja izquierda) */}
+                    {/* 1A. Frente completa + puente del entrecejo hasta el marco metálico superior */}
                     <rect x="32.5" y="6.5" width="28" height="12" rx="2" />
-                    {/* 1B. Nariz completa (45.8..51.0: cubre toda la aleta nasal derecha) */}
-                    <rect x="45.8" y="16" width="5.2" height="14.5" rx="1.2" />
-                    {/* 2. Mejillas, sien derecha, mentón y cuello completo (intacto) */}
-                    <path d="M 35.5,27 L 45.8,27.5 L 51,27.5 L 67,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, manos completas (dedo inferior limpio) y curva exacta de muñecas (Y=89) sin tocar los puños */}
-                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,79 L 72.5,89 L 73,99.5 L 45,99.5 L 42,95 L 39,99.5 L 27,99.5 L 27.5,89 L 35.5,79 L 36.5,74 L 38,64 Z" />
+                    <rect x="44.5" y="17" width="5" height="3.2" rx="1" />
+                    {/* 1B. Tabique y punta de la nariz completa (45.2..49.6 hasta Y=31: limpia fosa nasal derecha sin tocar lente) */}
+                    <rect x="45.2" y="18" width="4.4" height="13" rx="1.2" />
+                    {/* 2. Mejillas, sien derecha, mentón y cuello completo */}
+                    <path d="M 35.5,27 L 45.2,28 L 49.6,28 L 67,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado, manos y curva exacta debajo de los puños negros hasta la línea exterior de ambas muñecas */}
+                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,82 L 70.5,87 L 74.5,93.5 L 74.5,99.5 L 45,99.5 L 42,95 L 39,99.5 L 25.5,99.5 L 25.5,93.5 L 29.5,87 L 35.5,82 L 36.5,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
