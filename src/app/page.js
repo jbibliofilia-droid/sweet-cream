@@ -346,14 +346,14 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro: cubre punta de frente, sien derecha y dedos completos sin tocar la ropa inferior */}
+            {/* Capa protectora sin filtro: piel 100% natural (frente, tabique, sien y dedos) y lentes/ropa 100% Same Dream */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(44% 7%, 55% 7%, 61% 21%, 39% 21%, 37% 26%, 46% 26%, 52% 26%, 69% 26%, 70% 36%, 65% 44%, 64% 52%, 63% 61%, 64% 74%, 66% 79%, 65% 91%, 35% 91%, 34% 79%, 36% 74%, 38% 61%, 40% 52%, 38% 44%, 35% 36%)',
+                  'polygon(45% 5%, 54% 5%, 60% 19%, 51% 19%, 47% 19%, 39% 19%, 36% 24%, 46% 31%, 52% 31%, 63% 23%, 72% 26%, 72% 36%, 65% 44%, 64% 52%, 63% 61%, 64% 74%, 66% 79%, 63% 88%, 50% 94%, 37% 88%, 34% 79%, 36% 74%, 38% 61%, 40% 52%, 38% 44%, 35% 36%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
