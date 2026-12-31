@@ -337,7 +337,7 @@ export default async function HomePage() {
             {/* Botones apilados con un poco más de presencia vertical */}
             <div className="flex flex-col gap-2 lg:gap-2.5 max-w-[85%] mx-auto w-full">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/sweetcreamcl/?hl=es-la"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
