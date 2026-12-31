@@ -362,12 +362,12 @@ export default async function HomePage() {
                     <g fill="white" filter="url(#suavizado-piel-dulce)">
                     {/* 1A. Frente completa */}
                     <rect x="38" y="7" width="21" height="11" rx="3" />
-                    {/* 1B. Puente y punta de la nariz (estrechado a 45.2..49.8 para no tocar el lente izquierdo) */}
-                    <rect x="45.2" y="16" width="4.6" height="14" rx="1.5" />
-                    {/* 2. Mejillas, área bajo los lentes sobre el labio superior (Y=27.5) y cuello completo */}
-                    <path d="M 33,26 L 45.2,27.5 L 49.8,27.5 L 65.5,23 L 65.5,39 L 66,59 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado completo (64.5 a la derecha), manos y ambas muñecas limpias */}
-                    <path d="M 43,52 L 57,52 L 64.5,63 L 65.5,74 L 70.5,82 L 69.5,98 L 50,99.5 L 35,98 L 29.5,94 L 34.5,79 L 36.5,74 L 38,64 Z" />
+                    {/* 1B. Nariz completa (44.8..50.6: cubre fosa nasal derecha sin tocar lente izquierdo) */}
+                    <rect x="44.8" y="16" width="5.8" height="14.5" rx="1.5" />
+                    {/* 2. Mejillas (estrechadas a 35.5 a la izquierda para no tocar cabello) y cuello completo */}
+                    <path d="M 35.5,27 L 44.8,27.5 L 50.6,27.5 L 65.5,23 L 65.5,39 L 66,59 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado, manos y ambas muñecas completas hasta la línea negra de los puños */}
+                    <path d="M 43,52 L 57,52 L 64.5,63 L 64,78 L 72.5,87 L 71.5,99.5 L 28.5,99.5 L 27.5,87 L 35.5,79 L 36.5,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
