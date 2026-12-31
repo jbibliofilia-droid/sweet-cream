@@ -346,7 +346,7 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Máscara SVG única y suave: protege 100% piel (frente, nariz, mejillas, cuello, manos y muñecas) y helado, sin cortes cuadrados ni tocar lentes/mangas */}
+            {/* Máscara SVG única de alta precisión: piel 100% limpia (cara, cuello y manos completas) y lentes/chaqueta 100% Same Dream */}
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -354,26 +354,18 @@ export default async function HomePage() {
               className="w-full h-full absolute inset-0 z-10 pointer-events-none select-none"
             >
               <defs>
-                <filter id="suavizado-piel-dulce" x="-10%" y="-10%" width="120%" height="120%">
-                  <feGaussianBlur stdDeviation="0.9" />
+                <filter id="suavizado-piel-dulce" x="-5%" y="-5%" width="110%" height="110%">
+                  <feGaussianBlur stdDeviation="0.25" />
                 </filter>
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* Frente y puente nasal */}
-                    <ellipse cx="49" cy="14" rx="8" ry="6" />
-                    <ellipse cx="48.5" cy="25" rx="3" ry="8" />
-                    {/* Mejillas, mentón y cuello completo hasta clavícula */}
-                    <ellipse cx="49.5" cy="36" rx="14.5" ry="7.5" />
-                    <ellipse cx="49.5" cy="48" rx="11.5" ry="7.5" />
-                    {/* Helado, vaso y manos centrales con todos los dedos (sin rozar los puños) */}
-                    <ellipse cx="50" cy="70" rx="11" ry="18" />
-                    <ellipse cx="50" cy="87" rx="14.2" ry="10.5" />
-
-
-                    {/* Muñecas descubiertas (ajustadas abajo para no tocar la chaqueta) */}
-                    <ellipse cx="32.5" cy="89" rx="3.2" ry="3.8" />
-                    <ellipse cx="67.5" cy="89" rx="3.2" ry="3.8" />
+                    {/* Frente y puente nasal estrecho (sin tocar ninguno de los dos lentes) */}
+                    <path d="M 42,8 L 57,8 L 60,18 L 50.5,18 L 50.5,29 L 46.5,29 L 46.5,18 L 38,18 Z" />
+                    {/* Mejillas completas de oreja a oreja, mentón y cuello completo */}
+                    <path d="M 33,27 L 46.5,29 L 50.5,29 L 65.5,23 L 65.5,39 L 62,53 L 39,53 L 35,40 Z" />
+                    {/* Helado, vaso y manos completas con muñecas y nudillos laterales (sin tocar puños de la chaqueta) */}
+                    <path d="M 43,52 L 57,52 L 62,64 L 64,74 L 68.5,79 L 67.5,97 L 50,99.5 L 32.5,97 L 31.5,79 L 36,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
