@@ -145,7 +145,7 @@ export default function ProtectorPantallaKiosco({
       role="button"
       tabIndex={0}
       aria-label="Pantalla en reposo. Toca en cualquier lugar para iniciar tu pedido"
-      className="fixed inset-0 z-[9999] bg-[#F7F3EA] overflow-hidden select-none cursor-pointer flex items-center justify-center"
+      className="fixed inset-0 z-[999999] bg-[#F7F3EA] overflow-hidden select-none cursor-pointer flex items-center justify-center"
     >
       {slideActual.tipo === 'custom' ? (
         <div className="relative w-full h-full flex items-center justify-center bg-black">

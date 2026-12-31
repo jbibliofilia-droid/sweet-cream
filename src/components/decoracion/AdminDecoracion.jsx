@@ -123,6 +123,10 @@ export default function AdminDecoracion({ clave }) {
     await guardarAjuste({ imagenesKiosco: nuevaLista });
   };
 
+  const abrirVistaPrevia = () => {
+    window.dispatchEvent(new CustomEvent('probar-protector-kiosco'));
+  };
+
     return (
     <section className="space-y-6 min-h-[420px]">
       {aviso && (
@@ -146,17 +150,27 @@ export default function AdminDecoracion({ clave }) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => guardarAjuste({ kioscoActivo: !kioscoActivo })}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-extrabold transition cursor-pointer shrink-0 ${
-              kioscoActivo
-                ? 'bg-[#1034A6] text-white shadow-md'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            {kioscoActivo ? '🟢 Activado en Tienda' : '⚪ Desactivado'}
-          </button>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={abrirVistaPrevia}
+              className="px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-[#FFB800] hover:bg-[#E5A600] text-[#1B263B] shadow-xs transition cursor-pointer"
+            >
+              👁 Vista Previa
+            </button>
+
+            <button
+              type="button"
+              onClick={() => guardarAjuste({ kioscoActivo: !kioscoActivo })}
+              className={`px-5 py-2.5 rounded-2xl text-xs font-extrabold transition cursor-pointer ${
+                kioscoActivo
+                  ? 'bg-[#1034A6] text-white shadow-md'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {kioscoActivo ? '🟢 Activado en Tienda' : '⚪ Desactivado'}
+            </button>
+          </div>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-gray-100">
