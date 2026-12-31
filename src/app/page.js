@@ -346,14 +346,26 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro: puente nasal estrecho, cabello derecho limpio y todos los dedos inferiores cubiertos */}
+            {/* Capa protectora 1: Rostro (frente, nariz completa, mejillas y cuello sin tocar lentes ni cabello) */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(45% 5%, 54% 5%, 60% 18%, 51% 18%, 51% 28%, 47% 28%, 47% 18%, 39% 18%, 35% 23%, 35% 35%, 38% 44%, 40% 52%, 38% 61%, 36% 74%, 31% 79%, 34% 96%, 50% 99%, 66% 96%, 69% 79%, 64% 74%, 63% 61%, 64% 52%, 65% 44%, 67% 34%, 63% 23%)',
+                  'polygon(44% 5%, 54% 5%, 60% 18%, 49% 18%, 48% 20%, 46% 20%, 45% 18%, 38% 18%, 34% 24%, 34% 35%, 38% 44%, 40% 53%, 57% 53%, 59% 44%, 63% 35%, 64% 26%, 61% 22%, 51% 24%, 51% 31%, 45% 31%, 45% 24%, 36% 23%)',
+              }}
+              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
+            />
+
+            {/* Capa protectora 2: Helado completo y ambas manos con todos los dedos inferiores */}
+            <img
+              src="/images/dulce.png"
+              alt=""
+              aria-hidden="true"
+              style={{
+                clipPath:
+                  'polygon(42% 52%, 58% 52%, 63% 63%, 65% 74%, 71% 78%, 68% 96%, 50% 99%, 32% 96%, 29% 78%, 35% 74%, 37% 63%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
