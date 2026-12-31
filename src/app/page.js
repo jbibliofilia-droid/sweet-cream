@@ -360,10 +360,10 @@ export default async function HomePage() {
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1. Frente y tabique nasal estrecho (sin rozar ninguno de los dos lentes) */}
-                    <path d="M 42,8 L 57,8 L 60,18 L 50.2,18 L 50.2,27.5 L 46.8,27.5 L 46.8,18 L 38,18 Z" />
-                    {/* 2. Mejillas, mentón y cuello completo (baja a 56 en la clavícula derecha) */}
-                    <path d="M 33,27 L 46.8,27.5 L 50.2,27.5 L 65.5,23 L 65.5,39 L 64.5,56 L 39,53 L 35,40 Z" />
+                    {/* 1. Frente y tabique nasal completo (sube unión nasal para cubrir el puente entre lentes) */}
+                    <path d="M 42,8 L 57,8 L 60,18 L 50.2,17 L 50.2,29 L 46.8,29 L 46.8,17 L 38,18 Z" />
+                    {/* 2. Mejillas, mentón y cuello completo hasta la polera blanca (baja a 59 y abre a 66) */}
+                    <path d="M 33,27 L 46.8,29 L 50.2,29 L 65.5,23 L 65.5,39 L 66,59 L 39,56 L 35,40 Z" />
                     {/* 3. Helado, vaso y manos (entra a 35.2 a la izquierda para eliminar el hilo celeste) */}
                     <path d="M 43,52 L 57,52 L 62,64 L 64,74 L 68,79 L 67,97 L 50,99.5 L 33,97 L 35.2,79 L 37,74 L 38,64 Z" />
                   </g>
