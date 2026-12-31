@@ -17,6 +17,7 @@ const PALETAS_COLOR = {
     filtroTienda: 'none',
     filtroDulce: 'none',
     veloTienda: 'transparent',
+    sombraTienda: 'none',
   },
   pistacho: {
     primario: '#1A8A7E',
@@ -27,6 +28,7 @@ const PALETAS_COLOR = {
     filtroTienda: 'hue-rotate(-15deg) saturate(1.05)',
     filtroDulce: 'hue-rotate(-15deg)',
     veloTienda: 'rgba(46, 196, 182, 0.08)',
+    sombraTienda: 'none',
   },
   mango: {
     primario: '#F77F00',
@@ -37,6 +39,7 @@ const PALETAS_COLOR = {
     filtroTienda: 'sepia(0.18) saturate(1.2) hue-rotate(-12deg)',
     filtroDulce: 'sepia(0.15) saturate(1.15)',
     veloTienda: 'rgba(252, 191, 73, 0.1)',
+    sombraTienda: 'none',
   },
   chocolate: {
     primario: '#5C3A21',
@@ -47,6 +50,7 @@ const PALETAS_COLOR = {
     filtroTienda: 'sepia(0.28) contrast(1.04) brightness(0.96)',
     filtroDulce: 'sepia(0.22) brightness(0.98)',
     veloTienda: 'rgba(92, 58, 33, 0.1)',
+    sombraTienda: 'none',
   },
   arandano: {
     primario: '#5A189A',
@@ -57,6 +61,7 @@ const PALETAS_COLOR = {
     filtroTienda: 'hue-rotate(38deg) saturate(1.12)',
     filtroDulce: 'hue-rotate(32deg) saturate(1.06)',
     veloTienda: 'rgba(157, 78, 221, 0.1)',
+    sombraTienda: 'none',
   },
   egipcio: {
     primario: '#1034A6',
@@ -67,6 +72,7 @@ const PALETAS_COLOR = {
     filtroTienda: 'hue-rotate(24deg) saturate(1.1) brightness(0.96)',
     filtroDulce: 'hue-rotate(20deg)',
     veloTienda: 'rgba(16, 52, 166, 0.1)',
+    sombraTienda: 'none',
   },
   retrofuturismo: {
     primario: '#00B4D8',
@@ -77,8 +83,9 @@ const PALETAS_COLOR = {
     filtroTienda: 'saturate(1.18) contrast(1.05) brightness(1.02)',
     filtroDulce: 'saturate(1.12) contrast(1.03)',
     veloTienda: 'rgba(0, 180, 216, 0.06)',
+    sombraTienda: 'none',
   },
-    sameDream: {
+  sameDream: {
     primario: '#3D3545',
     suave: 'rgba(61, 53, 69, 0.16)',
     secundario: '#9A749A',
@@ -86,14 +93,12 @@ const PALETAS_COLOR = {
     fondo: '#F3F1F4',
     filtroTienda:
       'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.45) brightness(0.58) contrast(1.22)',
-    filtroDulce:
-      'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.65) brightness(0.66) contrast(1.25)',
+    filtroDulce: 'none',
     veloTienda: 'rgba(42, 54, 54, 0.35)',
     sombraTienda: 'inset 0 0 120px rgba(154, 116, 154, 0.45)',
   },
-
-
 };
+
 
 const DETALLES_TEMA = {
   fiestasPatrias: { elementos: ['🇨🇱', '🪁', '🌺', '🎉', '🇨🇱', '🪁'], colorAcento: '#D52B1E' },
@@ -109,11 +114,17 @@ export default function DecoracionLateral({ temaInicial = 'normal' }) {
   const [tema, setTema] = useState(temaInicial);
 
   useEffect(() => {
-    const sincronizarApariencia = async () => {
+        const sincronizarApariencia = async () => {
       try {
         const res = await fetch('/api/decoracion');
         const data = await res.json();
         if (data.tema) setTema(data.tema);
+
+        const imgDulce = document.getElementById('imagen-dulce-pc');
+        if (imgDulce) {
+          imgDulce.src =
+            data.paleta === 'sameDream' ? '/images/dulce-same-dream.png' : '/images/dulce.png';
+        }
 
         const p = PALETAS_COLOR[data.paleta] || PALETAS_COLOR.frambuesa;
         const elementos = [document.documentElement, document.getElementById('contenedor-raiz')];
@@ -124,9 +135,10 @@ export default function DecoracionLateral({ temaInicial = 'normal' }) {
           el.style.setProperty('--color-secundario', p.secundario);
           el.style.setProperty('--color-acento', p.acento);
           el.style.setProperty('--color-fondo', p.fondo);
-          el.style.setProperty('--filtro-tienda', p.filtroTienda);
-          el.style.setProperty('--filtro-dulce', p.filtroDulce);
-          el.style.setProperty('--velo-tienda', p.veloTienda);
+          el.style.setProperty('--filtro-tienda', p.filtroTienda || 'none');
+          el.style.setProperty('--filtro-dulce', p.filtroDulce || 'none');
+          el.style.setProperty('--velo-tienda', p.veloTienda || 'transparent');
+          el.style.setProperty('--sombra-tienda', p.sombraTienda || 'none');
         });
       } catch {}
     };

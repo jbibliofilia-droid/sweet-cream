@@ -102,7 +102,7 @@ const PALETAS_SERVIDOR = {
     '--color-fondo': '#F3F1F4',
     '--filtro-tienda':
       'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.45) brightness(0.58) contrast(1.22)',
-    '--filtro-dulce': 'brightness(0.88) contrast(1.08) saturate(0.85)',
+    '--filtro-dulce': 'none',
     '--velo-tienda': 'rgba(42, 54, 54, 0.35)',
     '--sombra-tienda': 'inset 0 0 120px rgba(154, 116, 154, 0.45)',
   },
@@ -335,15 +335,16 @@ export default async function HomePage() {
             className="pointer-events-none absolute inset-0 transition-all duration-700 z-10"
           />
 
-          {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
+            {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
           <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[15.2%] w-[24.2%] z-20">
             <img
+              id="imagen-dulce-pc"
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
               style={{ filter: 'var(--filtro-dulce, none)' }}
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
-            
+
             {/* Logo interactivo en el vaso = Botón para subir */}
             <a
               href="#contenedor-raiz"
