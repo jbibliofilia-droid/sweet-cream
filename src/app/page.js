@@ -346,17 +346,18 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro con polígono exacto (sin maskImage): cubre frente, mejillas, cuello, manos/muñecas y helado */}
+            {/* Capa protectora sin filtro con polígono calibrado al 100% sobre piel, manos/dedos y helado */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(43% 14%, 56% 14%, 58% 22%, 41% 23%, 39% 29%, 46% 27%, 51% 27%, 60% 27%, 62% 36%, 58% 43%, 56% 50%, 58% 58%, 60% 72%, 66% 76%, 64% 91%, 36% 91%, 34% 76%, 40% 72%, 42% 58%, 44% 50%, 42% 43%, 38% 36%)',
+                  'polygon(40% 13%, 59% 13%, 62% 21%, 38% 22%, 36% 26%, 45% 25%, 52% 25%, 64% 25%, 66% 36%, 62% 44%, 60% 51%, 63% 60%, 65% 74%, 71% 78%, 69% 99%, 31% 99%, 29% 78%, 35% 74%, 37% 60%, 40% 51%, 38% 44%, 34% 36%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
+
 
             {/* Logo interactivo en el vaso = Botón para subir */}
             <a
