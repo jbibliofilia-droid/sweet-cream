@@ -300,7 +300,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-             {/* =====================================================================
+        {/* =====================================================================
           1. ESCENA DE CIERRE PARA PC / PANTALLAS GRANDES (TIENDA RETROFUTURISTA)
          ===================================================================== */}
       <div
@@ -326,7 +326,7 @@ export default async function HomePage() {
             className="w-full h-full object-cover transition-all duration-700"
           />
 
-                    {/* Velo ambiental y resplandor neón según la temática elegida */}
+          {/* Velo ambiental y resplandor neón según la temática elegida */}
           <div
             aria-hidden="true"
             style={{
@@ -346,63 +346,43 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* 1. Frente (baja hasta 23% para cubrir la ceja izquierda completa) */}
-            <img
-              src="/images/dulce.png"
-              alt=""
+            {/* Máscara SVG única y suave: protege 100% piel (frente, nariz, mejillas, cuello, manos y muñecas) y helado, sin cortes cuadrados ni tocar lentes/mangas */}
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
               aria-hidden="true"
-              style={{
-                clipPath: 'polygon(43% 5%, 56% 5%, 61% 20%, 36% 24%)',
-              }}
-              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
-            />
-
-            {/* 2. Nariz completa (ensanchada hasta 56% a la derecha para cubrir la fosa nasal derecha) */}
-            <img
-              src="/images/dulce.png"
-              alt=""
-              aria-hidden="true"
-              style={{
-                clipPath: 'polygon(46% 18%, 52% 18%, 56% 34%, 44% 34%)',
-              }}
-              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
-            />
-
-            {/* 3. Mejillas, labios, mentón y cuello (estrechado arriba para no tocar patillas ni cabello) */}
-            <img
-              src="/images/dulce.png"
-              alt=""
-              aria-hidden="true"
-              style={{
-                clipPath:
-                  'polygon(33% 27%, 45% 29%, 54% 28%, 65% 24%, 64% 39%, 61% 53%, 39% 53%, 35% 40%)',
-              }}
-              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
-            />
-
-            {/* 4. Helado y manos centrales con todos sus dedos */}
-            <img
-              src="/images/dulce.png"
-              alt=""
-              aria-hidden="true"
-              style={{
-                clipPath:
-                  'polygon(43% 52%, 57% 52%, 62% 64%, 63% 75%, 65% 96%, 50% 99%, 35% 96%, 37% 75%, 38% 64%)',
-              }}
-              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
-            />
-
-            {/* 5. Piel descubierta de ambas muñecas y antebrazos bajo los puños */}
-            <img
-              src="/images/dulce.png"
-              alt=""
-              aria-hidden="true"
-              style={{
-                clipPath:
-                  'polygon(23% 77%, 38% 76%, 38% 93%, 22% 93%, 22% 85%, 62% 85%, 62% 76%, 77% 77%, 77% 93%, 62% 93%)',
-              }}
-              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
-            />
+              className="w-full h-full absolute inset-0 z-10 pointer-events-none select-none"
+            >
+              <defs>
+                <filter id="suavizado-piel-dulce" x="-10%" y="-10%" width="120%" height="120%">
+                  <feGaussianBlur stdDeviation="0.9" />
+                </filter>
+                <mask id="mascara-piel-helado-dulce">
+                  <rect width="100" height="100" fill="black" />
+                  <g fill="white" filter="url(#suavizado-piel-dulce)">
+                    {/* Frente y puente nasal */}
+                    <ellipse cx="49" cy="14" rx="8" ry="6" />
+                    <ellipse cx="48.5" cy="25" rx="3" ry="8" />
+                    {/* Mejillas, mentón y cuello completo hasta clavícula */}
+                    <ellipse cx="49.5" cy="36" rx="14.5" ry="7.5" />
+                    <ellipse cx="49.5" cy="48" rx="11.5" ry="7.5" />
+                    {/* Helado, vaso y manos centrales con todos los dedos */}
+                    <ellipse cx="50" cy="70" rx="11" ry="18" />
+                    <ellipse cx="50" cy="87" rx="15.5" ry="10.5" />
+                    {/* Muñecas y antebrazos descubiertos (sin tocar las mangas) */}
+                    <ellipse cx="32" cy="85" rx="5.5" ry="5.5" />
+                    <ellipse cx="68" cy="85" rx="5.5" ry="5.5" />
+                  </g>
+                </mask>
+              </defs>
+              <image
+                href="/images/dulce.png"
+                width="100"
+                height="100"
+                preserveAspectRatio="none"
+                mask="url(#mascara-piel-helado-dulce)"
+              />
+            </svg>
 
             {/* Logo interactivo en el vaso = Botón para subir */}
             <a
@@ -437,8 +417,6 @@ export default async function HomePage() {
             }}
             className="absolute right-[2.8%] top-[20.8%] w-[21.8%] h-[32.6%] z-20 rounded-2xl pl-3.5 pr-2.5 pt-2 pb-2 lg:pl-4 lg:pr-3 lg:pt-2.5 lg:pb-2.5 flex flex-col justify-between text-center text-white select-auto"
           >
-
-
 
             <div className="space-y-0.5 lg:space-y-1">
               <p className="font-extrabold text-[10.5px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
