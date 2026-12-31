@@ -85,7 +85,7 @@ const PALETAS_COLOR = {
     acento: '#C77DFF',
     fondo: '#F5F2F8',
     filtroTienda: 'brightness(0.55) contrast(1.22) saturate(1.15) hue-rotate(95deg)',
-    filtroDulce: 'hue-rotate(255deg) brightness(0.65) contrast(1.25) saturate(0.85)',
+    filtroDulce: 'hue-rotate(110deg) brightness(0.62) contrast(1.25) saturate(0.95)',
     veloTienda: 'rgba(34, 26, 48, 0.44)',
     sombraTienda: 'inset 0 0 110px rgba(126, 90, 155, 0.45)',
   },

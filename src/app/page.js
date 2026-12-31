@@ -298,20 +298,19 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro: cubre rostro/cuello y manos/dedos completos */}
+            {/* Capa protectora sin filtro: conserva rostro, cuello, manos y el helado completo */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 21% 17% at 50% 82%, black 75%, transparent 100%)',
+                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 24% 36% at 50% 78%, black 78%, transparent 100%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 21% 17% at 50% 82%, black 75%, transparent 100%)',
+                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 24% 36% at 50% 78%, black 78%, transparent 100%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
-
 
             {/* Logo interactivo en el vaso = Botón para subir */}
             <a
