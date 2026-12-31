@@ -6,6 +6,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import ProtectorPantallaKiosco from '@/components/decoracion/ProtectorPantallaKiosco';
 
 const OPCIONES_PALETA = [
   { id: 'frambuesa', color: '#FF4D79', nombre: 'Rosa Frambuesa' },
@@ -341,6 +342,7 @@ export default function AdminDecoracion({ clave }) {
           })}
         </div>
       </div>
+        <ProtectorPantallaKiosco activoInicial={kioscoActivo} />
     </section>
   );
 }
