@@ -360,13 +360,12 @@ export default async function HomePage() {
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1. Frente y nariz completa (baja por el puente entre lentes y ensancha hasta 51 en la punta de la nariz) */}
-                    <path d="M 42,8 L 57,8 L 60,18 L 49.5,18 L 51.2,31 L 45.2,31 L 46.5,18 L 38,18 Z" />
-                    {/* 2. Mejillas, mentón y cuello completo (entra a 38.5 en la izquierda para no tocar el mechón de cabello ni la argolla) */}
+                    {/* 1. Frente y nariz completa (sube a Y=16 en el puente entre lentes para cerrar esa franja) */}
+                    <path d="M 42,8 L 57,8 L 60,17 L 49.5,16 L 51.2,31 L 45.2,31 L 46.5,16 L 38,17 Z" />
+                    {/* 2. Mejillas, mentón y cuello completo */}
                     <path d="M 33,27 L 45.2,31 L 51.2,31 L 65.5,23 L 65.5,39 L 66,59 L 40.5,56 L 38.5,41 Z" />
-
-                    {/* 3. Helado, vaso y manos (entra a 35.2 a la izquierda para eliminar el hilo celeste) */}
-                    <path d="M 43,52 L 57,52 L 62,64 L 64,74 L 68,79 L 67,97 L 50,99.5 L 33,97 L 35.2,79 L 37,74 L 38,64 Z" />
+                    {/* 3. Helado, vaso, manos y muñecas completas (abre abajo hasta 29.5..72 para limpiar los antebrazos) */}
+                    <path d="M 43,52 L 57,52 L 62,64 L 64,74 L 70,79 L 72,98 L 50,99.5 L 29.5,98 L 33,79 L 36.5,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
