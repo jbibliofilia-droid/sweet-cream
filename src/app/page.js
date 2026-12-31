@@ -94,18 +94,18 @@ const PALETAS_SERVIDOR = {
     '--velo-tienda': 'rgba(0, 180, 216, 0.06)',
     '--sombra-tienda': 'none',
   },
-  sameDream: {
-    '--color-primario': '#4B365F',
-    '--color-primario-suave': 'rgba(75, 54, 95, 0.18)',
-    '--color-secundario': '#C852D8',
-    '--color-acento': '#E07BE0',
-    '--color-fondo': '#F5F2F8',
+    sameDream: {
+    '--color-primario': '#3D3545',
+    '--color-primario-suave': 'rgba(61, 53, 69, 0.16)',
+    '--color-secundario': '#8D6B8E',
+    '--color-acento': '#A987AA',
+    '--color-fondo': '#F3F1F4',
     '--filtro-tienda':
-      'grayscale(0.45) sepia(0.35) hue-rotate(272deg) saturate(2.35) brightness(0.56) contrast(1.25)',
+      'grayscale(0.78) sepia(0.32) hue-rotate(256deg) saturate(1.35) brightness(0.56) contrast(1.18)',
     '--filtro-dulce':
-      'grayscale(0.4) sepia(0.38) hue-rotate(278deg) saturate(2.4) brightness(0.66) contrast(1.26)',
-    '--velo-tienda': 'rgba(28, 34, 38, 0.42)',
-    '--sombra-tienda': 'inset 0 0 130px rgba(200, 82, 216, 0.48)',
+      'grayscale(0.75) sepia(0.35) hue-rotate(256deg) saturate(1.45) brightness(0.66) contrast(1.22)',
+    '--velo-tienda': 'rgba(42, 54, 54, 0.45)',
+    '--sombra-tienda': 'inset 0 0 120px rgba(141, 107, 142, 0.35)',
   },
 };
 

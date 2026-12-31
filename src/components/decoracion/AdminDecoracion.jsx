@@ -15,7 +15,7 @@ const OPCIONES_PALETA = [
   { id: 'arandano', color: '#5A189A', nombre: 'Arándano & Crema' },
   { id: 'egipcio', color: '#1034A6', nombre: 'Azul Egipcio' },
   { id: 'retrofuturismo', color: '#00B4D8', nombre: 'Retrofuturismo' },
-  { id: 'sameDream', color: '#6D4C7D', nombre: 'Same Dream' },
+  { id: 'sameDream', color: '#5C4963', nombre: 'Same Dream' },
 ];
 
 const OPCIONES_DECORACION = [

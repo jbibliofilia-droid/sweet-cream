@@ -79,17 +79,17 @@ const PALETAS_COLOR = {
     veloTienda: 'rgba(0, 180, 216, 0.06)',
   },
     sameDream: {
-    primario: '#4B365F',
-    suave: 'rgba(75, 54, 95, 0.18)',
-    secundario: '#C852D8',
-    acento: '#E07BE0',
-    fondo: '#F5F2F8',
+    primario: '#3D3545',
+    suave: 'rgba(61, 53, 69, 0.16)',
+    secundario: '#8D6B8E',
+    acento: '#A987AA',
+    fondo: '#F3F1F4',
     filtroTienda:
-      'grayscale(0.45) sepia(0.35) hue-rotate(272deg) saturate(2.35) brightness(0.56) contrast(1.25)',
+      'grayscale(0.78) sepia(0.32) hue-rotate(256deg) saturate(1.35) brightness(0.56) contrast(1.18)',
     filtroDulce:
-      'grayscale(0.4) sepia(0.38) hue-rotate(278deg) saturate(2.4) brightness(0.66) contrast(1.26)',
-    veloTienda: 'rgba(28, 34, 38, 0.42)',
-    sombraTienda: 'inset 0 0 130px rgba(200, 82, 216, 0.48)',
+      'grayscale(0.75) sepia(0.35) hue-rotate(256deg) saturate(1.45) brightness(0.66) contrast(1.22)',
+    veloTienda: 'rgba(42, 54, 54, 0.45)',
+    sombraTienda: 'inset 0 0 120px rgba(141, 107, 142, 0.35)',
   },
 
 };
