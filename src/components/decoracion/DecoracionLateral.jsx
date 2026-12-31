@@ -1,5 +1,5 @@
 /**
- * @fileoverview Decoración festiva lateral y sincronización en vivo de la paleta de colores.
+ * @fileoverview Decoración festiva lateral y sincronización en vivo de las 8 paletas y ambientación de tienda/Dulce.
  * @module components/decoracion/DecoracionLateral
  */
 
@@ -14,6 +14,9 @@ const PALETAS_COLOR = {
     secundario: '#FF758F',
     acento: '#2EC4B6',
     fondo: '#FFF9F2',
+    filtroTienda: 'none',
+    filtroDulce: 'none',
+    veloTienda: 'transparent',
   },
   pistacho: {
     primario: '#1A8A7E',
@@ -21,6 +24,9 @@ const PALETAS_COLOR = {
     secundario: '#2EC4B6',
     acento: '#FFB800',
     fondo: '#F4FBF9',
+    filtroTienda: 'hue-rotate(-15deg) saturate(1.05)',
+    filtroDulce: 'hue-rotate(-15deg)',
+    veloTienda: 'rgba(46, 196, 182, 0.08)',
   },
   mango: {
     primario: '#F77F00',
@@ -28,6 +34,9 @@ const PALETAS_COLOR = {
     secundario: '#FCBF49',
     acento: '#2EC4B6',
     fondo: '#FFFDF5',
+    filtroTienda: 'sepia(0.18) saturate(1.2) hue-rotate(-12deg)',
+    filtroDulce: 'sepia(0.15) saturate(1.15)',
+    veloTienda: 'rgba(252, 191, 73, 0.1)',
   },
   chocolate: {
     primario: '#5C3A21',
@@ -35,6 +44,9 @@ const PALETAS_COLOR = {
     secundario: '#8D5B4C',
     acento: '#D49A42',
     fondo: '#FAF5F0',
+    filtroTienda: 'sepia(0.28) contrast(1.04) brightness(0.96)',
+    filtroDulce: 'sepia(0.22) brightness(0.98)',
+    veloTienda: 'rgba(92, 58, 33, 0.1)',
   },
   arandano: {
     primario: '#5A189A',
@@ -42,13 +54,39 @@ const PALETAS_COLOR = {
     secundario: '#9D4EDD',
     acento: '#FF4D79',
     fondo: '#F9F5FF',
+    filtroTienda: 'hue-rotate(38deg) saturate(1.12)',
+    filtroDulce: 'hue-rotate(32deg) saturate(1.06)',
+    veloTienda: 'rgba(157, 78, 221, 0.1)',
   },
-    egipcio: {
+  egipcio: {
     primario: '#1034A6',
     suave: 'rgba(16, 52, 166, 0.14)',
     secundario: '#274C77',
     acento: '#FFB800',
     fondo: '#F4F7FC',
+    filtroTienda: 'hue-rotate(24deg) saturate(1.1) brightness(0.96)',
+    filtroDulce: 'hue-rotate(20deg)',
+    veloTienda: 'rgba(16, 52, 166, 0.1)',
+  },
+  retrofuturismo: {
+    primario: '#00B4D8',
+    suave: 'rgba(0, 180, 216, 0.15)',
+    secundario: '#FF4D8D',
+    acento: '#FFB800',
+    fondo: '#F4FCFF',
+    filtroTienda: 'saturate(1.18) contrast(1.05) brightness(1.02)',
+    filtroDulce: 'saturate(1.12) contrast(1.03)',
+    veloTienda: 'rgba(0, 180, 216, 0.06)',
+  },
+  sameDream: {
+    primario: '#6D4C7D',
+    suave: 'rgba(109, 76, 125, 0.16)',
+    secundario: '#B5838D',
+    acento: '#C77DFF',
+    fondo: '#F8F5FA',
+    filtroTienda: 'hue-rotate(52deg) saturate(0.95) contrast(1.06) brightness(0.9)',
+    filtroDulce: 'hue-rotate(42deg) saturate(0.92) brightness(0.96)',
+    veloTienda: 'rgba(74, 44, 94, 0.16)',
   },
 };
 
@@ -81,6 +119,9 @@ export default function DecoracionLateral({ temaInicial = 'normal' }) {
           el.style.setProperty('--color-secundario', p.secundario);
           el.style.setProperty('--color-acento', p.acento);
           el.style.setProperty('--color-fondo', p.fondo);
+          el.style.setProperty('--filtro-tienda', p.filtroTienda);
+          el.style.setProperty('--filtro-dulce', p.filtroDulce);
+          el.style.setProperty('--velo-tienda', p.veloTienda);
         });
       } catch {}
     };
@@ -89,7 +130,6 @@ export default function DecoracionLateral({ temaInicial = 'normal' }) {
     const intervalo = setInterval(sincronizarApariencia, 6000);
     return () => clearInterval(intervalo);
   }, []);
-
 
   if (tema === 'normal' || !DETALLES_TEMA[tema]) return null;
 

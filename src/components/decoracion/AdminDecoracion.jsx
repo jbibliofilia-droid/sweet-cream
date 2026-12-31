@@ -1,5 +1,5 @@
 /**
- * @fileoverview Selector en Azul Egipcio sin salto de selección inicial.
+ * @fileoverview Selector de 8 paletas temáticas (incluyendo Retrofuturismo y Same Dream) y decoración festiva.
  * @module components/decoracion/AdminDecoracion
  */
 
@@ -14,6 +14,8 @@ const OPCIONES_PALETA = [
   { id: 'chocolate', color: '#5C3A21', nombre: 'Chocolate & Vainilla' },
   { id: 'arandano', color: '#5A189A', nombre: 'Arándano & Crema' },
   { id: 'egipcio', color: '#1034A6', nombre: 'Azul Egipcio' },
+  { id: 'retrofuturismo', color: '#00B4D8', nombre: 'Retrofuturismo' },
+  { id: 'sameDream', color: '#6D4C7D', nombre: 'Same Dream' },
 ];
 
 const OPCIONES_DECORACION = [
@@ -67,13 +69,13 @@ export default function AdminDecoracion({ clave }) {
     <section className="space-y-6 min-h-[420px]">
       <div className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4">
         <div className="text-center md:text-left">
-          <h2 className="text-xl font-bold text-[#1B263B]">Paleta de Colores de la Página</h2>
+          <h2 className="text-xl font-bold text-[#1B263B]">Paleta de Colores y Temáticas</h2>
           <p className="text-xs text-gray-500">
-            Cambia los colores principales de toda la tienda con un clic.
+            Cambia los colores de la web y ambienta automáticamente a Dulce y la heladería.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {OPCIONES_PALETA.map((p) => {
             const activa = paletaActiva === p.id;
             return (

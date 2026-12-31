@@ -270,11 +270,19 @@ export default async function HomePage() {
           }}
           className="relative w-full max-w-[1320px] mx-auto aspect-video select-none"
         >
-          {/* Fondo ilustrado de la tienda Sweet Cream */}
+                    {/* Fondo ilustrado de la tienda Sweet Cream adaptado en vivo a la paleta */}
           <img
             src="/images/fondo-tienda.png"
             alt="Interior retrofuturista de Sweet Cream Concepción"
-            className="w-full h-full object-cover"
+            style={{ filter: 'var(--filtro-tienda, none)' }}
+            className="w-full h-full object-cover transition-all duration-700"
+          />
+
+          {/* Velo ambiental sutil según la temática elegida (ej: Lo-Fi nocturno en Same Dream) */}
+          <div
+            aria-hidden="true"
+            style={{ backgroundColor: 'var(--velo-tienda, transparent)' }}
+            className="pointer-events-none absolute inset-0 transition-colors duration-700 z-10"
           />
 
           {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
@@ -282,7 +290,8 @@ export default async function HomePage() {
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
-              className="w-full h-auto object-contain drop-shadow-md relative z-0"
+              style={{ filter: 'var(--filtro-dulce, none)' }}
+              className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
             {/* Logo interactivo en el vaso = Botón para subir */}
