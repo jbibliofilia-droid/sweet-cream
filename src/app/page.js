@@ -298,16 +298,16 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro: cubre rostro/cuello y únicamente los dedos/manos sobre el vaso */}
+            {/* Capa protectora sin filtro: cubre rostro/cuello y manos/dedos completos */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 18% 12% at 50% 85%, black 75%, transparent 100%)',
+                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 21% 17% at 50% 82%, black 75%, transparent 100%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 18% 12% at 50% 85%, black 75%, transparent 100%)',
+                  'radial-gradient(ellipse 23% 33% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 21% 17% at 50% 82%, black 75%, transparent 100%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
@@ -338,14 +338,15 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Panel negro mate uniforme fundido con el interior de la pizarra */}
+          {/* Panel negro mate fundido al 100% con el fondo oscuro de la pizarra */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
-              backgroundColor: '#1E2023',
+              backgroundColor: '#121316',
             }}
             className="absolute right-[2.8%] top-[19.8%] w-[21.8%] h-[33.6%] z-20 rounded-2xl pl-3.5 pr-2.5 pt-2.5 pb-2 lg:pl-4 lg:pr-3 lg:pt-3 lg:pb-2.5 flex flex-col justify-between text-center text-white select-auto"
           >
+
 
             <div className="space-y-0.5 lg:space-y-1">
               <p className="font-extrabold text-[10.5px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
