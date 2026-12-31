@@ -42,7 +42,7 @@ export default function TiendaInteractiva({
   const [errorPedido, setErrorPedido] = useState('');
   const [procesando, setProcesando] = useState(false);
 
-    useEffect(() => {
+  useEffect(() => {
     const cargarDatosTienda = async () => {
       try {
         const [resSabores, resProductos, resPagos] = await Promise.all([
@@ -89,12 +89,24 @@ export default function TiendaInteractiva({
       setProductoDestacadoId(e.detail);
       setTimeout(() => setProductoDestacadoId(''), 4000);
     };
+    const reiniciarTiendaKiosco = () => {
+      setCarrito([]);
+      setPersonalizando(null);
+      setNombreCliente('');
+      setTelefonoCliente('');
+      setOrdenConfirmada(null);
+      setItemsBoleta([]);
+      setErrorPedido('');
+      if (saboresDisponibles[0]?.id) setSaborId(saboresDisponibles[0].id);
+    };
 
     window.addEventListener('abrir-personalizador-cero', abrirDesdeCero);
     window.addEventListener('destacar-producto', destacarProducto);
+    window.addEventListener('reiniciar-tienda-kiosco', reiniciarTiendaKiosco);
     return () => {
       window.removeEventListener('abrir-personalizador-cero', abrirDesdeCero);
       window.removeEventListener('destacar-producto', destacarProducto);
+      window.removeEventListener('reiniciar-tienda-kiosco', reiniciarTiendaKiosco);
     };
   }, []);
 
@@ -180,7 +192,7 @@ export default function TiendaInteractiva({
     }
   };
 
-return (
+    return (
     <section id="carta" className="w-full py-12 px-4 max-w-6xl mx-auto scroll-mt-36">
       <div
         style={{ borderColor: 'var(--color-primario-suave)' }}
@@ -274,7 +286,7 @@ return (
                   </div>
 
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                                        <div>
+                    <div>
                       <div className="flex justify-center md:grid md:grid-cols-2 items-baseline gap-2.5 md:gap-2">
                         <h3 className="font-extrabold text-lg text-[#2D232E] text-center">
                           {prod.nombre}
@@ -340,17 +352,15 @@ return (
         />
       </div>
 
-       {personalizando && (
+      {personalizando && (
         <PersonalizadorHelado
-        productoBase={personalizando.desdeCero ? null : personalizando}
-        datosIniciales={datosPersonalizador}
-        alCerrar={() => setPersonalizando(null)}
-        alConfirmar={agregarPersonalizado}
+          productoBase={personalizando.desdeCero ? null : personalizando}
+          datosIniciales={datosPersonalizador}
+          alCerrar={() => setPersonalizando(null)}
+          alConfirmar={agregarPersonalizado}
         />
-    )}
+      )}
     </section>
   );
 }
-
-
 

@@ -1,5 +1,5 @@
 /**
- * @fileoverview Endpoint seguro para decoración lateral y paleta de colores global.
+ * @fileoverview Endpoint seguro para decoración lateral, paleta de colores y modo pantalla táctil (kiosco).
  * @module app/api/decoracion/route
  */
 
@@ -44,11 +44,23 @@ export async function GET() {
       {
         tema: mapa.decoracion_lateral || 'normal',
         paleta: mapa.paleta_colores || 'frambuesa',
+        kioscoActivo: mapa.kiosco_activo === 'true',
+        cartelIzqId: mapa.kiosco_cartel_izq || '',
+        cartelDerId: mapa.kiosco_cartel_der || '',
       },
       { status: 200 }
     );
   } catch {
-    return NextResponse.json({ tema: 'normal', paleta: 'frambuesa' }, { status: 200 });
+    return NextResponse.json(
+      {
+        tema: 'normal',
+        paleta: 'frambuesa',
+        kioscoActivo: false,
+        cartelIzqId: '',
+        cartelDerId: '',
+      },
+      { status: 200 }
+    );
   }
 }
 
@@ -60,22 +72,54 @@ export async function PATCH(request) {
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
+    const ahora = new Date().toISOString();
+
     if (body.tema) {
       const tema = TEMAS_VALIDOS.includes(body.tema) ? body.tema : 'normal';
       await supabaseAdmin
         .from('configuracion_sitio')
-        .upsert({ clave: 'decoracion_lateral', valor: tema, actualizado_en: new Date().toISOString() });
+        .upsert({ clave: 'decoracion_lateral', valor: tema, actualizado_en: ahora });
     }
 
     if (body.paleta) {
       const paleta = PALETAS_VALIDAS.includes(body.paleta) ? body.paleta : 'frambuesa';
       await supabaseAdmin
         .from('configuracion_sitio')
-        .upsert({ clave: 'paleta_colores', valor: paleta, actualizado_en: new Date().toISOString() });
+        .upsert({ clave: 'paleta_colores', valor: paleta, actualizado_en: ahora });
     }
 
-    return NextResponse.json({ mensaje: 'Apariencia actualizada.' }, { status: 200 });
+    if (typeof body.kioscoActivo === 'boolean') {
+      await supabaseAdmin
+        .from('configuracion_sitio')
+        .upsert({
+          clave: 'kiosco_activo',
+          valor: body.kioscoActivo ? 'true' : 'false',
+          actualizado_en: ahora,
+        });
+    }
+
+    if (typeof body.cartelIzqId === 'string') {
+      await supabaseAdmin
+        .from('configuracion_sitio')
+        .upsert({
+          clave: 'kiosco_cartel_izq',
+          valor: body.cartelIzqId,
+          actualizado_en: ahora,
+        });
+    }
+
+    if (typeof body.cartelDerId === 'string') {
+      await supabaseAdmin
+        .from('configuracion_sitio')
+        .upsert({
+          clave: 'kiosco_cartel_der',
+          valor: body.cartelDerId,
+          actualizado_en: ahora,
+        });
+    }
+
+    return NextResponse.json({ mensaje: 'Configuración actualizada.' }, { status: 200 });
   } catch {
-    return NextResponse.json({ error: 'Error al guardar apariencia.' }, { status: 500 });
+    return NextResponse.json({ error: 'Error al guardar configuración.' }, { status: 500 });
   }
 }

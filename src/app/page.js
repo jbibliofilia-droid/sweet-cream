@@ -11,8 +11,8 @@ import BotonArmarDesdeCero from '@/components/catalogo/BotonArmarDesdeCero';
 import DecoracionLateral from '@/components/decoracion/DecoracionLateral';
 import EncabezadoHelado from '@/components/decoracion/EncabezadoHelado';
 import { supabaseAdmin } from '@/lib/supabase';
-import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin'; 
-import BovedaCierreAdmin from '@/components/decoracion/BovedaCierreAdmin';
+import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin';
+import ProtectorPantallaKiosco from '@/components/decoracion/ProtectorPantallaKiosco';
 
 export const dynamic = 'force-dynamic';
 
@@ -94,7 +94,7 @@ const PALETAS_SERVIDOR = {
     '--velo-tienda': 'rgba(0, 180, 216, 0.06)',
     '--sombra-tienda': 'none',
   },
-    sameDream: {
+  sameDream: {
     '--color-primario': '#3D3545',
     '--color-primario-suave': 'rgba(61, 53, 69, 0.16)',
     '--color-secundario': '#9A749A',
@@ -134,6 +134,9 @@ const PREGUNTAS_FRECUENTES = [
 export default async function HomePage() {
   let paletaActual = 'frambuesa';
   let temaInicial = 'normal';
+  let kioscoActivoInicial = false;
+  let cartelIzqIdInicial = '';
+  let cartelDerIdInicial = '';
   let saboresIniciales = [];
   let productosIniciales = [];
   let fotosIniciales = [];
@@ -171,6 +174,9 @@ export default async function HomePage() {
     (configDb || []).forEach((row) => {
       if (row.clave === 'paleta_colores') paletaActual = row.valor;
       if (row.clave === 'decoracion_lateral') temaInicial = row.valor;
+      if (row.clave === 'kiosco_activo') kioscoActivoInicial = row.valor === 'true';
+      if (row.clave === 'kiosco_cartel_izq') cartelIzqIdInicial = row.valor || '';
+      if (row.clave === 'kiosco_cartel_der') cartelDerIdInicial = row.valor || '';
     });
 
     saboresIniciales = (saboresDb || []).map((s) => ({
@@ -210,9 +216,9 @@ export default async function HomePage() {
     }));
   } catch {}
 
-    const estilosIniciales = PALETAS_SERVIDOR[paletaActual] || PALETAS_SERVIDOR.frambuesa;
+  const estilosIniciales = PALETAS_SERVIDOR[paletaActual] || PALETAS_SERVIDOR.frambuesa;
 
-  return (
+    return (
     <div
       id="contenedor-raiz"
       style={{ ...estilosIniciales, backgroundColor: 'var(--color-fondo)' }}
@@ -299,9 +305,6 @@ export default async function HomePage() {
         </section>
       </main>
 
-        {/* =====================================================================
-          1. ESCENA DE CIERRE PARA PC / PANTALLAS GRANDES (TIENDA RETROFUTURISTA)
-         ===================================================================== */}
       <div
         id="escena-tienda-pc"
         className="hidden md:block relative mt-20 px-2 pb-0 w-full overflow-hidden"
@@ -317,7 +320,6 @@ export default async function HomePage() {
           }}
           className="relative w-full max-w-[1320px] mx-auto aspect-video select-none"
         >
-                    {/* Fondo ilustrado de la tienda Sweet Cream adaptado en vivo a la paleta */}
           <img
             src="/images/fondo-tienda.png"
             alt="Interior retrofuturista de Sweet Cream Concepción"
@@ -325,7 +327,6 @@ export default async function HomePage() {
             className="w-full h-full object-cover transition-all duration-700"
           />
 
-          {/* Velo ambiental y resplandor neón según la temática elegida */}
           <div
             aria-hidden="true"
             style={{
@@ -335,17 +336,15 @@ export default async function HomePage() {
             className="pointer-events-none absolute inset-0 transition-all duration-700 z-10"
           />
 
-            {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
           <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[15.2%] w-[24.2%] z-20">
             <img
               id="imagen-dulce-pc"
-              src="/images/dulce.png"
+              src={paletaActual === 'sameDream' ? '/images/dulce-same-dream.png' : '/images/dulce.png'}
               alt="Dulce sosteniendo un helado Sweet Cream"
               style={{ filter: 'var(--filtro-dulce, none)' }}
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Logo interactivo en el vaso = Botón para subir */}
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
@@ -370,15 +369,13 @@ export default async function HomePage() {
             />
           </div>
 
-        {/* Panel negro mate recortado 1% arriba para fundirse sin tocar las letras */}
-          <div
+                    <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#121316',
             }}
             className="absolute right-[2.8%] top-[20.8%] w-[21.8%] h-[32.6%] z-20 rounded-2xl pl-3.5 pr-2.5 pt-2 pb-2 lg:pl-4 lg:pr-3 lg:pt-2.5 lg:pb-2.5 flex flex-col justify-between text-center text-white select-auto"
           >
-
             <div className="space-y-0.5 lg:space-y-1">
               <p className="font-extrabold text-[10.5px] lg:text-xs xl:text-sm text-[#FF758F] tracking-tight leading-tight">
                 Sweet Cream Concepción
@@ -394,10 +391,9 @@ export default async function HomePage() {
               </p>
             </div>
 
-            {/* Botones apilados con un poco más de presencia vertical */}
             <div className="flex flex-col gap-2 lg:gap-2.5 max-w-[85%] mx-auto w-full">
               <a
-                href="https://instagram.com/sweetcreamcl/?hl=es-la"
+                href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -444,10 +440,6 @@ export default async function HomePage() {
         </div>
       </div>
 
-
-    {/* =====================================================================
-          2. FOOTER CONO DE HELADO EXCLUSIVO PARA CELULARES (100% INTACTO)
-         ===================================================================== */}
       <div
         id="footer-movil"
         className="md:hidden relative mt-44 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] flex flex-col justify-end"
@@ -466,7 +458,6 @@ export default async function HomePage() {
           }}
           className="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col justify-center text-[#2D232E] pt-15 pb-7 px-4 sm:px-12 text-center rounded-t-3xl shadow-xl"
         >
-          {/* Cuello liso con doble borde tubular limpio del barquillo */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex flex-col"
@@ -494,7 +485,6 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Papel blanco */}
           <div className="relative z-10 w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-xs rounded-3xl p-6 shadow-md border border-[#C88A3B]/40 space-y-4">
             <div className="space-y-1">
               <p
@@ -558,14 +548,15 @@ export default async function HomePage() {
 
       <DecoracionLateral temaInicial={temaInicial} />
       <AccesoSecretoAdmin />
+      <ProtectorPantallaKiosco
+        activoInicial={kioscoActivoInicial}
+        productosIniciales={productosIniciales}
+        saboresIniciales={saboresIniciales}
+        cartelIzqIdInicial={cartelIzqIdInicial}
+        cartelDerIdInicial={cartelDerIdInicial}
+      />
     </div>
   );
 }
-
-
-
-
-
-
 
 
