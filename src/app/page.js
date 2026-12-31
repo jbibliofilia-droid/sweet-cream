@@ -338,7 +338,7 @@ export default async function HomePage() {
 
           {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
           <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[15.2%] w-[24.2%] z-20">
-            {/* Capa base con el color temático acentuado en cabello y ropa */}
+            {/* Capa base con el color temático (cabello, chaqueta y ambos lentes) */}
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
@@ -346,26 +346,14 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-                       {/* Capa protectora sin filtro: calibrada al milímetro a rostro, cuello, manos/muñecas y helado */}
+            {/* Capa protectora sin filtro con polígono exacto (sin maskImage): cubre frente, mejillas, cuello, manos/muñecas y helado */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
-                maskImage: [
-                  'radial-gradient(ellipse 10% 5% at 48% 20%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 13% 14% at 47.5% 37%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 12% 11% at 48.5% 47%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 14.5% 24% at 50% 72%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 22% 12% at 50% 82%, black 88%, transparent 100%)',
-                ].join(', '),
-                WebkitMaskImage: [
-                  'radial-gradient(ellipse 10% 5% at 48% 20%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 13% 14% at 47.5% 37%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 12% 11% at 48.5% 47%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 14.5% 24% at 50% 72%, black 88%, transparent 100%)',
-                  'radial-gradient(ellipse 22% 12% at 50% 82%, black 88%, transparent 100%)',
-                ].join(', '),
+                clipPath:
+                  'polygon(43% 14%, 56% 14%, 58% 22%, 41% 23%, 39% 29%, 46% 27%, 51% 27%, 60% 27%, 62% 36%, 58% 43%, 56% 50%, 58% 58%, 60% 72%, 66% 76%, 64% 91%, 36% 91%, 34% 76%, 40% 72%, 42% 58%, 44% 50%, 42% 43%, 38% 36%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
@@ -374,7 +362,7 @@ export default async function HomePage() {
             <a
               href="#contenedor-raiz"
               aria-label="Volver arriba"
-              className="pointer-events-auto group absolute z-10 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[15%] h-[15%] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
+              className="pointer-events-auto group absolute z-20 hover:z-30 left-[52%] -translate-x-1/2 bottom-[8.8%] w-[15%] h-[15%] rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95"
             >
               <img
                 src="/images/logo.png"
