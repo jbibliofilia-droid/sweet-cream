@@ -362,10 +362,10 @@ export default async function HomePage() {
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
                     {/* 1. Frente y tabique nasal estrecho (sin rozar ninguno de los dos lentes) */}
                     <path d="M 42,8 L 57,8 L 60,18 L 50.2,18 L 50.2,27.5 L 46.8,27.5 L 46.8,18 L 38,18 Z" />
-                    {/* 2. Mejillas, mentón y cuello completo (ampliado abajo a 64.5 para limpiar la clavícula derecha) */}
-                    <path d="M 33,27 L 46.8,27.5 L 50.2,27.5 L 65.5,23 L 65.5,39 L 64.5,53 L 39,53 L 35,40 Z" />
-                    {/* 3. Helado, vaso y manos (ajustado a 33.5 a la izquierda para no tocar el puño fucsia/turquesa) */}
-                    <path d="M 43,52 L 57,52 L 62,64 L 64,74 L 68,79 L 67,97 L 50,99.5 L 33,97 L 33.5,79 L 36.5,74 L 38,64 Z" />
+                    {/* 2. Mejillas, mentón y cuello completo (baja a 56 en la clavícula derecha) */}
+                    <path d="M 33,27 L 46.8,27.5 L 50.2,27.5 L 65.5,23 L 65.5,39 L 64.5,56 L 39,53 L 35,40 Z" />
+                    {/* 3. Helado, vaso y manos (entra a 35.2 a la izquierda para eliminar el hilo celeste) */}
+                    <path d="M 43,52 L 57,52 L 62,64 L 64,74 L 68,79 L 67,97 L 50,99.5 L 33,97 L 35.2,79 L 37,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
