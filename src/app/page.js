@@ -364,10 +364,10 @@ export default async function HomePage() {
                     <rect x="32.5" y="6.5" width="28" height="11.5" rx="2" />
                     {/* 1B. Tabique y aleta nasal derecha (46..50.5) */}
                     <rect x="46" y="16" width="4.5" height="14.5" rx="1.2" />
-                    {/* 2. Mejillas, mentón y cuello completo */}
-                    <path d="M 35.5,27 L 46,27.5 L 50.5,27.5 L 65.5,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, manos y muñecas limpias sin tocar puños ni cuello de polera (Y=92 centro) */}
-                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,79 L 71.5,91 L 70.5,99.5 L 57,99.5 L 57,92 L 43,92 L 43,99.5 L 29.5,99.5 L 28.5,91 L 35.5,79 L 36.5,74 L 38,64 Z" />
+                    {/* 2. Mejillas, sien derecha (67,23), mentón y cuello completo */}
+                    <path d="M 35.5,27 L 46,27.5 L 50.5,27.5 L 67,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado, manos completas (dedos hasta Y=95) y ambas muñecas hasta el borde negro (26.5..73.5) */}
+                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,79 L 73.5,83 L 73.5,99.5 L 55,99.5 L 55,95 L 45,95 L 45,99.5 L 26.5,99.5 L 26.5,83 L 35.5,79 L 36.5,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
