@@ -353,15 +353,17 @@ export default async function HomePage() {
               aria-hidden="true"
               className="w-full h-full absolute inset-0 z-10 pointer-events-none select-none"
             >
-              <defs>
+                <defs>
                 <filter id="suavizado-piel-dulce" x="-5%" y="-5%" width="110%" height="110%">
                   <feGaussianBlur stdDeviation="0.25" />
                 </filter>
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1. Frente, ceja izquierda y tabique nasal completo (desplazado a X=43..48.5 para cubrir la ceja y el puente izquierdo) */}
-                    <path d="M 41,8 L 57,8 L 60,17 L 48.2,17 L 48.8,31 L 43.2,31 L 43.5,17 L 37,17 Z" />
+                    {/* 1A. Frente completa (rectángulo simple sin cruces) */}
+                    <rect x="38" y="7" width="21" height="11" rx="3" />
+                    {/* 1B. Puente y punta de la nariz completa (cubre entre los lentes y el labio superior sin cruzarse) */}
+                    <rect x="44.5" y="16" width="6" height="16" rx="2" />
                     {/* 2. Mejillas, mentón y cuello completo */}
                     <path d="M 33,27 L 43.2,31 L 51.2,31 L 65.5,23 L 65.5,39 L 66,59 L 40.5,56 L 38.5,41 Z" />
                     {/* 3. Helado, vaso y manos (estrechado a 34..66.5 en la base para no tocar los puños turquesas) */}
