@@ -353,23 +353,22 @@ export default async function HomePage() {
               aria-hidden="true"
               className="w-full h-full absolute inset-0 z-10 pointer-events-none select-none"
             >
-                <defs>
-                <filter id="suavizado-piel-dulce" x="-5%" y="-5%" width="110%" height="110%">
-                  <feGaussianBlur stdDeviation="0.25" />
+             <defs>
+                <filter id="suavizado-piel-dulce" x="-2%" y="-2%" width="104%" height="104%">
+                  <feGaussianBlur stdDeviation="0.05" />
                 </filter>
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                   <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1A. Frente completa incluyendo sien izquierda (x=32.5) y párpado bajo ceja derecha */}
-                    <rect x="32.5" y="6.5" width="28" height="12.5" rx="2.5" />
-                    {/* 1B. Tabique nasal estrecho */}
-                    <rect x="46" y="16" width="3.8" height="14.5" rx="1.2" />
-                    {/* 2. Mejillas, mentón y cuello completo (66.5 a la derecha para limpiar borde junto al cabello) */}
-                    <path d="M 35.5,27 L 46,27.5 L 49.8,27.5 L 65.5,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, manos y muñecas completas hasta la línea negra exterior (26.5..73.5) sin tocar puños ni polera */}
-                    <path d="M 43,52 L 57,52 L 65.2,65 L 64,79 L 73.5,87 L 72.5,99.5 L 56,99.5 L 56,95 L 44,95 L 44,99.5 L 27.5,99.5 L 26.5,87 L 36,79 L 36.5,74 L 38,64 Z" />
+                    {/* 1A. Frente completa (height=11.5 para no rozar el marco superior de los lentes) */}
+                    <rect x="32.5" y="6.5" width="28" height="11.5" rx="2" />
+                    {/* 1B. Tabique y aleta nasal derecha (46..50.5) */}
+                    <rect x="46" y="16" width="4.5" height="14.5" rx="1.2" />
+                    {/* 2. Mejillas, mentón y cuello completo */}
+                    <path d="M 35.5,27 L 46,27.5 L 50.5,27.5 L 65.5,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado, manos y muñecas limpias sin tocar puños ni cuello de polera (Y=92 centro) */}
+                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,79 L 71.5,91 L 70.5,99.5 L 57,99.5 L 57,92 L 43,92 L 43,99.5 L 29.5,99.5 L 28.5,91 L 35.5,79 L 36.5,74 L 38,64 Z" />
                   </g>
-
                 </mask>
               </defs>
               <image
