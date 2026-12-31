@@ -84,10 +84,10 @@ const PALETAS_COLOR = {
     secundario: '#A855F7',
     acento: '#D946EF',
     fondo: '#F5F2F8',
-    filtroTienda: 'brightness(0.62) contrast(1.18) saturate(1.4) hue-rotate(48deg)',
-    filtroDulce: 'hue-rotate(68deg) saturate(1.5) contrast(1.08)',
-    veloTienda: 'rgba(34, 46, 50, 0.36)',
-    sombraTienda: 'inset 0 0 95px rgba(168, 85, 247, 0.38)',
+    filtroTienda: 'brightness(0.58) contrast(1.22) saturate(1.15) hue-rotate(95deg)',
+    filtroDulce: 'hue-rotate(105deg) saturate(1.35) contrast(1.06)',
+    veloTienda: 'rgba(42, 32, 58, 0.42)',
+    sombraTienda: 'inset 0 0 110px rgba(168, 85, 247, 0.45)',
   },
 };
 

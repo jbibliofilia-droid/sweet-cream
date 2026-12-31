@@ -298,16 +298,16 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora sin filtro: conserva el tono cálido natural de su rostro, cuello y manos */}
+            {/* Capa protectora sin filtro: cubre frente, rostro, cuello y ambas manos completas */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 maskImage:
-                  'radial-gradient(ellipse 14% 22% at 50% 32%, black 72%, transparent 100%), radial-gradient(ellipse 19% 16% at 50% 82%, black 70%, transparent 100%)',
+                  'radial-gradient(ellipse 24% 34% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 30% 24% at 50% 80%, black 75%, transparent 100%)',
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 14% 22% at 50% 32%, black 72%, transparent 100%), radial-gradient(ellipse 19% 16% at 50% 82%, black 70%, transparent 100%)',
+                  'radial-gradient(ellipse 24% 34% at 50% 28%, black 75%, transparent 100%), radial-gradient(ellipse 30% 24% at 50% 80%, black 75%, transparent 100%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
