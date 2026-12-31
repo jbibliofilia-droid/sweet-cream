@@ -346,26 +346,48 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* Capa protectora 1: Rostro (frente, nariz completa, mejillas y cuello sin tocar lentes ni cabello) */}
+            {/* 1. Frente (solo encima de las cejas, sin tocar los lentes) */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
-                clipPath:
-                  'polygon(44% 5%, 54% 5%, 60% 18%, 49% 18%, 48% 20%, 46% 20%, 45% 18%, 38% 18%, 34% 24%, 34% 35%, 38% 44%, 40% 53%, 57% 53%, 59% 44%, 63% 35%, 64% 26%, 61% 22%, 51% 24%, 51% 31%, 45% 31%, 45% 24%, 36% 23%)',
+                clipPath: 'polygon(44% 5%, 55% 5%, 60% 18%, 39% 18%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
 
-            {/* Capa protectora 2: Helado completo y ambas manos con todos los dedos inferiores */}
+            {/* 2. Nariz completa (puente y punta entre ambos lentes) */}
+            <img
+              src="/images/dulce.png"
+              alt=""
+              aria-hidden="true"
+              style={{
+                clipPath: 'polygon(46% 18%, 51% 18%, 52% 33%, 44% 33%)',
+              }}
+              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
+            />
+
+            {/* 3. Mejillas inferiores, labios, mentón y cuello completo */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(42% 52%, 58% 52%, 63% 63%, 65% 74%, 71% 78%, 68% 96%, 50% 99%, 32% 96%, 29% 78%, 35% 74%, 37% 63%)',
+                  'polygon(34% 33%, 64% 30%, 62% 40%, 57% 53%, 40% 53%, 36% 42%)',
+              }}
+              className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
+            />
+
+            {/* 4. Helado y manos con todos los dedos (estrechado a los costados para no tocar las mangas) */}
+            <img
+              src="/images/dulce.png"
+              alt=""
+              aria-hidden="true"
+              style={{
+                clipPath:
+                  'polygon(43% 52%, 57% 52%, 62% 64%, 64% 75%, 68% 79%, 66% 96%, 50% 99%, 34% 96%, 32% 79%, 36% 75%, 38% 64%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
