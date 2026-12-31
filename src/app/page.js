@@ -101,11 +101,11 @@ const PALETAS_SERVIDOR = {
     '--color-acento': '#B58EB5',
     '--color-fondo': '#F3F1F4',
     '--filtro-tienda':
-      'grayscale(0.25) sepia(0.32) hue-rotate(248deg) saturate(1.85) brightness(0.62) contrast(1.22)',
+      'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.45) brightness(0.58) contrast(1.22)',
     '--filtro-dulce':
-      'grayscale(0.22) sepia(0.34) hue-rotate(248deg) saturate(1.9) brightness(0.68) contrast(1.24)',
-    '--velo-tienda': 'rgba(42, 54, 54, 0.42)',
-    '--sombra-tienda': 'inset 0 0 120px rgba(154, 116, 154, 0.42)',
+      'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.65) brightness(0.66) contrast(1.25)',
+    '--velo-tienda': 'rgba(42, 54, 54, 0.35)',
+    '--sombra-tienda': 'inset 0 0 120px rgba(154, 116, 154, 0.45)',
   },
 };
 
