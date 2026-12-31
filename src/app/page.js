@@ -366,9 +366,10 @@ export default async function HomePage() {
                     {/* Mejillas, mentón y cuello completo hasta clavícula */}
                     <ellipse cx="49.5" cy="36" rx="14.5" ry="7.5" />
                     <ellipse cx="49.5" cy="48" rx="11.5" ry="7.5" />
-                    {/* Helado, vaso y manos centrales con todos los dedos (sin tocar las mangas) */}
+                    {/* Helado, vaso y manos centrales con todos los dedos (sin rozar los puños) */}
                     <ellipse cx="50" cy="70" rx="11" ry="18" />
-                    <ellipse cx="50" cy="87" rx="16.5" ry="10.5" />
+                    <ellipse cx="50" cy="87" rx="14.2" ry="10.5" />
+
 
                     {/* Muñecas descubiertas (ajustadas abajo para no tocar la chaqueta) */}
                     <ellipse cx="32.5" cy="89" rx="3.2" ry="3.8" />
