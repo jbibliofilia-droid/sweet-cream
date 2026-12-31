@@ -363,12 +363,12 @@ export default async function HomePage() {
                     {/* 1A. Frente completa y puente entrecejo */}
                     <rect x="31" y="6.5" width="27.2" height="12.5" rx="2" />
                     <rect x="44.5" y="17" width="5.2" height="3.8" rx="1" />
-                    {/* 1B. Nariz completa hasta X=58.5, Y=31.5 para eliminar el rectángulo morado bajo el lente derecho */}
+                    {/* 1B. Nariz completa hasta X=58.5, Y=31.5 */}
                     <path d="M 45.2,18 L 49.5,18 L 58.5,31.5 L 45.2,31.5 Z" />
-                    {/* 2. Mejillas, mentón y cuello completo (retraído a 65.5..62.5 a la derecha para no tocar el mechón fucsia/turquesa detrás de la argolla) */}
-                    <path d="M 35.5,27 L 45.2,28 L 58.5,29 L 65.5,24 L 65.5,38 L 62.5,43 L 64.5,58 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, manos y muñecas limpias (33.5,87 a la izquierda para eliminar el borde turquesa del puño) */}
-                    <path d="M 43,52 L 57,52 L 62.5,57.5 L 65.8,65 L 64.5,82 L 69.2,87 L 75.2,93.5 L 75.2,99.5 L 45.5,99.5 L 43.5,96.5 L 38.5,99.5 L 28,99.5 L 28.2,93 L 33.5,87 L 36.8,82.5 L 36.5,74 L 38,64 Z" />
+                    {/* 2. Mejillas (limpia triángulo bajo lente derecho y sien derecha 68.8,24..37 sin tocar mechón bajo la argolla) */}
+                    <path d="M 35.5,27 L 45.2,28 L 58.5,27 L 68.8,24 L 68.8,37 L 62.5,43 L 64.5,58 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado, pulgar derecho completo (70.5,79), muñeca izquierda limpia (32,86 -> 27.5,93) y polera inferior sin turquesa */}
+                    <path d="M 43,52 L 57,52 L 62.5,57.5 L 65.8,65 L 70.5,79 L 70.5,87 L 75.2,93.5 L 75.2,99.5 L 45.5,99.5 L 43.5,96 L 40.5,96.5 L 38.5,99.5 L 28,99.5 L 27.5,93 L 32,86 L 36.8,82.5 L 36.5,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
