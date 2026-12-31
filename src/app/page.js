@@ -102,8 +102,7 @@ const PALETAS_SERVIDOR = {
     '--color-fondo': '#F3F1F4',
     '--filtro-tienda':
       'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.45) brightness(0.58) contrast(1.22)',
-    '--filtro-dulce':
-      'grayscale(1) sepia(1) hue-rotate(252deg) saturate(1.65) brightness(0.66) contrast(1.25)',
+    '--filtro-dulce': 'brightness(0.88) contrast(1.08) saturate(0.85)',
     '--velo-tienda': 'rgba(42, 54, 54, 0.35)',
     '--sombra-tienda': 'inset 0 0 120px rgba(154, 116, 154, 0.45)',
   },
@@ -338,49 +337,13 @@ export default async function HomePage() {
 
           {/* Dulce subida exactamente hasta la primera línea horizontal superior del mesón */}
           <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[15.2%] w-[24.2%] z-20">
-            {/* Capa base con el color temático (cabello, chaqueta y ambos lentes) */}
             <img
               src="/images/dulce.png"
               alt="Dulce sosteniendo un helado Sweet Cream"
               style={{ filter: 'var(--filtro-dulce, none)' }}
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
-
-            {/* Máscara SVG única de alta precisión: piel 100% limpia (cara, cuello y manos completas) y lentes/chaqueta 100% Same Dream */}
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="w-full h-full absolute inset-0 z-10 pointer-events-none select-none"
-            >
-             <defs>
-                <filter id="suavizado-piel-dulce" x="-2%" y="-2%" width="104%" height="104%">
-                  <feGaussianBlur stdDeviation="0.05" />
-                </filter>
-                <mask id="mascara-piel-helado-dulce">
-                  <rect width="100" height="100" fill="black" />
-                    <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1A. Frente completa y puente entrecejo */}
-                    <rect x="31" y="6.5" width="27.2" height="12.5" rx="2" />
-                    <rect x="44.5" y="17" width="5.2" height="3.8" rx="1" />
-                    {/* 1B. Nariz completa (sigue el marco negro sin entrar al cristal del lente derecho) */}
-                    <path d="M 45.2,18 L 49.5,18 L 55.5,30.5 L 45.2,30.5 Z" />
-                    {/* 2. Mejillas, sien derecha completa (71.5,31) y cuello */}
-                    <path d="M 35.5,27 L 45.2,28 L 55.5,28.5 L 68,23 L 71.5,31 L 68.5,39 L 62.5,43 L 64.5,58 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, pulgar izquierdo limpio (29.5,79), manos y muñecas sin tocar puños ni polera (Y=93.5) */}
-                    <path d="M 43,52 L 57,52 L 62.5,57.5 L 65.8,65 L 70.5,79 L 70.5,87 L 72.5,93.5 L 72.5,99.5 L 45.5,99.5 L 43.5,93.5 L 38.5,93.5 L 36.5,99.5 L 29.5,99.5 L 29.5,93 L 31.5,86 L 29.5,79 L 34,74 L 38,64 Z" />
-                  </g>
-                </mask>
-              </defs>
-              <image
-                href="/images/dulce.png"
-                width="100"
-                height="100"
-                preserveAspectRatio="none"
-                mask="url(#mascara-piel-helado-dulce)"
-              />
-            </svg>
-
+            
             {/* Logo interactivo en el vaso = Botón para subir */}
             <a
               href="#contenedor-raiz"
