@@ -337,14 +337,15 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Panel negro mate fundido al 100% con el fondo oscuro de la pizarra */}
+        {/* Panel negro mate recortado 1% arriba para fundirse sin tocar las letras */}
           <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#121316',
             }}
-            className="absolute right-[2.8%] top-[19.8%] w-[21.8%] h-[33.6%] z-20 rounded-2xl pl-3.5 pr-2.5 pt-2.5 pb-2 lg:pl-4 lg:pr-3 lg:pt-3 lg:pb-2.5 flex flex-col justify-between text-center text-white select-auto"
+            className="absolute right-[2.8%] top-[20.8%] w-[21.8%] h-[32.6%] z-20 rounded-2xl pl-3.5 pr-2.5 pt-2 pb-2 lg:pl-4 lg:pr-3 lg:pt-2.5 lg:pb-2.5 flex flex-col justify-between text-center text-white select-auto"
           >
+
 
 
             <div className="space-y-0.5 lg:space-y-1">
