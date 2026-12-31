@@ -360,15 +360,16 @@ export default async function HomePage() {
                 <mask id="mascara-piel-helado-dulce">
                   <rect width="100" height="100" fill="black" />
                     <g fill="white" filter="url(#suavizado-piel-dulce)">
-                    {/* 1A. Frente completa */}
-                    <rect x="38" y="7" width="21" height="11" rx="3" />
-                    {/* 1B. Nariz completa (44.8..50.6: cubre fosa nasal derecha sin tocar lente izquierdo) */}
-                    <rect x="44.8" y="16" width="5.8" height="14.5" rx="1.5" />
-                    {/* 2. Mejillas (estrechadas a 35.5 a la izquierda para no tocar cabello) y cuello completo */}
-                    <path d="M 35.5,27 L 44.8,27.5 L 50.6,27.5 L 65.5,23 L 65.5,39 L 66,59 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, manos y ambas muñecas completas hasta la línea negra de los puños */}
-                    <path d="M 43,52 L 57,52 L 64.5,63 L 64,78 L 72.5,87 L 71.5,99.5 L 28.5,99.5 L 27.5,87 L 35.5,79 L 36.5,74 L 38,64 Z" />
+                    {/* 1A. Frente completa incluyendo sien izquierda */}
+                    <rect x="35.5" y="7" width="23.5" height="11" rx="2.5" />
+                    {/* 1B. Tabique nasal estrecho (46..49.8: cero contacto con los lentes) */}
+                    <rect x="46" y="16" width="3.8" height="14.5" rx="1.2" />
+                    {/* 2. Mejillas, mentón y cuello completo */}
+                    <path d="M 35.5,27 L 46,27.5 L 49.8,27.5 L 65.5,23 L 65.5,39 L 66,59 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado completo (65.2 a la derecha) y manos/muñecas sin tocar los puños ni la polera inferior */}
+                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,77 L 69.5,87 L 68.5,98 L 57,98 L 50,96.5 L 43,98 L 31.5,98 L 30.5,87 L 35.5,79 L 36.5,74 L 38,64 Z" />
                   </g>
+
                 </mask>
               </defs>
               <image
