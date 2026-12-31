@@ -346,36 +346,36 @@ export default async function HomePage() {
               className="w-full h-auto object-contain drop-shadow-md relative z-0 transition-all duration-700"
             />
 
-            {/* 1. Frente (solo encima de las cejas, sin tocar los lentes) */}
+            {/* 1. Frente (baja hasta 23% para cubrir la ceja izquierda completa) */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
-                clipPath: 'polygon(44% 5%, 55% 5%, 60% 18%, 39% 18%)',
+                clipPath: 'polygon(43% 5%, 56% 5%, 61% 20%, 36% 24%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
 
-            {/* 2. Nariz completa (puente y punta entre ambos lentes) */}
+            {/* 2. Nariz completa (ensanchada hasta 56% a la derecha para cubrir la fosa nasal derecha) */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
-                clipPath: 'polygon(46% 18%, 51% 18%, 52% 33%, 44% 33%)',
+                clipPath: 'polygon(46% 18%, 52% 18%, 56% 34%, 44% 34%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
 
-            {/* 3. Mejillas inferiores, labios, mentón y cuello completo */}
+            {/* 3. Mejillas completas, labios, mentón y cuello entero hasta el hombro derecho */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(34% 33%, 64% 30%, 62% 40%, 57% 53%, 40% 53%, 36% 42%)',
+                  'polygon(34% 34%, 67% 28%, 67% 39%, 63% 53%, 40% 53%, 36% 42%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
