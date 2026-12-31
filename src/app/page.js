@@ -363,12 +363,12 @@ export default async function HomePage() {
                     {/* 1A. Frente completa + puente del entrecejo hasta el marco metálico superior */}
                     <rect x="32.5" y="6.5" width="28" height="12" rx="2" />
                     <rect x="44.5" y="17" width="5" height="3.2" rx="1" />
-                    {/* 1B. Nariz completa en trapecio: sigue la diagonal hasta X=53.6 en la fosa nasal derecha sin tocar el cristal del lente */}
-                    <path d="M 45.2,18 L 49.5,18 L 53.6,30.5 L 45.2,30.5 Z" />
-                    {/* 2. Mejillas, sien derecha, mentón y cuello completo */}
-                    <path d="M 35.5,27 L 45.2,28 L 53.6,28 L 67,23 L 66.5,39 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
-                    {/* 3. Helado, manos y muñecas exactas (33.2,86 limpia la astilla celeste izquierda y 75.2 cierra el borde derecho) */}
-                    <path d="M 43,52 L 57,52 L 65.2,65 L 64.5,82 L 70.5,87 L 75.2,93.5 L 75.2,99.5 L 45.5,99.5 L 41.5,94 L 38,99.5 L 28.5,99.5 L 28.5,93.5 L 33.2,86 L 35.5,82 L 36.5,74 L 38,64 Z" />
+                    {/* 1B. Nariz completa hasta X=54.4 para cerrar la curva de la aleta nasal derecha */}
+                    <path d="M 45.2,18 L 49.5,18 L 54.4,30.5 L 45.2,30.5 Z" />
+                    {/* 2. Mejillas, sien derecha ampliada (68.2,32), mentón y cuello completo */}
+                    <path d="M 35.5,27 L 45.2,28 L 54.4,28 L 67,23 L 68.2,32 L 66.5,41 L 66.5,58 L 40.5,56 L 38.5,41 Z" />
+                    {/* 3. Helado (65.8,65), manos y muñecas limpias sin hilos turquesas en puño (34.5,85.5) ni polera (43.5,93) */}
+                    <path d="M 43,52 L 57,52 L 65.8,65 L 64.5,82 L 70.5,87 L 75.2,93.5 L 75.2,99.5 L 45.5,99.5 L 43.5,93 L 38.5,99.5 L 28.5,99.5 L 28.5,93.5 L 34.5,85.5 L 35.5,82 L 36.5,74 L 38,64 Z" />
                   </g>
                 </mask>
               </defs>
