@@ -1,5 +1,5 @@
 /**
- * @fileoverview Endpoint seguro para decoración lateral, paleta de colores y modo pantalla táctil (kiosco).
+ * @fileoverview Endpoint seguro para decoración lateral, paleta de colores y protector de pantalla kiosco (con imágenes propias).
  * @module app/api/decoracion/route
  */
 
@@ -29,6 +29,16 @@ const PALETAS_VALIDAS = [
   'sameDream',
 ];
 
+function parsearImagenesKiosco(valorCrudo) {
+  if (!valorCrudo) return [];
+  try {
+    const arr = JSON.parse(valorCrudo);
+    return Array.isArray(arr) ? arr.filter((u) => typeof u === 'string' && u.startsWith('http')) : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function GET() {
   try {
     const { data } = await supabaseAdmin
@@ -47,6 +57,8 @@ export async function GET() {
         kioscoActivo: mapa.kiosco_activo === 'true',
         cartelIzqId: mapa.kiosco_cartel_izq || '',
         cartelDerId: mapa.kiosco_cartel_der || '',
+        imagenesKiosco: parsearImagenesKiosco(mapa.kiosco_imagenes),
+        incluirFachadaBase: mapa.kiosco_incluir_fachada !== 'false',
       },
       { status: 200 }
     );
@@ -58,6 +70,8 @@ export async function GET() {
         kioscoActivo: false,
         cartelIzqId: '',
         cartelDerId: '',
+        imagenesKiosco: [],
+        incluirFachadaBase: true,
       },
       { status: 200 }
     );
@@ -118,8 +132,33 @@ export async function PATCH(request) {
         });
     }
 
+    if (Array.isArray(body.imagenesKiosco)) {
+      const limpias = body.imagenesKiosco.filter(
+        (u) => typeof u === 'string' && u.startsWith('http')
+      );
+      await supabaseAdmin
+        .from('configuracion_sitio')
+        .upsert({
+          clave: 'kiosco_imagenes',
+          valor: JSON.stringify(limpias),
+          actualizado_en: ahora,
+        });
+    }
+
+    if (typeof body.incluirFachadaBase === 'boolean') {
+      await supabaseAdmin
+        .from('configuracion_sitio')
+        .upsert({
+          clave: 'kiosco_incluir_fachada',
+          valor: body.incluirFachadaBase ? 'true' : 'false',
+          actualizado_en: ahora,
+        });
+    }
+
     return NextResponse.json({ mensaje: 'Configuración actualizada.' }, { status: 200 });
   } catch {
     return NextResponse.json({ error: 'Error al guardar configuración.' }, { status: 500 });
   }
 }
+
+

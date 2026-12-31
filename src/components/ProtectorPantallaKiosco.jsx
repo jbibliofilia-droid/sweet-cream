@@ -1,5 +1,5 @@
 /**
- * @fileoverview Protector de pantalla interactivo (modo reposo 5 min) con precios en vivo en los carteles de la fachada.
+ * @fileoverview Protector de pantalla interactivo (5 min) con carrusel de fotos del admin y precios en vivo.
  * @module components/decoracion/ProtectorPantallaKiosco
  */
 
@@ -8,6 +8,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 const TIEMPO_INACTIVIDAD_MS = 5 * 60 * 1000; // 5 minutos exactos
+const INTERVALO_CARRUSEL_MS = 10 * 1000; // Cambia de diapositiva cada 10 segundos
 
 export default function ProtectorPantallaKiosco({
   activoInicial = false,
@@ -22,6 +23,9 @@ export default function ProtectorPantallaKiosco({
   const [sabores, setSabores] = useState(saboresIniciales);
   const [cartelIzqId, setCartelIzqId] = useState(cartelIzqIdInicial);
   const [cartelDerId, setCartelDerId] = useState(cartelDerIdInicial);
+  const [imagenesCustom, setImagenesCustom] = useState([]);
+  const [incluirFachadaBase, setIncluirFachadaBase] = useState(true);
+  const [indiceSlide, setIndiceSlide] = useState(0);
 
   const temporizadorRef = useRef(null);
 
@@ -41,12 +45,21 @@ export default function ProtectorPantallaKiosco({
       }
       if (dataDeco.cartelIzqId !== undefined) setCartelIzqId(dataDeco.cartelIzqId);
       if (dataDeco.cartelDerId !== undefined) setCartelDerId(dataDeco.cartelDerId);
+      if (Array.isArray(dataDeco.imagenesKiosco)) setImagenesCustom(dataDeco.imagenesKiosco);
+      if (typeof dataDeco.incluirFachadaBase === 'boolean') {
+        setIncluirFachadaBase(dataDeco.incluirFachadaBase);
+      }
       if (dataProds.productos) setProductos(dataProds.productos);
       if (dataSabores.sabores) setSabores(dataSabores.sabores);
     } catch {}
   }, []);
 
+  useEffect(() => {
+    sincronizarDatos();
+  }, [sincronizarDatos]);
+
   const activarReposo = useCallback(() => {
+    setIndiceSlide(0);
     setEnReposo(true);
     sincronizarDatos();
     window.dispatchEvent(new CustomEvent('reiniciar-tienda-kiosco'));
@@ -86,19 +99,35 @@ export default function ProtectorPantallaKiosco({
   }, [modoKioscoActivo, enReposo, reiniciarTemporizador]);
 
   useEffect(() => {
-    const probarAhora = () => {
-      activarReposo();
-    };
+    const probarAhora = () => activarReposo();
     window.addEventListener('probar-protector-kiosco', probarAhora);
     return () => window.removeEventListener('probar-protector-kiosco', probarAhora);
   }, [activarReposo]);
 
-  const despertarPantalla = () => {
+  const slides = [];
+  if (incluirFachadaBase || imagenesCustom.length === 0) {
+    slides.push({ tipo: 'fachada' });
+  }
+  imagenesCustom.forEach((url) => {
+    slides.push({ tipo: 'custom', url });
+  });
+
+  useEffect(() => {
+    if (!enReposo || slides.length <= 1) return;
+    const intervalo = setInterval(() => {
+      setIndiceSlide((prev) => (prev + 1) % slides.length);
+    }, INTERVALO_CARRUSEL_MS);
+    return () => clearInterval(intervalo);
+  }, [enReposo, slides.length]);
+
+    const despertarPantalla = () => {
     setEnReposo(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (!enReposo) return null;
+
+  const slideActual = slides[indiceSlide % slides.length] || { tipo: 'fachada' };
 
   const prodIzquierda =
     productos.find((p) => p.id === cartelIzqId) ||
@@ -110,7 +139,7 @@ export default function ProtectorPantallaKiosco({
     productos.find((p) => p.id !== prodIzquierda?.id) ||
     productos[1];
 
-      return (
+  return (
     <div
       onClick={despertarPantalla}
       role="button"
@@ -118,101 +147,121 @@ export default function ProtectorPantallaKiosco({
       aria-label="Pantalla en reposo. Toca en cualquier lugar para iniciar tu pedido"
       className="fixed inset-0 z-[9999] bg-[#F7F3EA] overflow-hidden select-none cursor-pointer flex items-center justify-center"
     >
-      <div className="relative w-full h-full flex items-center justify-center">
-        <div className="relative w-full max-w-[177.78vh] aspect-video max-h-screen overflow-hidden shadow-2xl">
+      {slideActual.tipo === 'custom' ? (
+        <div className="relative w-full h-full flex items-center justify-center bg-black">
           <img
-            src="/images/protector-fachada.png"
-            alt="Sweet Cream Orompello 563 - Toca para pedir"
-            className="w-full h-full object-cover animate-[pulse_18s_ease-in-out_infinite] scale-[1.02]"
+            src={slideActual.url}
+            alt="Promoción Sweet Cream"
+            className="w-full h-full object-contain sm:object-cover animate-[pulse_18s_ease-in-out_infinite] scale-[1.01]"
           />
-
-          {/* CARTEL BLANCO IZQUIERDO DE LA FACHADA */}
-          {prodIzquierda && (
-            <div
-              style={{
-                left: '5.6%',
-                top: '34.2%',
-                width: '13.8%',
-                height: '38.5%',
-              }}
-              className="absolute flex flex-col items-center justify-between text-center p-1.5 sm:p-2.5 md:p-3 overflow-hidden"
-            >
-              <span
-                style={{ backgroundColor: 'var(--color-primario, #FF4D79)' }}
-                className="text-white text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs"
-              >
-                {prodIzquierda.enPromocion ? '⭐ Destacado' : 'Favorito'}
-              </span>
-
-              <div className="my-auto space-y-0.5 sm:space-y-1">
-                <p className="font-black text-[#1B263B] text-[10px] sm:text-sm md:text-base lg:text-lg leading-tight line-clamp-2">
-                  {prodIzquierda.nombre}
-                </p>
-                <p
-                  style={{ color: 'var(--color-primario, #FF4D79)' }}
-                  className="font-black text-xs sm:text-lg md:text-2xl lg:text-3xl tracking-tight leading-none"
-                >
-                  ${Number(prodIzquierda.precio).toLocaleString('es-CL')}
-                </p>
-              </div>
-
-              {prodIzquierda.aceptaJunaeb ? (
-                <span className="bg-[#00509D] text-white text-[7px] sm:text-[9px] md:text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-                  💳 JUNAEB
-                </span>
-              ) : (
-                <span className="text-[7px] sm:text-[9px] md:text-[10px] font-bold text-gray-600 uppercase">
-                  Artesanal
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* CARTEL BLANCO DERECHO DE LA FACHADA */}
-          {prodDerecha && (
-            <div
-              style={{
-                right: '5.6%',
-                top: '34.2%',
-                width: '13.8%',
-                height: '38.5%',
-              }}
-              className="absolute flex flex-col items-center justify-between text-center p-1.5 sm:p-2.5 md:p-3 overflow-hidden"
-            >
-              <span
-                style={{ backgroundColor: 'var(--color-acento, #2EC4B6)' }}
-                className="text-[#1B263B] text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs"
-              >
-                🍦 Especialidad
-              </span>
-
-              <div className="my-auto space-y-0.5 sm:space-y-1">
-                <p className="font-black text-[#1B263B] text-[10px] sm:text-sm md:text-base lg:text-lg leading-tight line-clamp-2">
-                  {prodDerecha.nombre}
-                </p>
-                <p
-                  style={{ color: 'var(--color-primario, #FF4D79)' }}
-                  className="font-black text-xs sm:text-lg md:text-2xl lg:text-3xl tracking-tight leading-none"
-                >
-                  ${Number(prodDerecha.precio).toLocaleString('es-CL')}
-                </p>
-              </div>
-
-              {sabores[0] ? (
-                <span className="text-[7px] sm:text-[9px] md:text-[10px] font-extrabold text-[#1B263B] bg-black/5 px-2 py-0.5 rounded-full line-clamp-1">
-                  Hoy: {sabores[0].nombre}
-                </span>
-              ) : (
-                <span className="text-[7px] sm:text-[9px] md:text-[10px] font-bold text-gray-600 uppercase">
-                  100% Fruta
-                </span>
-              )}
-            </div>
-          )}
         </div>
-      </div>
+      ) : (
+        <div className="relative w-full h-full flex items-center justify-center">
+          <div className="relative w-full max-w-[177.78vh] aspect-video max-h-screen overflow-hidden shadow-2xl">
+            <img
+              src="/images/protector-fachada.png"
+              alt="Sweet Cream Orompello 563 - Toca para pedir"
+              className="w-full h-full object-cover animate-[pulse_18s_ease-in-out_infinite] scale-[1.02]"
+            />
 
-      {/* BOTÓN FLOTANTE GIGANTE DE LLAMADO A LA ACCIÓN */}
+            {prodIzquierda && (
+              <div
+                style={{
+                  left: '5.6%',
+                  top: '34.2%',
+                  width: '13.8%',
+                  height: '38.5%',
+                }}
+                className="absolute flex flex-col items-center justify-between text-center p-1.5 sm:p-2.5 md:p-3 overflow-hidden"
+              >
+                <span
+                  style={{ backgroundColor: 'var(--color-primario, #FF4D79)' }}
+                  className="text-white text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs"
+                >
+                  {prodIzquierda.enPromocion ? '⭐ Destacado' : 'Favorito'}
+                </span>
+
+                <div className="my-auto space-y-0.5 sm:space-y-1">
+                  <p className="font-black text-[#1B263B] text-[10px] sm:text-sm md:text-base lg:text-lg leading-tight line-clamp-2">
+                    {prodIzquierda.nombre}
+                  </p>
+                  <p
+                    style={{ color: 'var(--color-primario, #FF4D79)' }}
+                    className="font-black text-xs sm:text-lg md:text-2xl lg:text-3xl tracking-tight leading-none"
+                  >
+                    ${Number(prodIzquierda.precio).toLocaleString('es-CL')}
+                  </p>
+                </div>
+
+                {prodIzquierda.aceptaJunaeb ? (
+                  <span className="bg-[#00509D] text-white text-[7px] sm:text-[9px] md:text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                    💳 JUNAEB
+                  </span>
+                ) : (
+                  <span className="text-[7px] sm:text-[9px] md:text-[10px] font-bold text-gray-600 uppercase">
+                    Artesanal
+                  </span>
+                )}
+              </div>
+            )}
+
+            {prodDerecha && (
+              <div
+                style={{
+                  right: '5.6%',
+                  top: '34.2%',
+                  width: '13.8%',
+                  height: '38.5%',
+                }}
+                className="absolute flex flex-col items-center justify-between text-center p-1.5 sm:p-2.5 md:p-3 overflow-hidden"
+              >
+                <span
+                  style={{ backgroundColor: 'var(--color-acento, #2EC4B6)' }}
+                  className="text-[#1B263B] text-[8px] sm:text-[10px] md:text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs"
+                >
+                  🍦 Especialidad
+                </span>
+
+                <div className="my-auto space-y-0.5 sm:space-y-1">
+                  <p className="font-black text-[#1B263B] text-[10px] sm:text-sm md:text-base lg:text-lg leading-tight line-clamp-2">
+                    {prodDerecha.nombre}
+                  </p>
+                  <p
+                    style={{ color: 'var(--color-primario, #FF4D79)' }}
+                    className="font-black text-xs sm:text-lg md:text-2xl lg:text-3xl tracking-tight leading-none"
+                  >
+                    ${Number(prodDerecha.precio).toLocaleString('es-CL')}
+                  </p>
+                </div>
+
+                {sabores[0] ? (
+                  <span className="text-[7px] sm:text-[9px] md:text-[10px] font-extrabold text-[#1B263B] bg-black/5 px-2 py-0.5 rounded-full line-clamp-1">
+                    Hoy: {sabores[0].nombre}
+                  </span>
+                ) : (
+                  <span className="text-[7px] sm:text-[9px] md:text-[10px] font-bold text-gray-600 uppercase">
+                    100% Fruta
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {slides.length > 1 && (
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/40 backdrop-blur-xs px-3 py-1.5 rounded-full pointer-events-none">
+          {slides.map((_, idx) => (
+            <span
+              key={idx}
+              className={`h-2 rounded-full transition-all ${
+                idx === indiceSlide % slides.length ? 'w-6 bg-white' : 'w-2 bg-white/50'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+
       <div className="fixed bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-xl pointer-events-none">
         <div
           style={{ backgroundColor: 'var(--color-primario, #FF4D79)' }}

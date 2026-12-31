@@ -1,5 +1,5 @@
 /**
- * @fileoverview Selector de paletas temáticas, decoración festiva y control del protector de pantalla táctil (5 min).
+ * @fileoverview Selector de paletas temáticas, decoración festiva y gestión completa del protector de pantalla táctil.
  * @module components/decoracion/AdminDecoracion
  */
 
@@ -35,6 +35,9 @@ export default function AdminDecoracion({ clave }) {
   const [kioscoActivo, setKioscoActivo] = useState(false);
   const [cartelIzqId, setCartelIzqId] = useState('');
   const [cartelDerId, setCartelDerId] = useState('');
+  const [imagenesKiosco, setImagenesKiosco] = useState([]);
+  const [incluirFachadaBase, setIncluirFachadaBase] = useState(true);
+  const [subiendoFoto, setSubiendoFoto] = useState(false);
   const [productos, setProductos] = useState([]);
   const [aviso, setAviso] = useState('');
 
@@ -49,6 +52,8 @@ export default function AdminDecoracion({ clave }) {
         setKioscoActivo(Boolean(dataDeco.kioscoActivo));
         setCartelIzqId(dataDeco.cartelIzqId || '');
         setCartelDerId(dataDeco.cartelDerId || '');
+        setImagenesKiosco(Array.isArray(dataDeco.imagenesKiosco) ? dataDeco.imagenesKiosco : []);
+        setIncluirFachadaBase(dataDeco.incluirFachadaBase !== false);
         if (dataProds.productos) setProductos(dataProds.productos);
       })
       .catch(() => {});
@@ -71,6 +76,10 @@ export default function AdminDecoracion({ clave }) {
         if (typeof payload.kioscoActivo === 'boolean') setKioscoActivo(payload.kioscoActivo);
         if (typeof payload.cartelIzqId === 'string') setCartelIzqId(payload.cartelIzqId);
         if (typeof payload.cartelDerId === 'string') setCartelDerId(payload.cartelDerId);
+        if (Array.isArray(payload.imagenesKiosco)) setImagenesKiosco(payload.imagenesKiosco);
+        if (typeof payload.incluirFachadaBase === 'boolean') {
+          setIncluirFachadaBase(payload.incluirFachadaBase);
+        }
         setAviso('¡Configuración guardada y aplicada en vivo!');
       }
     } catch {
@@ -78,7 +87,43 @@ export default function AdminDecoracion({ clave }) {
     }
   };
 
-  return (
+  const subirFotoKiosco = async (e) => {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+
+    setAviso('');
+    setSubiendoFoto(true);
+    try {
+      const formData = new FormData();
+      formData.append('clave', clave || '');
+      formData.append('archivo', archivo);
+
+      const resUpload = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const dataUpload = await resUpload.json();
+
+      if (!resUpload.ok) {
+        setAviso(dataUpload.error || 'No se pudo subir la imagen.');
+      } else if (dataUpload.url) {
+        const nuevaLista = [...imagenesKiosco, dataUpload.url];
+        await guardarAjuste({ imagenesKiosco: nuevaLista });
+      }
+    } catch {
+      setAviso('Error de red al subir la imagen.');
+    } finally {
+      setSubiendoFoto(false);
+      e.target.value = '';
+    }
+  };
+
+  const eliminarFotoKiosco = async (urlBorrar) => {
+    const nuevaLista = imagenesKiosco.filter((u) => u !== urlBorrar);
+    await guardarAjuste({ imagenesKiosco: nuevaLista });
+  };
+
+    return (
     <section className="space-y-6 min-h-[420px]">
       {aviso && (
         <p className="text-xs font-bold text-[#1034A6] bg-[#EBF0FA] p-3 rounded-xl border border-[#1034A6]/25">
@@ -96,7 +141,7 @@ export default function AdminDecoracion({ clave }) {
               Protector de Pantalla Táctil (5 min)
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Tras 5 minutos sin uso, muestra la fachada ilustrada con precios actualizados y
+              Tras 5 minutos sin uso, muestra el carrusel en reposo con precios actualizados y
               reinicia el carrito automáticamente.
             </p>
           </div>
@@ -114,7 +159,7 @@ export default function AdminDecoracion({ clave }) {
           </button>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+        <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-gray-100">
           <div>
             <label className="block text-xs font-bold text-[#1B263B] mb-1.5">
               Producto en Cartel Izquierdo de la Fachada
@@ -152,10 +197,72 @@ export default function AdminDecoracion({ clave }) {
           </div>
         </div>
 
-        <p className="text-[11px] text-gray-500">
-          💡 <strong>Nota:</strong> Los precios que se muestran en la pantalla en reposo se toman
-          directamente de la pestaña <strong>&ldquo;🍨 Carta y Toppings&rdquo;</strong>.
-        </p>
+        <div className="pt-4 border-t border-gray-100 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-extrabold text-[#1B263B]">
+                Imágenes Personalizadas del Carrusel (Opcional)
+              </h3>
+              <p className="text-[11px] text-gray-500">
+                Sube fotos o promos (JPG, PNG o WEBP, máx. 4 MB). Rotarán cada 10 segundos.
+              </p>
+            </div>
+
+            <label
+              className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 ${
+                subiendoFoto
+                  ? 'bg-gray-200 text-gray-500 cursor-wait'
+                  : 'bg-[#1034A6] hover:bg-[#0B257A] text-white shadow-xs'
+              }`}
+            >
+              <span>{subiendoFoto ? '⏳ Subiendo...' : '📸 + Subir Imagen'}</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                disabled={subiendoFoto}
+                onChange={subirFotoKiosco}
+                className="hidden"
+              />
+            </label>
+          </div>
+
+          <label className="flex items-center gap-2.5 text-xs font-bold text-[#1B263B] bg-[#F4F7FC] p-3 rounded-xl cursor-pointer">
+            <input
+              type="checkbox"
+              checked={incluirFachadaBase}
+              onChange={(e) => guardarAjuste({ incluirFachadaBase: e.target.checked })}
+              className="w-4 h-4 accent-[#1034A6] rounded cursor-pointer"
+            />
+            <span>
+              Incluir siempre la fachada ilustrada de Sweet Cream con precios en vivo
+            </span>
+          </label>
+
+          {imagenesKiosco.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              {imagenesKiosco.map((url, idx) => (
+                <div
+                  key={`${url}-${idx}`}
+                  className="relative group rounded-2xl overflow-hidden border border-[#D0DCEF] aspect-video bg-gray-100"
+                >
+                  <img
+                    src={url}
+                    alt={`Fondo kiosco ${idx + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => eliminarFotoKiosco(url)}
+                    title="Eliminar esta imagen"
+                    className="absolute top-1.5 right-1.5 bg-red-600 hover:bg-red-700 text-white text-[10px] font-black px-2 py-1 rounded-lg shadow-md cursor-pointer"
+                  >
+                    ✕ Quitar
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="bg-white p-6 rounded-3xl shadow-md border border-[#D0DCEF] space-y-4">
@@ -223,3 +330,4 @@ export default function AdminDecoracion({ clave }) {
     </section>
   );
 }
+
