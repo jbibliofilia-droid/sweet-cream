@@ -369,9 +369,10 @@ export default async function HomePage() {
                     {/* Helado, vaso y manos centrales con todos los dedos */}
                     <ellipse cx="50" cy="70" rx="11" ry="18" />
                     <ellipse cx="50" cy="87" rx="15.5" ry="10.5" />
-                    {/* Muñecas y antebrazos descubiertos (sin tocar las mangas) */}
-                    <ellipse cx="32" cy="85" rx="5.5" ry="5.5" />
-                    <ellipse cx="68" cy="85" rx="5.5" ry="5.5" />
+                    {/* Muñecas descubiertas (ajustadas abajo para no tocar la chaqueta) */}
+                    <ellipse cx="32.5" cy="89" rx="3.2" ry="3.8" />
+                    <ellipse cx="67.5" cy="89" rx="3.2" ry="3.8" />
+
                   </g>
                 </mask>
               </defs>
