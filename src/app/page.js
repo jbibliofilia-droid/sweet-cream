@@ -368,17 +368,18 @@ export default async function HomePage() {
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
 
-            {/* 3. Mejillas completas subiendo justo hasta el borde inferior de ambos lentes */}
+            {/* 3. Mejillas completas, pómulos y cuello entero */}
             <img
               src="/images/dulce.png"
               alt=""
               aria-hidden="true"
               style={{
                 clipPath:
-                  'polygon(32% 31%, 45% 36%, 54% 35%, 67% 27%, 67% 39%, 63% 53%, 40% 53%, 35% 42%)',
+                  'polygon(28% 25%, 45% 28%, 54% 27%, 72% 22%, 70% 39%, 65% 53%, 39% 53%, 33% 40%)',
               }}
               className="w-full h-auto object-contain absolute inset-0 z-10 pointer-events-none select-none"
             />
+
 
             {/* 4. Helado y manos con todos los dedos (estrechado a los costados para no tocar las mangas) */}
             <img
