@@ -18,7 +18,16 @@ const TEMAS_VALIDOS = [
   'diaFamilia',
 ];
 
-const PALETAS_VALIDAS = ['frambuesa', 'pistacho', 'mango', 'chocolate', 'arandano', 'egipcio'];
+const PALETAS_VALIDAS = [
+  'frambuesa',
+  'pistacho',
+  'mango',
+  'chocolate',
+  'arandano',
+  'egipcio',
+  'retrofuturismo',
+  'sameDream',
+];
 
 export async function GET() {
   try {
