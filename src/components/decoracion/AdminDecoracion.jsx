@@ -91,14 +91,20 @@ export default function AdminDecoracion({ clave }) {
         if (typeof payload.incluirFachadaBase === 'boolean') {
           setIncluirFachadaBase(payload.incluirFachadaBase);
         }
-        if (typeof payload.kioscoActivo === 'boolean') {
+                if (typeof payload.kioscoActivo === 'boolean') {
           setAviso(
             payload.kioscoActivo
-              ? '¡Protector de pantalla activado en los tótems!'
-              : 'Protector de pantalla desactivado.'
+              ? 'Protector de pantalla activado en los tótems'
+              : 'Protector de pantalla desactivado en los tótems.'
+          );
+        } else if (typeof payload.incluirFachadaBase === 'boolean') {
+          setAviso(
+            payload.incluirFachadaBase
+              ? 'Fachada ilustrada incluida en el carrusel.'
+              : 'Fachada ilustrada quitada del carrusel.'
           );
         } else {
-          setAviso('¡Configuración guardada y aplicada en vivo!');
+          setAviso('¡Configuración guardada!');
         }
       }
     } catch {
@@ -111,11 +117,11 @@ export default function AdminDecoracion({ clave }) {
       if (esteEquipoEsTotem) {
         localStorage.removeItem('sweetcream_terminal_kiosco');
         setEsteEquipoEsTotem(false);
-        setAviso('Esta pantalla ya no funcionará como tótem automático.');
+        setAviso('Pantalla desviculada como tótem automático.');
       } else {
         localStorage.setItem('sweetcream_terminal_kiosco', '1');
         setEsteEquipoEsTotem(true);
-        setAviso('¡Listo! Esta pantalla quedó vinculada como Tótem del local (5 min).');
+        setAviso('Pantalla desvinculada como tótem automático.');
       }
     } catch {
       setAviso('No se pudo guardar en este navegador.');
