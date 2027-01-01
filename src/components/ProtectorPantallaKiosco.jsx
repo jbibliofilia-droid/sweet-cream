@@ -7,8 +7,8 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 
-const TIEMPO_INACTIVIDAD_MS = 5 * 60 * 1000; // 5 minutos exactos
-const INTERVALO_CARRUSEL_MS = 10 * 1000; // 10 segundos por diapositiva
+const TIEMPO_INACTIVIDAD_MS = 5 * 60 * 1000;
+const INTERVALO_CARRUSEL_MS = 10 * 1000;
 
 export default function ProtectorPantallaKiosco({
   activoInicial = false,
@@ -31,7 +31,6 @@ export default function ProtectorPantallaKiosco({
 
   const temporizadorRef = useRef(null);
 
-  // Detecta si este dispositivo fue registrado como pantalla del local (?kiosco=1)
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -83,7 +82,6 @@ export default function ProtectorPantallaKiosco({
     window.dispatchEvent(new CustomEvent('reiniciar-tienda-kiosco'));
   }, [sincronizarDatos]);
 
-  // Solo corre el temporizador de 5 min si está activado en admin, es tótem (?kiosco=1) y no es celular (<768px)
   const puedeActivarAutomatico = modoKioscoActivo && esTerminalLocal;
 
   const reiniciarTemporizador = useCallback(() => {
@@ -119,7 +117,6 @@ export default function ProtectorPantallaKiosco({
     };
   }, [puedeActivarAutomatico, enReposo, reiniciarTemporizador]);
 
-  // Botón Vista Previa del Admin (funciona en cualquier dispositivo)
   useEffect(() => {
     const probarAhora = () => activarReposo();
     window.addEventListener('probar-protector-kiosco', probarAhora);
@@ -149,7 +146,7 @@ export default function ProtectorPantallaKiosco({
     setTimeout(() => {
       setEnReposo(false);
       setSaliendo(false);
-    }, 450);
+    }, 500);
   };
 
   if (!enReposo) return null;
@@ -173,10 +170,9 @@ export default function ProtectorPantallaKiosco({
       tabIndex={0}
       aria-label="Pantalla en reposo. Toca en cualquier lugar para iniciar tu pedido"
       className={`fixed inset-0 z-[999999] bg-[#F4EFE4] overflow-hidden select-none cursor-pointer flex items-center justify-center transition-all duration-500 ease-out ${
-        saliendo ? 'opacity-0 scale-105' : 'opacity-100 scale-100'
+        saliendo ? 'opacity-0 scale-110 blur-xs' : 'opacity-100 scale-100 blur-0'
       }`}
     >
-      {/* CAPAS DEL CARRUSEL CON FUNDIDO CRUZADO SUAVE (CROSSFADE 1.2s) */}
       {slides.map((slide, idx) => {
         const esActiva = idx === indiceActivo;
         return (
@@ -207,18 +203,16 @@ export default function ProtectorPantallaKiosco({
                     }`}
                   />
 
-                  {/* ==============================================================
-                      CARTEL IZQUIERDO MONOCROMÁTICO (DENTRO DEL MARCO BLANCO)
-                     ============================================================== */}
+                  {/* CARTEL IZQUIERDO MONOCROMÁTICO DENTRO DEL MARCO BLANCO */}
                   {prodIzquierda && (
                     <div
                       style={{
                         left: '6.3%',
-                        top: '33.5%',
+                        top: '29.5%',
                         width: '12.4%',
                         height: '33.5%',
                       }}
-                      className="absolute flex flex-col items-center justify-between text-center px-1.5 py-2 sm:px-2 sm:py-2.5 overflow-hidden text-[#231F20]"
+                      className="absolute flex flex-col items-center justify-between text-center px-1.5 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
                     >
                       <span className="border border-[#231F20] bg-[#231F20] text-[#F7F3EA] text-[7px] sm:text-[9px] md:text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm">
                         {prodIzquierda.enPromocion ? '★ Destacado' : 'Favorito'}
@@ -234,24 +228,22 @@ export default function ProtectorPantallaKiosco({
                         </p>
                       </div>
 
-                      <span className="border border-[#231F20]/70 text-[#231F20] text-[6.5px] sm:text-[8.5px] md:text-[9.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm">
+                      <span className="border border-[#231F20]/70 bg-[#F7F3EA]/90 text-[#231F20] text-[6.5px] sm:text-[8.5px] md:text-[9.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm">
                         {prodIzquierda.aceptaJunaeb ? 'Acepta JUNAEB' : 'Artesanal'}
                       </span>
                     </div>
                   )}
 
-                  {/* ==============================================================
-                      CARTEL DERECHO MONOCROMÁTICO (DENTRO DEL MARCO BLANCO)
-                     ============================================================== */}
+                  {/* CARTEL DERECHO MONOCROMÁTICO DENTRO DEL MARCO BLANCO */}
                   {prodDerecha && (
                     <div
                       style={{
                         right: '6.3%',
-                        top: '33.5%',
+                        top: '29.5%',
                         width: '12.4%',
                         height: '33.5%',
                       }}
-                      className="absolute flex flex-col items-center justify-between text-center px-1.5 py-2 sm:px-2 sm:py-2.5 overflow-hidden text-[#231F20]"
+                      className="absolute flex flex-col items-center justify-between text-center px-1.5 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
                     >
                       <span className="border border-[#231F20] bg-[#231F20] text-[#F7F3EA] text-[7px] sm:text-[9px] md:text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm">
                         Especialidad
@@ -267,7 +259,7 @@ export default function ProtectorPantallaKiosco({
                         </p>
                       </div>
 
-                      <span className="border border-[#231F20]/70 text-[#231F20] text-[6.5px] sm:text-[8.5px] md:text-[9.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm line-clamp-1">
+                      <span className="border border-[#231F20]/70 bg-[#F7F3EA]/90 text-[#231F20] text-[6.5px] sm:text-[8.5px] md:text-[9.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm line-clamp-1">
                         {sabores[0] ? `Hoy: ${sabores[0].nombre}` : '100% Fruta'}
                       </span>
                     </div>
@@ -279,7 +271,6 @@ export default function ProtectorPantallaKiosco({
         );
       })}
 
-      {/* INDICADORES MONOCROMÁTICOS DE DIAPOSITIVA */}
       {slides.length > 1 && (
         <div className="fixed top-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-[#231F20]/80 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-[#F7F3EA]/40 pointer-events-none">
           {slides.map((_, idx) => (
@@ -296,8 +287,8 @@ export default function ProtectorPantallaKiosco({
       {/* BOTÓN FLOTANTE MONOCROMÁTICO EN TINTA OSCURA Y CREMA */}
       <div className="fixed bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-xl pointer-events-none">
         <div
-          className={`bg-[#231F20] text-[#F7F3EA] px-6 py-4 sm:py-4.5 rounded-full shadow-[0_14px_40px_rgba(35,31,32,0.5)] border-[3px] border-[#F7F3EA] ring-2 ring-[#231F20] flex items-center justify-center gap-3.5 transition-transform duration-300 ${
-            saliendo ? 'scale-95' : 'animate-pulse'
+          className={`bg-[#231F20] text-[#F7F3EA] px-6 py-4 sm:py-4.5 rounded-full shadow-[0_14px_40px_rgba(35,31,32,0.5)] border-[3px] border-[#F7F3EA] ring-2 ring-[#231F20] flex items-center justify-center gap-3.5 transition-all duration-300 ${
+            saliendo ? 'scale-110 opacity-0' : 'animate-pulse'
           }`}
         >
           <span className="text-2xl sm:text-3xl grayscale contrast-200 brightness-125">👆</span>
