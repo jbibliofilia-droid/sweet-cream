@@ -139,7 +139,7 @@ export default function ProtectorPantallaKiosco({
     return () => clearInterval(intervalo);
   }, [enReposo, slides.length]);
 
-    const despertarPantalla = (e) => {
+     const despertarPantalla = (e) => {
     if (e) e.stopPropagation();
     if (saliendo) return;
     setSaliendo(true);
@@ -170,7 +170,7 @@ export default function ProtectorPantallaKiosco({
       tabIndex={0}
       aria-label="Pantalla en reposo. Toca en cualquier lugar para iniciar tu pedido"
       className={`fixed inset-0 z-[999999] bg-[#F4EFE4] overflow-hidden select-none cursor-pointer flex items-center justify-center transition-all duration-500 ease-out ${
-        saliendo ? 'opacity-0 scale-110 blur-xs' : 'opacity-100 scale-100 blur-0'
+        saliendo ? 'opacity-0 scale-105' : 'opacity-100 scale-100'
       }`}
     >
       {slides.map((slide, idx) => {
@@ -187,20 +187,17 @@ export default function ProtectorPantallaKiosco({
                 <img
                   src={slide.url}
                   alt="Promoción Sweet Cream"
-                  className={`w-full h-full object-contain sm:object-cover transition-transform duration-[10000ms] ease-linear ${
-                    esActiva ? 'scale-105' : 'scale-100'
-                  }`}
+                  className="w-full h-full object-contain"
                 />
               </div>
             ) : (
-              <div className="relative w-full h-full flex items-center justify-center">
-                <div className="relative w-full max-w-[177.78vh] aspect-video max-h-screen overflow-hidden shadow-2xl">
+              <div className="relative w-full h-full flex items-center justify-center p-0">
+                {/* Contenedor exacto 16:9 que siempre muestra el 100% de la imagen sin recortar arriba ni a los lados */}
+                <div className="relative w-full max-w-[177.78vh] aspect-video max-h-screen overflow-hidden">
                   <img
                     src="/images/protector-fachada.png"
                     alt="Sweet Cream Orompello 563 - Toca para pedir"
-                    className={`w-full h-full object-cover transition-transform duration-[10000ms] ease-linear ${
-                      esActiva ? 'scale-[1.03]' : 'scale-100'
-                    }`}
+                    className="w-full h-full object-contain"
                   />
 
                   {/* CARTEL IZQUIERDO MONOCROMÁTICO DENTRO DEL MARCO BLANCO */}
@@ -284,11 +281,10 @@ export default function ProtectorPantallaKiosco({
         </div>
       )}
 
-      {/* BOTÓN FLOTANTE MONOCROMÁTICO EN TINTA OSCURA Y CREMA */}
       <div className="fixed bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-xl pointer-events-none">
         <div
           className={`bg-[#231F20] text-[#F7F3EA] px-6 py-4 sm:py-4.5 rounded-full shadow-[0_14px_40px_rgba(35,31,32,0.5)] border-[3px] border-[#F7F3EA] ring-2 ring-[#231F20] flex items-center justify-center gap-3.5 transition-all duration-300 ${
-            saliendo ? 'scale-110 opacity-0' : 'animate-pulse'
+            saliendo ? 'scale-105 opacity-0' : 'animate-pulse'
           }`}
         >
           <span className="text-2xl sm:text-3xl grayscale contrast-200 brightness-125">👆</span>
