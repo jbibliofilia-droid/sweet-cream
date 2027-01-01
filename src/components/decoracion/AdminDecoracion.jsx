@@ -176,7 +176,7 @@ export default function AdminDecoracion({ clave }) {
             <button
               type="button"
               onClick={abrirVistaPrevia}
-              className="w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold bg-[#FFB800] hover:bg-[#E5A600] text-[#1B263B] shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full md:w-48 h-11 px-5 rounded-xl text-xs font-extrabold bg-[#1034A6] hover:bg-[#0B257A] text-white shadow-xs transition cursor-pointer flex items-center justify-center gap-2"
             >
               <span>👁</span>
               <span>Vista Previa</span>
@@ -185,10 +185,10 @@ export default function AdminDecoracion({ clave }) {
             <button
               type="button"
               onClick={() => guardarAjuste({ kioscoActivo: !kioscoActivo })}
-              className={`w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`w-full md:w-48 h-11 px-5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 ${
                 kioscoActivo
-                  ? 'bg-[#1034A6] text-white shadow-md'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
+                  : 'bg-[#F1F5F9] hover:bg-slate-200 text-[#1034A6]'
               }`}
             >
               <span>{kioscoActivo ? '🟢 Activado' : '⚪ Desactivado'}</span>
@@ -246,7 +246,7 @@ export default function AdminDecoracion({ clave }) {
             </div>
 
             <label
-              className={`w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 shrink-0 ${
+              className={`w-full md:w-48 h-11 px-5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shrink-0 ${
                 subiendoFoto
                   ? 'bg-gray-200 text-gray-500 cursor-wait'
                   : 'bg-[#1034A6] hover:bg-[#0B257A] text-white shadow-xs'
@@ -310,16 +310,15 @@ export default function AdminDecoracion({ clave }) {
                 Actívalo únicamente en los monitores o tótems instalados dentro de la heladería y
                 pulsa <strong>F11</strong> para obtener la pantalla completa.
               </p>
-
             </div>
 
             <button
               type="button"
               onClick={alternarRegistroTotem}
-              className={`w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 ${
+              className={`w-full sm:w-auto h-11 px-5 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 flex items-center justify-center gap-2 ${
                 esteEquipoEsTotem
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                  : 'bg-[#1B263B] hover:bg-[#1034A6] text-white shadow-xs'
+                  : 'bg-[#1034A6] hover:bg-[#0B257A] text-white shadow-xs'
               }`}
             >
               {esteEquipoEsTotem
