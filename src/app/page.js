@@ -305,7 +305,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <div
+            <div
         id="escena-tienda-pc"
         className="hidden md:block relative mt-20 px-2 pb-0 w-full overflow-hidden"
       >
@@ -369,7 +369,7 @@ export default async function HomePage() {
             />
           </div>
 
-                    <div
+          <div
             style={{
               transform: 'rotate(-5.2deg) skewY(-0.5deg)',
               backgroundColor: '#121316',
@@ -421,8 +421,8 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="pt-3 border-t border-gray-200 flex flex-col items-center gap-1.5 w-full">
-              <p className="text-[11px] text-gray-600 font-semibold leading-none">
+            <div className="pt-2 lg:pt-2.5 border-t border-white/15 flex flex-col items-center gap-1 w-full">
+              <p className="text-[8px] lg:text-[9.5px] text-white/75 leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
               <span
@@ -430,7 +430,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
                 }}
-                className="inline-flex items-center justify-center gap-1 border border-slate-300 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-sm whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 border border-white/80 px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full text-[7px] lg:text-[8.5px] xl:text-[9.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
               >
                 Desarrollado por{' '}
                 <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
@@ -439,8 +439,7 @@ export default async function HomePage() {
           </div>
         </div>
       </div>
-
-      <div
+            <div
         id="footer-movil"
         className="md:hidden relative mt-44 px-2 sm:px-6 pb-0 w-full min-h-[calc(100dvh-156px)] flex flex-col justify-end"
       >
@@ -506,7 +505,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
               <a
-                href="https://instagram.com/sweetcreamcl/?hl=es-la"
+                href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -534,12 +533,19 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="pt-1.5 border-t border-white/15 flex flex-col items-center gap-1 w-full">
-              <p className="text-[8.5px] lg:text-[10.5px] xl:text-[11px] text-white/75 leading-none">
+            <div className="pt-3 border-t border-gray-200 flex flex-col items-center gap-1.5 w-full">
+              <p className="text-[11px] text-gray-600 font-semibold leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
-              <span className="inline-flex items-center justify-center gap-1 bg-white/10 border border-white/25 px-3 py-0.5 lg:px-3.5 lg:py-1 rounded-full text-[7.5px] lg:text-[9.5px] xl:text-[10.5px] font-extrabold tracking-wider uppercase text-white whitespace-nowrap">
-                Desarrollado por <strong className="text-[#FFB800]">TECHNIUM</strong>
+              <span
+                style={{
+                  backgroundImage:
+                    'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
+                }}
+                className="inline-flex items-center justify-center gap-1 border border-slate-300 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-sm whitespace-nowrap"
+              >
+                Desarrollado por{' '}
+                <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
               </span>
             </div>
           </div>
@@ -558,5 +564,6 @@ export default async function HomePage() {
     </div>
   );
 }
+
 
 
