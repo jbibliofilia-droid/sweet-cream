@@ -1,5 +1,5 @@
 /**
- * @fileoverview Protector de pantalla interactivo (5 min) exclusivo para tótems (?kiosco=1), con estilo tinta monocromático y transiciones suaves.
+ * @fileoverview Protector de pantalla interactivo (5 min) exclusivo para tótems, sin caché y resistente a vibraciones de mouse.
  * @module components/decoracion/ProtectorPantallaKiosco
  */
 
@@ -7,8 +7,8 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 
-const TIEMPO_INACTIVIDAD_MS = 5 * 60 * 1000;
-const INTERVALO_CARRUSEL_MS = 10 * 1000;
+const TIEMPO_INACTIVIDAD_MS = 5 * 60 * 1000; // 5 minutos exactos
+const INTERVALO_CARRUSEL_MS = 10 * 1000; // 10 segundos por diapositiva
 
 export default function ProtectorPantallaKiosco({
   activoInicial = false,
@@ -31,7 +31,7 @@ export default function ProtectorPantallaKiosco({
 
   const temporizadorRef = useRef(null);
 
-  useEffect(() => {
+  const verificarTerminalLocal = useCallback(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       const flagUrl = params.get('kiosco');
@@ -42,15 +42,19 @@ export default function ProtectorPantallaKiosco({
       }
       const guardado = localStorage.getItem('sweetcream_terminal_kiosco') === '1';
       setEsTerminalLocal(guardado);
-    } catch {}
+      return guardado;
+    } catch {
+      return false;
+    }
   }, []);
 
   const sincronizarDatos = useCallback(async () => {
+    verificarTerminalLocal();
     try {
       const [resDeco, resProds, resSabores] = await Promise.all([
-        fetch('/api/decoracion'),
-        fetch('/api/productos'),
-        fetch('/api/sabores'),
+        fetch('/api/decoracion', { cache: 'no-store' }),
+        fetch('/api/productos', { cache: 'no-store' }),
+        fetch('/api/sabores', { cache: 'no-store' }),
       ]);
       const dataDeco = await resDeco.json();
       const dataProds = await resProds.json();
@@ -68,12 +72,15 @@ export default function ProtectorPantallaKiosco({
       if (dataProds.productos) setProductos(dataProds.productos);
       if (dataSabores.sabores) setSabores(dataSabores.sabores);
     } catch {}
-  }, []);
+  }, [verificarTerminalLocal]);
 
-    useEffect(() => {
+  useEffect(() => {
     sincronizarDatos();
     const imgPrecarga = new window.Image();
     imgPrecarga.src = '/images/protector-fachada.png';
+
+    const syncPeriodico = setInterval(sincronizarDatos, 30000);
+    return () => clearInterval(syncPeriodico);
   }, [sincronizarDatos]);
 
   const activarReposo = useCallback(() => {
@@ -104,7 +111,8 @@ export default function ProtectorPantallaKiosco({
 
     reiniciarTemporizador();
 
-    const eventosActividad = ['pointerdown', 'touchstart', 'mousemove', 'keydown', 'scroll'];
+    // Solo actividad real (sin mousemove para evitar reinicios por microvibración del sensor óptico)
+    const eventosActividad = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
     const manejarActividad = () => {
       if (!enReposo) reiniciarTemporizador();
     };
