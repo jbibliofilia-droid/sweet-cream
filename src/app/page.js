@@ -13,8 +13,8 @@ import EncabezadoHelado from '@/components/decoracion/EncabezadoHelado';
 import { supabaseAdmin } from '@/lib/supabase';
 import AccesoSecretoAdmin from '@/components/decoracion/AccesoSecretoAdmin';
 import ProtectorPantallaKiosco from '@/components/decoracion/ProtectorPantallaKiosco';
-
 export const dynamic = 'force-dynamic';
+export const revalidate = 0; 
 
 const PALETAS_SERVIDOR = {
   frambuesa: {
@@ -393,7 +393,7 @@ export default async function HomePage() {
 
             <div className="flex flex-col gap-2 lg:gap-2.5 max-w-[85%] mx-auto w-full">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/sweetcreamcl/?hl=es-la"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
