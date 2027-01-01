@@ -40,9 +40,14 @@ export default function AdminDecoracion({ clave }) {
   const [incluirFachadaBase, setIncluirFachadaBase] = useState(true);
   const [subiendoFoto, setSubiendoFoto] = useState(false);
   const [productos, setProductos] = useState([]);
+  const [esteEquipoEsTotem, setEsteEquipoEsTotem] = useState(false);
   const [aviso, setAviso] = useState('');
 
   useEffect(() => {
+    try {
+      setEsteEquipoEsTotem(localStorage.getItem('sweetcream_terminal_kiosco') === '1');
+    } catch {}
+
     Promise.all([fetch('/api/decoracion'), fetch('/api/productos')])
       .then(async ([resDeco, resProds]) => {
         const dataDeco = await resDeco.json();
@@ -85,6 +90,22 @@ export default function AdminDecoracion({ clave }) {
       }
     } catch {
       setAviso('Error de conexión.');
+    }
+  };
+
+  const alternarRegistroTotem = () => {
+    try {
+      if (esteEquipoEsTotem) {
+        localStorage.removeItem('sweetcream_terminal_kiosco');
+        setEsteEquipoEsTotem(false);
+        setAviso('Esta pantalla ya no funcionará como tótem automático.');
+      } else {
+        localStorage.setItem('sweetcream_terminal_kiosco', '1');
+        setEsteEquipoEsTotem(true);
+        setAviso('¡Listo! Esta pantalla quedó vinculada como Tótem del local (5 min).');
+      }
+    } catch {
+      setAviso('No se pudo guardar en este navegador.');
     }
   };
 
@@ -151,7 +172,6 @@ export default function AdminDecoracion({ clave }) {
             </p>
           </div>
 
-          {/* Botones con tamaño uniforme: 2 columnas iguales en móvil, ancho fijo idéntico en PC */}
           <div className="grid grid-cols-2 md:flex items-center gap-2.5 w-full md:w-auto shrink-0">
             <button
               type="button"
@@ -214,7 +234,7 @@ export default function AdminDecoracion({ clave }) {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-gray-100 space-y-3">
+                <div className="pt-4 border-t border-gray-100 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="text-center md:text-left">
               <h3 className="text-sm font-extrabold text-[#1B263B]">
@@ -225,7 +245,6 @@ export default function AdminDecoracion({ clave }) {
               </p>
             </div>
 
-            {/* En PC mide exactamente lo mismo (md:w-44 h-11) que Vista Previa y Activado */}
             <label
               className={`w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 shrink-0 ${
                 subiendoFoto
@@ -281,11 +300,31 @@ export default function AdminDecoracion({ clave }) {
             </div>
           )}
 
-          <p className="text-[11px] text-gray-600 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">
-            🖥️ <strong>Configurar pantallas del local:</strong> Abre la tienda en cada tótem con{' '}
-            <code className="font-mono font-bold text-[#1034A6]">/?kiosco=1</code> al final de la
-            URL para activar el modo automático de 5 min solo en esos equipos.
-          </p>
+          {/* BOTÓN DE UN CLIC PARA VINCULAR/DESVINCULAR ESTE DISPOSITIVO COMO TÓTEM */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
+            <div className="text-center sm:text-left">
+              <p className="text-xs font-extrabold text-[#1B263B]">
+                Registro de esta pantalla táctil
+              </p>
+              <p className="text-[11px] text-gray-600">
+                Actívalo únicamente en los monitores o tótems instalados dentro de la heladería.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={alternarRegistroTotem}
+              className={`w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 ${
+                esteEquipoEsTotem
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
+                  : 'bg-[#1B263B] hover:bg-[#1034A6] text-white shadow-xs'
+              }`}
+            >
+              {esteEquipoEsTotem
+                ? '✅ Tótem Vinculado (Desvincular)'
+                : '🖥️ Vincular esta pantalla como Tótem'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -356,4 +395,5 @@ export default function AdminDecoracion({ clave }) {
     </section>
   );
 }
+
 
