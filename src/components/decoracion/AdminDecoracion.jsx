@@ -188,7 +188,7 @@ export default function AdminDecoracion({ clave }) {
               className={`w-full md:w-48 h-11 px-5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 ${
                 kioscoActivo
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                  : 'bg-[#F1F5F9] hover:bg-slate-200 text-[#1034A6]'
+                  : 'bg-[#EBF0FA] hover:bg-[#DCE5F7] text-[#1034A6]'
               }`}
             >
               <span>{kioscoActivo ? '🟢 Activado' : '⚪ Desactivado'}</span>
