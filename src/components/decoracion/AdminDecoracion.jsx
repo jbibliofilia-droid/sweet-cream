@@ -65,6 +65,13 @@ export default function AdminDecoracion({ clave }) {
       .catch(() => {});
   }, []);
 
+    useEffect(() => {
+    if (!aviso) return;
+    const timer = setTimeout(() => setAviso(''), 3000);
+    return () => clearTimeout(timer);
+  }, [aviso]);
+
+
   const guardarAjuste = async (payload) => {
     setAviso('');
     try {
@@ -152,9 +159,10 @@ export default function AdminDecoracion({ clave }) {
     return (
     <section className="space-y-6 min-h-[420px]">
       {aviso && (
-        <p className="w-full text-xs font-bold text-[#1034A6] bg-[#EBF0FA] px-4 py-3 rounded-xl border border-[#1034A6]/25">
-          {aviso}
-        </p>
+        <div className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#1034A6] text-white text-xs font-extrabold px-4 py-3.5 rounded-2xl shadow-xl border border-white/20 flex items-center gap-2.5">
+          <span>✅</span>
+          <span>{aviso}</span>
+        </div>
       )}
 
       <div className="bg-white p-6 rounded-3xl shadow-md border-2 border-[#1034A6]/30 space-y-5">
