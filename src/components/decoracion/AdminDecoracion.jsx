@@ -121,7 +121,7 @@ export default function AdminDecoracion({ clave }) {
       } else {
         localStorage.setItem('sweetcream_terminal_kiosco', '1');
         setEsteEquipoEsTotem(true);
-        setAviso('Pantalla desvinculada como tótem automático.');
+        setAviso('Pantalla vinculada como tótem automático.');
       }
     } catch {
       setAviso('No se pudo guardar en este navegador.');
