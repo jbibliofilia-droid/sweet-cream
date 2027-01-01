@@ -16,6 +16,7 @@ export default function ProtectorPantallaKiosco({
   saboresIniciales = [],
   cartelIzqIdInicial = '',
   cartelDerIdInicial = '',
+  soloVistaPrevia = false,
 }) {
   const [modoKioscoActivo, setModoKioscoActivo] = useState(activoInicial);
   const [esTerminalLocal, setEsTerminalLocal] = useState(false);
@@ -91,7 +92,7 @@ export default function ProtectorPantallaKiosco({
     window.dispatchEvent(new CustomEvent('reiniciar-tienda-kiosco'));
   }, [sincronizarDatos]);
 
-  const puedeActivarAutomatico = modoKioscoActivo && esTerminalLocal;
+  const puedeActivarAutomatico = !soloVistaPrevia && modoKioscoActivo && esTerminalLocal;
 
   const reiniciarTemporizador = useCallback(() => {
     if (temporizadorRef.current) clearTimeout(temporizadorRef.current);
@@ -111,7 +112,6 @@ export default function ProtectorPantallaKiosco({
 
     reiniciarTemporizador();
 
-    // Solo actividad real (sin mousemove para evitar reinicios por microvibración del sensor óptico)
     const eventosActividad = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
     const manejarActividad = () => {
       if (!enReposo) reiniciarTemporizador();

@@ -404,8 +404,7 @@ export default function AdminDecoracion({ clave }) {
           })}
         </div>
       </div>
-
-      <ProtectorPantallaKiosco activoInicial={kioscoActivo} />
+      <ProtectorPantallaKiosco activoInicial={kioscoActivo} soloVistaPrevia={true} />
     </section>
   );
 }
