@@ -65,15 +65,13 @@ export default function AdminDecoracion({ clave }) {
       .catch(() => {});
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     if (!aviso) return;
     const timer = setTimeout(() => setAviso(''), 3000);
     return () => clearTimeout(timer);
   }, [aviso]);
 
-
   const guardarAjuste = async (payload) => {
-    setAviso('');
     try {
       const res = await fetch('/api/decoracion', {
         method: 'PATCH',
@@ -120,7 +118,6 @@ export default function AdminDecoracion({ clave }) {
     const archivo = e.target.files?.[0];
     if (!archivo) return;
 
-    setAviso('');
     setSubiendoFoto(true);
     try {
       const formData = new FormData();
