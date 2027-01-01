@@ -430,7 +430,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
                 }}
-                className="inline-flex items-center justify-center gap-1 border border-slate-300 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-xs whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 border border-slate-300 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-sm whitespace-nowrap"
               >
                 Desarrollado por{' '}
                 <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
