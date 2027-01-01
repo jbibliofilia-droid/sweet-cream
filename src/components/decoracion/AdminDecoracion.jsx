@@ -137,39 +137,41 @@ export default function AdminDecoracion({ clave }) {
       )}
 
       <div className="bg-white p-6 rounded-3xl shadow-md border-2 border-[#1034A6]/30 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="text-center sm:text-left">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1034A6]">
-              Autoatención en Local
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="text-center md:text-left">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#1034A6]">
+              Rotación cada 5 min
             </span>
             <h2 className="text-xl font-bold text-[#1B263B]">
-              Protector de Pantalla Táctil (5 min)
+              Protector de Pantalla Táctil
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Tras 5 minutos sin uso, muestra el carrusel en reposo con precios actualizados y
-              reinicia el carrito automáticamente.
+              Tras 5 minutos sin uso en los tótems del local, muestra el carrusel en reposo con
+              precios actualizados y reinicia el carrito.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0">
+          {/* Botones con tamaño uniforme: 2 columnas iguales en móvil, ancho fijo idéntico en PC */}
+          <div className="grid grid-cols-2 md:flex items-center gap-2.5 w-full md:w-auto shrink-0">
             <button
               type="button"
               onClick={abrirVistaPrevia}
-              className="px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-[#FFB800] hover:bg-[#E5A600] text-[#1B263B] shadow-xs transition cursor-pointer"
+              className="w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold bg-[#FFB800] hover:bg-[#E5A600] text-[#1B263B] shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
             >
-              👁 Vista Previa
+              <span>👁</span>
+              <span>Vista Previa</span>
             </button>
 
             <button
               type="button"
               onClick={() => guardarAjuste({ kioscoActivo: !kioscoActivo })}
-              className={`px-5 py-2.5 rounded-2xl text-xs font-extrabold transition cursor-pointer ${
+              className={`w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 kioscoActivo
                   ? 'bg-[#1034A6] text-white shadow-md'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
-              {kioscoActivo ? '🟢 Activado en Tienda' : '⚪ Desactivado'}
+              <span>{kioscoActivo ? '🟢 Activado' : '⚪ Desactivado'}</span>
             </button>
           </div>
         </div>
@@ -213,8 +215,8 @@ export default function AdminDecoracion({ clave }) {
         </div>
 
         <div className="pt-4 border-t border-gray-100 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="text-center md:text-left">
               <h3 className="text-sm font-extrabold text-[#1B263B]">
                 Imágenes Personalizadas del Carrusel (Opcional)
               </h3>
@@ -223,8 +225,9 @@ export default function AdminDecoracion({ clave }) {
               </p>
             </div>
 
+            {/* En PC mide exactamente lo mismo (md:w-44 h-11) que Vista Previa y Activado */}
             <label
-              className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 ${
+              className={`w-full md:w-44 h-11 px-4 rounded-2xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 shrink-0 ${
                 subiendoFoto
                   ? 'bg-gray-200 text-gray-500 cursor-wait'
                   : 'bg-[#1034A6] hover:bg-[#0B257A] text-white shadow-xs'
@@ -277,6 +280,12 @@ export default function AdminDecoracion({ clave }) {
               ))}
             </div>
           )}
+
+          <p className="text-[11px] text-gray-600 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">
+            🖥️ <strong>Configurar pantallas del local:</strong> Abre la tienda en cada tótem con{' '}
+            <code className="font-mono font-bold text-[#1034A6]">/?kiosco=1</code> al final de la
+            URL para activar el modo automático de 5 min solo en esos equipos.
+          </p>
         </div>
       </div>
 
@@ -342,7 +351,8 @@ export default function AdminDecoracion({ clave }) {
           })}
         </div>
       </div>
-        <ProtectorPantallaKiosco activoInicial={kioscoActivo} />
+
+      <ProtectorPantallaKiosco activoInicial={kioscoActivo} />
     </section>
   );
 }

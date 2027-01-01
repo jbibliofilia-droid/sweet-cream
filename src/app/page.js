@@ -421,8 +421,8 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="pt-2 lg:pt-2.5 border-t border-white/15 flex flex-col items-center gap-1 w-full">
-              <p className="text-[8px] lg:text-[9.5px] text-white/75 leading-none">
+            <div className="pt-3 border-t border-gray-200 flex flex-col items-center gap-1.5 w-full">
+              <p className="text-[11px] text-gray-600 font-semibold leading-none">
                 © {new Date().getFullYear()} Sweet Cream Concepción.
               </p>
               <span
@@ -430,7 +430,7 @@ export default async function HomePage() {
                   backgroundImage:
                     'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
                 }}
-                className="inline-flex items-center justify-center gap-1 border border-white/80 px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full text-[7px] lg:text-[8.5px] xl:text-[9.5px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-md whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 border border-slate-300 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase text-[#1E293B] shadow-xs whitespace-nowrap"
               >
                 Desarrollado por{' '}
                 <strong className="text-[#1034A6] font-black">TECHNIUM</strong>
@@ -506,7 +506,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/sweetcreamcl/?hl=es-la"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
