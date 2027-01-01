@@ -307,8 +307,10 @@ export default function AdminDecoracion({ clave }) {
                 Registro de esta pantalla táctil
               </p>
               <p className="text-[11px] text-gray-600">
-                Actívalo únicamente en los monitores o tótems instalados dentro de la heladería.
+                Actívalo únicamente en los monitores o tótems instalados dentro de la heladería y
+                pulsa <strong>F11</strong> para obtener la pantalla completa.
               </p>
+
             </div>
 
             <button
