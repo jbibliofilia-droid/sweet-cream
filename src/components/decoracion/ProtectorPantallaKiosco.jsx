@@ -70,8 +70,10 @@ export default function ProtectorPantallaKiosco({
     } catch {}
   }, []);
 
-  useEffect(() => {
+    useEffect(() => {
     sincronizarDatos();
+    const imgPrecarga = new window.Image();
+    imgPrecarga.src = '/images/protector-fachada.png';
   }, [sincronizarDatos]);
 
   const activarReposo = useCallback(() => {

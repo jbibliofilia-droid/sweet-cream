@@ -149,13 +149,16 @@ export default function AdminDecoracion({ clave }) {
     window.dispatchEvent(new CustomEvent('probar-protector-kiosco'));
   };
 
-    return (
+      return (
     <section className="space-y-6 min-h-[420px]">
-      {aviso && (
-        <p className="text-xs font-bold text-[#1034A6] bg-[#EBF0FA] p-3 rounded-xl border border-[#1034A6]/25">
-          {aviso}
-        </p>
-      )}
+      {/* Espacio reservado fijo para que al aparecer el aviso no empuje ni haga saltar la pantalla */}
+      <div className="min-h-[44px] flex items-center">
+        {aviso && (
+          <p className="w-full text-xs font-bold text-[#1034A6] bg-[#EBF0FA] px-4 py-3 rounded-xl border border-[#1034A6]/25 transition-opacity duration-200">
+            {aviso}
+          </p>
+        )}
+      </div>
 
       <div className="bg-white p-6 rounded-3xl shadow-md border-2 border-[#1034A6]/30 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -176,7 +179,7 @@ export default function AdminDecoracion({ clave }) {
             <button
               type="button"
               onClick={abrirVistaPrevia}
-              className="w-full md:w-48 h-11 px-5 rounded-xl text-xs font-extrabold bg-[#1034A6] hover:bg-[#0B257A] text-white shadow-xs transition cursor-pointer flex items-center justify-center gap-2"
+              className="w-full md:w-48 h-12 px-5 rounded-xl text-xs font-extrabold bg-[#1034A6] hover:bg-[#0B257A] text-white border-0 shadow-xs transition cursor-pointer flex items-center justify-center gap-2"
             >
               <span>👁</span>
               <span>Vista Previa</span>
@@ -185,7 +188,7 @@ export default function AdminDecoracion({ clave }) {
             <button
               type="button"
               onClick={() => guardarAjuste({ kioscoActivo: !kioscoActivo })}
-              className={`w-full md:w-48 h-11 px-5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 ${
+              className={`w-full md:w-48 h-12 px-5 rounded-xl text-xs font-extrabold border-0 transition cursor-pointer flex items-center justify-center gap-2 ${
                 kioscoActivo
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
                   : 'bg-[#EBF0FA] hover:bg-[#DCE5F7] text-[#1034A6]'
