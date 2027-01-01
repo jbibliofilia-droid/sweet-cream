@@ -203,9 +203,9 @@ export default function ProtectorPantallaKiosco({
                   <div
                     style={{
                       left: '7.8%',
-                      top: '28.2%',
+                      top: '31%',
                       width: '10.8%',
-                      height: '31.5%',
+                      height: '33%',
                     }}
                     className="absolute flex flex-col items-center justify-between text-center px-1 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
                   >
@@ -234,9 +234,9 @@ export default function ProtectorPantallaKiosco({
                   <div
                     style={{
                       right: '7.8%',
-                      top: '28.2%',
+                      top: '31%',
                       width: '10.8%',
-                      height: '31.5%',
+                      height: '33%',
                     }}
                     className="absolute flex flex-col items-center justify-between text-center px-1 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
                   >
