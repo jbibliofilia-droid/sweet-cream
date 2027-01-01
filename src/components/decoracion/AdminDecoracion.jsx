@@ -155,12 +155,12 @@ export default function AdminDecoracion({ clave }) {
 
     return (
     <section className="space-y-6 min-h-[420px]">
-      {aviso && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#1034A6] text-white text-xs font-extrabold px-4 py-3.5 rounded-2xl shadow-xl border border-white/20 flex items-center gap-2.5">
+    {aviso && (
+        <div className="fixed top-5 right-5 z-50 max-w-sm bg-[#1034A6] text-white text-xs font-extrabold px-4 py-3.5 rounded-2xl shadow-xl border border-white/20 flex items-center gap-2.5">
           <span>✅</span>
           <span>{aviso}</span>
         </div>
-      )}
+    )}
 
       <div className="bg-white p-6 rounded-3xl shadow-md border-2 border-[#1034A6]/30 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
