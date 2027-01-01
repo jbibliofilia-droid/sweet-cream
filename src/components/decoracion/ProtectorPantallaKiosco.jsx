@@ -139,7 +139,7 @@ export default function ProtectorPantallaKiosco({
     return () => clearInterval(intervalo);
   }, [enReposo, slides.length]);
 
-     const despertarPantalla = (e) => {
+    const despertarPantalla = (e) => {
     if (e) e.stopPropagation();
     if (saliendo) return;
     setSaliendo(true);
@@ -183,85 +183,82 @@ export default function ProtectorPantallaKiosco({
             }`}
           >
             {slide.tipo === 'custom' ? (
-              <div className="relative w-full h-full flex items-center justify-center bg-[#1E1B18]">
+              <div className="relative w-screen h-screen flex items-center justify-center bg-[#1E1B18]">
                 <img
                   src={slide.url}
                   alt="Promoción Sweet Cream"
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain sm:object-cover"
                 />
               </div>
             ) : (
-              <div className="relative w-full h-full flex items-center justify-center p-0">
-                {/* Contenedor exacto 16:9 que siempre muestra el 100% de la imagen sin recortar arriba ni a los lados */}
-                <div className="relative w-full max-w-[177.78vh] aspect-video max-h-screen overflow-hidden">
-                  <img
-                    src="/images/protector-fachada.png"
-                    alt="Sweet Cream Orompello 563 - Toca para pedir"
-                    className="w-full h-full object-contain"
-                  />
+              <div className="relative w-screen h-screen overflow-hidden">
+                <img
+                  src="/images/protector-fachada.png"
+                  alt="Sweet Cream Orompello 563 - Toca para pedir"
+                  className="w-full h-full object-fill"
+                />
 
-                  {/* CARTEL IZQUIERDO MONOCROMÁTICO DENTRO DEL MARCO BLANCO */}
-                  {prodIzquierda && (
-                    <div
-                      style={{
-                        left: '6.3%',
-                        top: '29.5%',
-                        width: '12.4%',
-                        height: '33.5%',
-                      }}
-                      className="absolute flex flex-col items-center justify-between text-center px-1.5 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
-                    >
-                      <span className="border border-[#231F20] bg-[#231F20] text-[#F7F3EA] text-[7px] sm:text-[9px] md:text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm">
-                        {prodIzquierda.enPromocion ? '★ Destacado' : 'Favorito'}
-                      </span>
+                {/* CARTEL IZQUIERDO ALINEADO AL MILÍMETRO DENTRO DEL MARCO BLANCO */}
+                {prodIzquierda && (
+                  <div
+                    style={{
+                      left: '7.8%',
+                      top: '28.2%',
+                      width: '10.8%',
+                      height: '31.5%',
+                    }}
+                    className="absolute flex flex-col items-center justify-between text-center px-1 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
+                  >
+                    <span className="border border-[#231F20] bg-[#231F20] text-[#F7F3EA] text-[7px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm">
+                      {prodIzquierda.enPromocion ? '★ Destacado' : 'Favorito'}
+                    </span>
 
-                      <div className="my-auto space-y-0.5 sm:space-y-1 w-full">
-                        <p className="font-black text-[#231F20] text-[9px] sm:text-xs md:text-sm lg:text-base uppercase tracking-tight leading-tight line-clamp-2">
-                          {prodIzquierda.nombre}
-                        </p>
-                        <div className="w-8 h-[1.5px] bg-[#231F20]/40 mx-auto" />
-                        <p className="font-black text-[#231F20] text-xs sm:text-base md:text-xl lg:text-2xl tracking-tight leading-none">
-                          ${Number(prodIzquierda.precio).toLocaleString('es-CL')}
-                        </p>
-                      </div>
-
-                      <span className="border border-[#231F20]/70 bg-[#F7F3EA]/90 text-[#231F20] text-[6.5px] sm:text-[8.5px] md:text-[9.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm">
-                        {prodIzquierda.aceptaJunaeb ? 'Acepta JUNAEB' : 'Artesanal'}
-                      </span>
+                    <div className="my-auto space-y-0.5 sm:space-y-1 w-full">
+                      <p className="font-black text-[#231F20] text-[9px] sm:text-xs md:text-sm lg:text-base uppercase tracking-tight leading-tight line-clamp-2">
+                        {prodIzquierda.nombre}
+                      </p>
+                      <div className="w-8 h-[1.5px] bg-[#231F20]/40 mx-auto" />
+                      <p className="font-black text-[#231F20] text-xs sm:text-base md:text-xl lg:text-2xl tracking-tight leading-none">
+                        ${Number(prodIzquierda.precio).toLocaleString('es-CL')}
+                      </p>
                     </div>
-                  )}
 
-                  {/* CARTEL DERECHO MONOCROMÁTICO DENTRO DEL MARCO BLANCO */}
-                  {prodDerecha && (
-                    <div
-                      style={{
-                        right: '6.3%',
-                        top: '29.5%',
-                        width: '12.4%',
-                        height: '33.5%',
-                      }}
-                      className="absolute flex flex-col items-center justify-between text-center px-1.5 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
-                    >
-                      <span className="border border-[#231F20] bg-[#231F20] text-[#F7F3EA] text-[7px] sm:text-[9px] md:text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm">
-                        Especialidad
-                      </span>
+                    <span className="border border-[#231F20]/70 bg-[#F7F3EA]/95 text-[#231F20] text-[6.5px] sm:text-[8px] md:text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm">
+                      {prodIzquierda.aceptaJunaeb ? 'Acepta JUNAEB' : 'Artesanal'}
+                    </span>
+                  </div>
+                )}
 
-                      <div className="my-auto space-y-0.5 sm:space-y-1 w-full">
-                        <p className="font-black text-[#231F20] text-[9px] sm:text-xs md:text-sm lg:text-base uppercase tracking-tight leading-tight line-clamp-2">
-                          {prodDerecha.nombre}
-                        </p>
-                        <div className="w-8 h-[1.5px] bg-[#231F20]/40 mx-auto" />
-                        <p className="font-black text-[#231F20] text-xs sm:text-base md:text-xl lg:text-2xl tracking-tight leading-none">
-                          ${Number(prodDerecha.precio).toLocaleString('es-CL')}
-                        </p>
-                      </div>
+                {/* CARTEL DERECHO ALINEADO AL MILÍMETRO DENTRO DEL MARCO BLANCO */}
+                {prodDerecha && (
+                  <div
+                    style={{
+                      right: '7.8%',
+                      top: '28.2%',
+                      width: '10.8%',
+                      height: '31.5%',
+                    }}
+                    className="absolute flex flex-col items-center justify-between text-center px-1 py-1.5 sm:px-2 sm:py-2 overflow-hidden text-[#231F20]"
+                  >
+                    <span className="border border-[#231F20] bg-[#231F20] text-[#F7F3EA] text-[7px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm">
+                      Especialidad
+                    </span>
 
-                      <span className="border border-[#231F20]/70 bg-[#F7F3EA]/90 text-[#231F20] text-[6.5px] sm:text-[8.5px] md:text-[9.5px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm line-clamp-1">
-                        {sabores[0] ? `Hoy: ${sabores[0].nombre}` : '100% Fruta'}
-                      </span>
+                    <div className="my-auto space-y-0.5 sm:space-y-1 w-full">
+                      <p className="font-black text-[#231F20] text-[9px] sm:text-xs md:text-sm lg:text-base uppercase tracking-tight leading-tight line-clamp-2">
+                        {prodDerecha.nombre}
+                      </p>
+                      <div className="w-8 h-[1.5px] bg-[#231F20]/40 mx-auto" />
+                      <p className="font-black text-[#231F20] text-xs sm:text-base md:text-xl lg:text-2xl tracking-tight leading-none">
+                        ${Number(prodDerecha.precio).toLocaleString('es-CL')}
+                      </p>
                     </div>
-                  )}
-                </div>
+
+                    <span className="border border-[#231F20]/70 bg-[#F7F3EA]/95 text-[#231F20] text-[6.5px] sm:text-[8px] md:text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-sm line-clamp-1">
+                      {sabores[0] ? `Hoy: ${sabores[0].nombre}` : '100% Fruta'}
+                    </span>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -301,4 +298,5 @@ export default function ProtectorPantallaKiosco({
     </div>
   );
 }
+
 
